@@ -43,7 +43,7 @@
 </tbody>
 </table>
 <p>A threshold of 1,024 sustained timelines is taken to represent an overwhelmed system.</p>
-<h2 id="size-of-the-tree">Size of the tree</h2>
+<p>The final rules do not coincide with any single variant. They close a fork when its window ends, as in V2, and place no limit on the number of timelines. V0, which closes on convergence, and V3 to V5, which impose a limit, are retained for comparison.</p><h2 id="size-of-the-tree">Size of the tree</h2>
 <p>The largest number of live timelines reached, expressed as a power of two:</p>
 <table>
 <colgroup>
@@ -185,7 +185,7 @@
 <li><strong>A global limit is counterproductive.</strong> Once it is reached, genuine triggers cannot fork, and the attacker has purchased the denial of protection at a moment of their choosing. This is cheaper than overwhelming the system, and arguably worse.</li>
 </ul>
 <p>CATT accordingly places no limit on the number of timelines, and relies on the cost of the fast price and the bounded life of a fork. The assumption that additional timelines are not a binding constraint is essential to this conclusion.</p>
-<h2 id="immobilised-capital">Immobilised capital</h2>
+<h2 id="which-venues-may-inform-the-fast-price">Which venues may inform the fast price</h2><p>If a median protects the fast price, the venues that enter it must be deep enough to be worth the name. A venue qualifies for a market where its depth within 1% of the mid price, taken as a median over the preceding sixty seconds, exceeds a minimum D_min. If fewer than a set number of venues qualify, no new forks open on that market, and nothing is liquidated on P<sub>fast</sub> without one.</p><p>Under the assumed shape of the order book, displacing one venue by 1% costs about 0.55% of its depth within 1%, and a displacement of 0.5% costs 0.15%. With N venues an attacker must move half of them, rounded up, and must hold them there for the persistence period, which is taken to quadruple the cost. The minimum depth can then be chosen so that a trigger costs the attacker at least what it costs the system to maintain a fork.</p><table><thead><tr><th>System’s cost per fork</th><th>D_min at δ = 1%, three venues</th><th>At δ = 0.5%, three venues</th><th>At δ = 1%, five venues</th></tr></thead><tbody><tr><td>$1k</td><td>$23k</td><td>$83k</td><td>$15k</td></tr><tr><td>$10k</td><td>$227k</td><td>$833k</td><td>$152k</td></tr><tr><td>$100k</td><td>$2.3M</td><td>$8.3M</td><td>$1.5M</td></tr><tr><td>$1M</td><td>$23M</td><td>$83M</td><td>$15M</td></tr></tbody></table><p>For comparison, median depth within 1% on Binance futures is $133M for BTC, $61M for ETH and $2.7M for LINK. At a minimum of $5M with three venues, a trigger costs at least $220k, and denying protection on a single market at least $5.3M an hour.</p><h2 id="immobilised-capital">Immobilised capital</h2>
 <p>Withdrawals are delayed only for accounts whose state differs between timelines: positions under liquidation, their liquidators, those who traded with them, and those whose actions were priced during the window. A divergence fork with no position near its threshold delays almost no one. The delay becomes harmful only where the attacker also causes liquidations, which returns the matter to <a href="#doc-s02">the cost of manipulation</a>.</p>
 <h2 id="implications">Implications</h2>
 <ul>

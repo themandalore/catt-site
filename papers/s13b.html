@@ -8,7 +8,7 @@
 <li><strong>Participation.</strong> At t0 a liquidator observes the gap between the prices and the size of the position, but not P<sub>res</sub>. The expected bonus is the share of penalties that stood in comparable cases. The liquidator pays fixed gas of $5 or $190, slippage of 11% of the penalty and, as an upper bound, the cost of an at-the-money hedge, and declines where the expected bonus is less than the cost.</li>
 <li><strong>After restoration.</strong> For 81,410 lending liquidations with one-second reference data, the health factor is traced over the following 24 hours on the assumption that the borrower takes no action.</li>
 </ul>
-<h2 id="participation">Participation</h2>
+<p><strong>Scope.</strong> The band applies to lending only. Perpetual futures have no margin zone, and the GMX v2 liquidations here inform the participation test alone.</p><h2 id="participation">Participation</h2>
 <table>
 <colgroup>
 <col />
@@ -64,136 +64,7 @@
 </tbody>
 </table>
 <p>Where execution costs $5, reluctance is confined almost entirely to small positions. A position declined but still below the threshold when the fork closes is liquidated at that point; the 194 such cases over seven years held $6.3M of collateral. At $190, 42% of liquidations would be declined, though these represent only 2.1% of collateral. In CATT the question arises only for overflow, since the protocol's vault assumes every eligible position as a matter of course.</p>
-<h2 id="consequences-for-the-vault">Consequences for the vault</h2>
-<table>
-<colgroup>
-<col />
-<col />
-<col />
-<col />
-<col />
-</colgroup>
-<thead>
-<tr class="header">
-<th>Book and strategy</th>
-<th>m = 0</th>
-<th>m = 0.5%, band with bonus</th>
-<th>m = 0.5%, no bonus</th>
-<th>m = 1%, no bonus</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>Lending, awaiting the verdict</td>
-<td>$343.6M</td>
-<td>$418.0M</td>
-<td>$343.0M</td>
-<td>$342.7M</td>
-</tr>
-<tr class="even">
-<td>Lending, hedging at once</td>
-<td>$323.2M</td>
-<td>$398.2M</td>
-<td>$323.2M</td>
-<td>$323.2M</td>
-</tr>
-<tr class="odd">
-<td>GMX, wait (inherited margin)</td>
-<td>−$2.3M</td>
-<td>+$3.8M</td>
-<td>−$3.5M</td>
-<td>−$3.7M</td>
-</tr>
-<tr class="even">
-<td>GMX, hedging at once</td>
-<td>−$2.9M</td>
-<td>+$4.4M</td>
-<td>−$2.9M</td>
-<td>−$2.9M</td>
-</tr>
-</tbody>
-</table>
-<p>The lending vault retains 97% of the bonus on standing liquidations at any margin. A vault for perpetual futures loses money at every margin when the band pays nothing, and requires a separate source of income.</p>
-<h2 id="consequences-for-manipulation">Consequences for manipulation</h2>
-<table>
-<colgroup>
-<col />
-<col />
-<col />
-<col />
-<col />
-</colgroup>
-<thead>
-<tr class="header">
-<th>Side</th>
-<th>Forks where profitable</th>
-<th>Coalition profit</th>
-<th>Single-party profit</th>
-<th>m = 0.5%, band with bonus</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>Borrower</td>
-<td>8.9%</td>
-<td>$98.6M</td>
-<td>$80.4M</td>
-<td>6.6%, $100.4M</td>
-</tr>
-<tr class="even">
-<td>Liquidator</td>
-<td>7.0%</td>
-<td>$39.1M</td>
-<td>$31.5M</td>
-<td>2.6%, $19.6M</td>
-</tr>
-</tbody>
-</table>
-<p>The total at stake for borrowers scarcely changes, while that for liquidators doubles. These figures assume a step penalty, and are the principal argument for <a href="#doc-s02">the sliding penalty and volume requirement</a>.</p>
-<table>
-<colgroup>
-<col />
-<col />
-<col />
-<col />
-</colgroup>
-<thead>
-<tr class="header">
-<th>Lever</th>
-<th>Forks with an altered verdict</th>
-<th>Penalties affected</th>
-<th>m = 0.5%, band with bonus</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>Start ±2 s</td>
-<td>2.4%</td>
-<td>$2.4M (0.5%)</td>
-<td>1.1%, $1.5M</td>
-</tr>
-<tr class="even">
-<td>Start ±12 s</td>
-<td>7.9%</td>
-<td>$11.2M (2.3%)</td>
-<td>4.3%, $7.6M</td>
-</tr>
-<tr class="odd">
-<td>Omit 10% of trades</td>
-<td>11.6%</td>
-<td>$20.8M (4.3%)</td>
-<td>6.5%, $14.7M</td>
-</tr>
-<tr class="even">
-<td>Omit 25% of trades</td>
-<td>21.3%</td>
-<td>$53.3M (10.9%)</td>
-<td>11.3%, $35.9M</td>
-</tr>
-</tbody>
-</table>
-<p>With the decisive threshold at HF = 1, where positions cluster, a proposer's discretion governs more penalties. This strengthens the case for <a href="#doc-s04">quorum reporting and an anchored window</a>.</p>
-<h2 id="what-becomes-of-restored-positions">What becomes of restored positions</h2>
+<h2 id="consequences-for-income-and-for-manipulation">Consequences for income and for manipulation</h2><p>Withholding the bonus from the band reduces the bonus paid over the replay from $426.7M to $355.4M, or 17%, at the penalties historically in force. That sum is retained by borrowers, and it can no longer reward an attacker who sweeps positions into the band.</p><p>Three companion studies report what follows for the rest of the system under the final rules, in which the penalty slides from zero at the threshold: <a href="#doc-s06">what the vault earns</a>, <a href="#doc-s02">what it costs to move the deciding price</a> and <a href="#doc-s04">how far a block proposer may influence a verdict</a>. The sliding penalty matters here as well. A borrower restored just above the line who falls below it again pays little at first, so the second liquidation is less costly than the 5% to 10% that a fixed penalty would exact.</p><h2 id="what-becomes-of-restored-positions">What becomes of restored positions</h2>
 
 <figure class="viz"><div class="vt">Most positions restored near the threshold fall below it within a day</div><div class="vs">Share below the threshold again, by health factor at the deciding price</div><div class="vk"><span><i style="background:#2a78d6"></i>Within 1 hour</span><span><i style="background:#d9602b"></i>Within 24 hours</span></div><div class="vr" title="1.000 to 1.001: Within 1 hour 72.0%; Within 24 hours 93.0%"><span>1.000 to 1.001</span><div><div class="vb"><i style="width:calc((100% - 64px)*0.7200);background:#2a78d6"></i><b>72.0%</b></div><div class="vb"><i style="width:calc((100% - 64px)*0.9300);background:#d9602b"></i><b>93.0%</b></div></div></div><div class="vr" title="1.001 to 1.002: Within 1 hour 64.0%; Within 24 hours 89.0%"><span>1.001 to 1.002</span><div><div class="vb"><i style="width:calc((100% - 64px)*0.6400);background:#2a78d6"></i><b>64.0%</b></div><div class="vb"><i style="width:calc((100% - 64px)*0.8900);background:#d9602b"></i><b>89.0%</b></div></div></div><div class="vr" title="1.002 to 1.005: Within 1 hour 56.0%; Within 24 hours 86.0%"><span>1.002 to 1.005</span><div><div class="vb"><i style="width:calc((100% - 64px)*0.5600);background:#2a78d6"></i><b>56.0%</b></div><div class="vb"><i style="width:calc((100% - 64px)*0.8600);background:#d9602b"></i><b>86.0%</b></div></div></div><div class="vr" title="1.005 to 1.008: Within 1 hour 50.0%; Within 24 hours 82.0%"><span>1.005 to 1.008</span><div><div class="vb"><i style="width:calc((100% - 64px)*0.5000);background:#2a78d6"></i><b>50.0%</b></div><div class="vb"><i style="width:calc((100% - 64px)*0.8200);background:#d9602b"></i><b>82.0%</b></div></div></div><div class="vr" title="1.008 to 1.01: Within 1 hour 46.0%; Within 24 hours 79.0%"><span>1.008 to 1.01</span><div><div class="vb"><i style="width:calc((100% - 64px)*0.4600);background:#2a78d6"></i><b>46.0%</b></div><div class="vb"><i style="width:calc((100% - 64px)*0.7900);background:#d9602b"></i><b>79.0%</b></div></div></div><div class="vr" title="1.01 to 1.015: Within 1 hour 37.0%; Within 24 hours 74.0%"><span>1.01 to 1.015</span><div><div class="vb"><i style="width:calc((100% - 64px)*0.3700);background:#2a78d6"></i><b>37.0%</b></div><div class="vb"><i style="width:calc((100% - 64px)*0.7400);background:#d9602b"></i><b>74.0%</b></div></div></div><div class="vr" title="1.015 to 1.02: Within 1 hour 26.0%; Within 24 hours 64.0%"><span>1.015 to 1.02</span><div><div class="vb"><i style="width:calc((100% - 64px)*0.2600);background:#2a78d6"></i><b>26.0%</b></div><div class="vb"><i style="width:calc((100% - 64px)*0.6400);background:#d9602b"></i><b>64.0%</b></div></div></div><div class="vr" title="1.02 to 1.05: Within 1 hour 19.0%; Within 24 hours 54.0%"><span>1.02 to 1.05</span><div><div class="vb"><i style="width:calc((100% - 64px)*0.1900);background:#2a78d6"></i><b>19.0%</b></div><div class="vb"><i style="width:calc((100% - 64px)*0.5400);background:#d9602b"></i><b>54.0%</b></div></div></div><div class="vr" title="1.05 to 1.1: Within 1 hour 13.0%; Within 24 hours 42.0%"><span>1.05 to 1.1</span><div><div class="vb"><i style="width:calc((100% - 64px)*0.1300);background:#2a78d6"></i><b>13.0%</b></div><div class="vb"><i style="width:calc((100% - 64px)*0.4200);background:#d9602b"></i><b>42.0%</b></div></div></div><div class="vr" title="Above 1.1: Within 1 hour 0.2%; Within 24 hours 4.0%"><span>Above 1.1</span><div><div class="vb"><i style="width:calc((100% - 64px)*0.0040);background:#2a78d6"></i><b>0.2%</b></div><div class="vb"><i style="width:calc((100% - 64px)*0.0400);background:#d9602b"></i><b>4.0%</b></div></div></div></figure>
 <table>
@@ -274,8 +145,8 @@
 </tr>
 </tbody>
 </table>
-<p>A borrower within the band surrenders the position but pays no penalty. One who is restored retains it, yet without further collateral will probably cross the threshold again, and then pay in full. Re-establishing a position costs perhaps 0.1% to 0.3%. Within about 0.5% of the threshold, closure is thus the preferable outcome for most. Beyond that distance more than half of positions survive the hour, and closure would displace borrowers who are probably safe.</p>
-<p>At m = 0.5%, 14,485 positions in the sample are closed within the band, of which 89% would have crossed again within a day.</p>
+<p>A borrower within the band surrenders the position but pays no penalty. One who is restored retains it, yet without further collateral will probably cross the threshold again, and then pay the penalty on a second liquidation. Re-establishing a position costs perhaps 0.1% to 0.3%. Within about 0.5% of the threshold, closure is thus the preferable outcome for most. Beyond that distance more than half of positions survive the hour, and closure would displace borrowers who are probably safe.</p>
+<p>Some borrowers beyond the band cross again too. At m = 0.5%, 12,898 positions in the sample are restored, and 67% of them fall below the threshold within a day, at a cost of $58M at historical penalty rates and less under the sliding penalty.</p><p>At m = 0.5%, 14,485 positions in the sample are closed within the band, of which 89% would have crossed again within a day.</p>
 <h2 id="conclusion">Conclusion</h2>
 <p>A margin of about 0.5% is supported by the evidence. Since the band carries no payment, m operates as a measure of borrower protection and offers no target to an attacker. A smaller margin would be reasonable where borrowers can add collateral promptly after a fork.</p>
 <h2 id="application-to-collateral-backed-stablecoins">Application to collateral-backed stablecoins</h2>

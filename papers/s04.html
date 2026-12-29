@@ -1,148 +1,17 @@
 <h1 id="block-proposer-discretion-over-the-resolution-window">Block-Proposer Discretion over the Resolution Window</h1>
 <p>December 2026</p>
 <h2 id="abstract">Abstract</h2>
-<p>A block proposer who influences when a resolution window begins, or which trades enter it, exercises a degree of control over the verdict. Over 14,739 lending forks, moving the start by up to twelve seconds would determine the outcome of 4.3% of forks and 1.6% of penalties at a revert margin of 0.5%; omitting a tenth of the window's trades would determine 6.5% of forks and 3.0% of penalties. Anchoring the window to exchange time, and requiring each block to carry the reports of a validator quorum holding two thirds of stake, with their stake-weighted median taken, removes both forms of discretion.</p>
+<p>A block proposer who influences when a resolution window begins, or which trades enter it, exercises a degree of control over the verdict. Under the final rules, a proposer able to omit a tenth of the window’s trades, which requires more than a third of stake, could change the timeline retained in 6.3% of lending forks and 5.4% of Hyperliquid forks, and would control about a third of the money at stake. Where the start of the window is anchored to exchange time, the discretion that remains over timing is a single second, which changes 0.5% and 0.8% of forks respectively. Omission is the greater concern. It is answered by requiring that every exchange trade be reported in consecutive batches, so that a trade may be delayed by a block but not dropped.</p>
 <h2 id="data-and-method">Data and method</h2>
-<ul>
-<li><strong>Sample.</strong> The 14,739 shared lending forks analysed in <a href="#doc-s02">The Cost of Moving the Deciding Price</a>, with T = 300 s and Binance spot data at one-second resolution.</li>
-<li><strong>Discretion over timing.</strong> The proposer selects a start within ±k seconds of the true trigger, and P<sub>res</sub> is recomputed for every admissible start.</li>
-<li><strong>Discretion over inclusion.</strong> The proposer omits the seconds of trading most favourable to one side, up to a share f of the window's volume.</li>
-<li><strong>Control.</strong> A verdict is deemed controllable if it differs between the lowest and highest attainable P<sub>res</sub>.</li>
-</ul>
-<h2 id="results-m-05">Results (m = 0.5%)</h2>
-
-<figure class="viz"><div class="vt">How much a proposer could decide</div><div class="vs">Share of forks with a controllable verdict, m = 0.5%</div><div class="vr" title="Start ±2 s: 1.1%"><span>Start ±2 s</span><div><div class="vb"><i style="width:calc((100% - 64px)*0.0924);background:#2a78d6"></i><b>1.1%</b></div></div></div><div class="vr" title="Start ±6 s: 2.7%"><span>Start ±6 s</span><div><div class="vb"><i style="width:calc((100% - 64px)*0.2269);background:#2a78d6"></i><b>2.7%</b></div></div></div><div class="vr" title="Start ±12 s: 4.3%"><span>Start ±12 s</span><div><div class="vb"><i style="width:calc((100% - 64px)*0.3613);background:#2a78d6"></i><b>4.3%</b></div></div></div><div class="vr" title="Start ±60 s: 11.9%"><span>Start ±60 s</span><div><div class="vb"><i style="width:calc((100% - 64px)*1.0000);background:#2a78d6"></i><b>11.9%</b></div></div></div><div class="vr" title="Omit 5%: 4.0%"><span>Omit 5%</span><div><div class="vb"><i style="width:calc((100% - 64px)*0.3361);background:#2a78d6"></i><b>4.0%</b></div></div></div><div class="vr" title="Omit 10%: 6.5%"><span>Omit 10%</span><div><div class="vb"><i style="width:calc((100% - 64px)*0.5462);background:#2a78d6"></i><b>6.5%</b></div></div></div><div class="vr" title="Omit 25%: 11.3%"><span>Omit 25%</span><div><div class="vb"><i style="width:calc((100% - 64px)*0.9496);background:#2a78d6"></i><b>11.3%</b></div></div></div></figure>
-<table>
-<colgroup>
-<col />
-<col />
-<col />
-<col />
-<col />
-<col />
-</colgroup>
-<thead>
-<tr class="header">
-<th>Lever</th>
-<th>Forks with a controllable verdict</th>
-<th>Positions</th>
-<th>Penalties controllable</th>
-<th>Share of all penalties</th>
-<th>Median range of P<sub>res</sub></th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>Start ±2 s</td>
-<td>1.1%</td>
-<td>250</td>
-<td>$1.5M</td>
-<td>0.3%</td>
-<td>under 0.01%</td>
-</tr>
-<tr class="even">
-<td>Start ±6 s</td>
-<td>2.7%</td>
-<td>736</td>
-<td>$3.9M</td>
-<td>0.8%</td>
-<td>0.01%</td>
-</tr>
-<tr class="odd">
-<td>Start ±12 s</td>
-<td>4.3%</td>
-<td>1,389</td>
-<td>$7.6M</td>
-<td>1.6%</td>
-<td>0.02%</td>
-</tr>
-<tr class="even">
-<td>Start ±60 s</td>
-<td>11.9%</td>
-<td>6,145</td>
-<td>$42.1M</td>
-<td>8.6%</td>
-<td>0.13%</td>
-</tr>
-<tr class="odd">
-<td>Omit 5% of volume</td>
-<td>4.0%</td>
-<td>1,189</td>
-<td>$7.1M</td>
-<td>1.5%</td>
-<td>0.02%</td>
-</tr>
-<tr class="even">
-<td>Omit 10%</td>
-<td>6.5%</td>
-<td>2,447</td>
-<td>$14.7M</td>
-<td>3.0%</td>
-<td>0.05%</td>
-</tr>
-<tr class="odd">
-<td>Omit 25%</td>
-<td>11.3%</td>
-<td>5,975</td>
-<td>$35.9M</td>
-<td>7.3%</td>
-<td>0.13%</td>
-</tr>
-</tbody>
-</table>
-<p>The range of P<sub>res</sub> within a proposer's reach is narrow. It matters because many positions lie within that distance of the decisive threshold.</p>
-<h3 id="share-of-penalties-controllable-by-margin">Share of penalties controllable, by margin</h3>
-
-<figure class="viz"><div class="vt">Influence is greatest where the threshold itself decides</div><div class="vs">Share of penalties controllable, by revert margin</div><div class="vk"><span><i style="background:#2a78d6"></i>m = 0</span><span><i style="background:#d9602b"></i>m = 0.5%</span></div><div class="vr" title="Start ±12 s: m = 0 2.3%; m = 0.5% 1.6%"><span>Start ±12 s</span><div><div class="vb"><i style="width:calc((100% - 64px)*0.2110);background:#2a78d6"></i><b>2.3%</b></div><div class="vb"><i style="width:calc((100% - 64px)*0.1468);background:#d9602b"></i><b>1.6%</b></div></div></div><div class="vr" title="Omit 10%: m = 0 4.3%; m = 0.5% 3.0%"><span>Omit 10%</span><div><div class="vb"><i style="width:calc((100% - 64px)*0.3945);background:#2a78d6"></i><b>4.3%</b></div><div class="vb"><i style="width:calc((100% - 64px)*0.2752);background:#d9602b"></i><b>3.0%</b></div></div></div><div class="vr" title="Omit 25%: m = 0 10.9%; m = 0.5% 7.3%"><span>Omit 25%</span><div><div class="vb"><i style="width:calc((100% - 64px)*1.0000);background:#2a78d6"></i><b>10.9%</b></div><div class="vb"><i style="width:calc((100% - 64px)*0.6697);background:#d9602b"></i><b>7.3%</b></div></div></div></figure>
-<table>
-<colgroup>
-<col />
-<col />
-<col />
-<col />
-</colgroup>
-<thead>
-<tr class="header">
-<th>Lever</th>
-<th>m = 0</th>
-<th>m = 0.5%</th>
-<th>m = 1%</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>Start ±12 s</td>
-<td>2.3%</td>
-<td>1.6%</td>
-<td>1.3%</td>
-</tr>
-<tr class="even">
-<td>Omit 10%</td>
-<td>4.3%</td>
-<td>3.0%</td>
-<td>2.4%</td>
-</tr>
-<tr class="odd">
-<td>Omit 25%</td>
-<td>10.9%</td>
-<td>7.3%</td>
-<td>5.1%</td>
-</tr>
-</tbody>
-</table>
-<p>Where the margin band is settled without penalty or bonus, the penalty turns at HF = 1, where positions cluster more densely, and the m = 0 column is the relevant one. On that basis a start moved by twelve seconds affects 7.9% of forks ($11.2M), and the omission of a quarter of trades affects 21.3% ($53.3M).</p>
-<p>The share of forks affected is similar across assets, although ETH and BTC dominate in dollar terms.</p>
+<ul><li><strong>Forks.</strong> The 14,739 lending forks analysed in <a href="#doc-s02">The Cost of Moving the Deciding Price</a>, together with BTC and ETH forks on Hyperliquid (29,193), GMX v2 (36,271) and Gains Network (8,855). Only positions that P<sub>res</sub> decides are counted, which leaves out 39,171 of 81,410 lending positions already past their thresholds at P<sub>slow</sub>.</li><li><strong>Prices.</strong> One-second data from Binance, OKX and Bybit spot markets. P<sub>res</sub> is their volume-weighted median over five minutes, beginning one second after the trigger.</li><li><strong>Verdict.</strong> The timeline whose price P<sub>res</sub> lies closer to is retained.</li><li><strong>Value at stake.</strong> In lending, the sliding penalty at s = 2, capped at the prevailing rate. In perpetual futures, the margin the vault retains, assuming maintenance margin of 2.5% passing to it in full at the threshold.</li><li><strong>Discretion over timing.</strong> The proposer selects a start within k seconds of the true trigger, and P<sub>res</sub> is recomputed for every admissible start.</li><li><strong>Discretion over inclusion.</strong> The proposer omits the seconds of trading most favourable to one side, up to a given share of the window’s volume.</li><li><strong>Control.</strong> A fork is deemed controllable if the timeline retained, or the money at stake, differs between the lowest and highest attainable P<sub>res</sub>.</li></ul>
+<h2 id="results">Results</h2>
+<figure class="viz"><div class="vt">Omission is the greater lever</div><div class="vs">Share of forks whose retained timeline a proposer could change</div><div class="vk"><span><i style="background:#2a78d6"></i>Lending</span><span><i style="background:#d9602b"></i>Hyperliquid</span></div><div class="vr" title="Start ±1 s: Lending 0.5%; Hyperliquid 0.8%"><span>Start ±1 s</span><div><div class="vb"><i style="width:calc((100% - 64px)*0.0342);background:#2a78d6"></i><b>0.5%</b></div><div class="vb"><i style="width:calc((100% - 64px)*0.0548);background:#d9602b"></i><b>0.8%</b></div></div></div><div class="vr" title="Start ±3 s: Lending 1.5%; Hyperliquid 2.5%"><span>Start ±3 s</span><div><div class="vb"><i style="width:calc((100% - 64px)*0.1027);background:#2a78d6"></i><b>1.5%</b></div><div class="vb"><i style="width:calc((100% - 64px)*0.1712);background:#d9602b"></i><b>2.5%</b></div></div></div><div class="vr" title="Start ±12 s: Lending 5.0%; Hyperliquid 6.8%"><span>Start ±12 s</span><div><div class="vb"><i style="width:calc((100% - 64px)*0.3425);background:#2a78d6"></i><b>5.0%</b></div><div class="vb"><i style="width:calc((100% - 64px)*0.4658);background:#d9602b"></i><b>6.8%</b></div></div></div><div class="vr" title="Omit 10%: Lending 6.3%; Hyperliquid 5.4%"><span>Omit 10%</span><div><div class="vb"><i style="width:calc((100% - 64px)*0.4315);background:#2a78d6"></i><b>6.3%</b></div><div class="vb"><i style="width:calc((100% - 64px)*0.3699);background:#d9602b"></i><b>5.4%</b></div></div></div><div class="vr" title="Omit 25%: Lending 14.6%; Hyperliquid 13.5%"><span>Omit 25%</span><div><div class="vb"><i style="width:calc((100% - 64px)*1.0000);background:#2a78d6"></i><b>14.6%</b></div><div class="vb"><i style="width:calc((100% - 64px)*0.9247);background:#d9602b"></i><b>13.5%</b></div></div></div></figure>
+<table><thead><tr><th>Lever</th><th>Lending: forks changed</th><th>Lending: money controlled</th><th>Hyperliquid: forks changed</th><th>Hyperliquid: money controlled</th></tr></thead><tbody><tr><td>Start ±1 s (what remains once anchored)</td><td>0.5%</td><td>$0.20M (1.5%)</td><td>0.8%</td><td>$7.5M (2.4%)</td></tr><tr><td>Start ±3 s</td><td>1.5%</td><td>$0.65M (5.0%)</td><td>2.5%</td><td>$26.0M (8.3%)</td></tr><tr><td>Start ±12 s</td><td>5.0%</td><td>$2.6M (20%)</td><td>6.8%</td><td>$76M (24%)</td></tr><tr><td>Omit 10% of volume</td><td>6.3%</td><td>$4.0M (31%)</td><td>5.4%</td><td>$104M (33%)</td></tr><tr><td>Omit 25% of volume</td><td>14.6%</td><td>$10.4M (80%)</td><td>13.5%</td><td>$238M (76%)</td></tr><tr><td>Trades in the trigger’s own second, were it included</td><td>0.3%</td><td>$0.13M (1.0%)</td><td>0.8%</td><td>$6.9M (2.2%)</td></tr><tr><td>Trades in the first second after it</td><td>0.3%</td><td>$0.17M (1.3%)</td><td>0.7%</td><td>$7.2M (2.3%)</td></tr></tbody></table>
+<p>The money that P<sub>res</sub> decides is $13.0M of sliding penalties in lending (against $229.6M at historical rates on the same positions), $314M of retained margin on Hyperliquid, $48.0M on GMX v2 and $16.6M on Gains Network. A start moved by one second changes 1.9% of forks on GMX v2 and 2.2% on Gains Network; the omission of a tenth of volume changes 23% and 12%.</p>
+<ul><li><strong>Proximity to the midpoint.</strong> P<sub>res</sub> lies a median of 21 basis points from the midpoint of P<sub>slow</sub> and P<sub>fast</sub> in lending, and 10 to 12 in perpetual futures. Some 5.9% of lending forks and 11.5% of Hyperliquid forks fall within two basis points of it.</li><li><strong>Perpetual futures are the more exposed.</strong> In this test the whole maintenance margin changes hands at the threshold. The gradual take, which was not applied here, would reduce the sums at stake.</li></ul>
 <h2 id="implications">Implications</h2>
-<ul>
-<li><strong>Timing is the lesser concern</strong> where blocks are short and the start is anchored. Fixing the window to the venue time of the first trade past the threshold, on a regular grid, eliminates it.</li>
-<li><strong>Omission is the greater.</strong> It argues for requiring each block to carry the reports of a quorum holding two thirds of stake, with reports committed before they are revealed and the stake-weighted median taken.</li>
-<li><strong>These forms of influence are nearly costless,</strong> in contrast to the market manipulation considered elsewhere. Only the risk of detection, and penalties for reports at variance with external references, assign them a price.</li>
-</ul>
+<ul><li><strong>Anchor the start of the window.</strong> Fixing it to the venue time of the first trade past the threshold leaves only the rounding of a one-second grid: 1.5% of the money at stake in lending, and 2.4% on Hyperliquid.</li><li><strong>Leave out the trigger’s own second.</strong> Its inclusion changes P<sub>res</sub> by a median of nothing, and by two to three basis points at the 99th percentile. Its omission costs nothing, and removes the one second in which only the proposer knows that a fork is opening.</li><li><strong>Prevent omission.</strong> Each proposer reports every exchange trade since the last batch, in order, and other validators reject a block with a missing or altered trade.</li><li><strong>Assign the conduct a cost.</strong> Unlike market manipulation, these levers cost the proposer nothing beyond the risk of detection. Reports and timestamps are therefore measured against external data, and manipulation or consistent bias is penalised after the fact.</li><li>A window of fifteen minutes roughly halves the discretion over timing. It reduces omission by less.</li></ul>
 <h2 id="application-to-collateral-backed-stablecoins">Application to collateral-backed stablecoins</h2>
 <p>The sample includes Maker and Liquity v1, so the magnitudes apply. A stablecoin protocol relying on external oracles would face a weaker form of the problem, since a proposer could delay or reorder oracle updates but could not select the trades within the window.</p>
 <h2 id="limitations">Limitations</h2>
-<ul>
-<li>One venue's one-second closes stand for reported prices.</li>
-<li>Omission is modelled by whole seconds; the omission of individual trades could be more precise.</li>
-<li>The timing result supposes that the proposer observes subsequent prices before choosing, which a commit-and-reveal scheme would prevent.</li>
-</ul>
+<ul><li>One-second data stand for blocks of a fraction of a second, and the time of the historical liquidation stands for the trigger.</li><li>Three centralised venues stand for the set of reporters.</li><li>Omission is modelled by whole seconds; the omission of individual trades could be more precise.</li><li>The timing result supposes that the proposer observes subsequent prices before choosing, which a commit-and-reveal scheme would prevent.</li><li>The volume requirement is not modelled.</li><li>The measure of control counts any change in the money at stake, including small changes in a sliding penalty.</li></ul>

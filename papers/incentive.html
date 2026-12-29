@@ -1,109 +1,248 @@
+
 <h1 id="catt-incentive-model-paper">CATT Incentive Model Paper</h1>
+
 <p>December 2026</p>
+
 <h2 id="summary">Summary</h2>
-<p>CATT lets a liquidation be undone when the price that triggered it turns out not to hold. This paper asks whether each group that uses CATT still gains more by playing fair than by cheating once that is possible: validators, liquidators, the liquidation vault, lenders and pool investors, attackers, and borrowers. It follows the <em>CATT Backtest Paper</em> and uses the same data.</p>
+
+<p>CATT lets a liquidation be undone when the price that triggered it turns out not to hold.
+This paper asks whether each group that uses CATT still gains more by playing fair than by cheating once that is possible: validators, liquidators, the liquidation vault, lenders and pool investors, attackers, and borrowers.
+It follows the <em>CATT Backtest Paper</em> and uses the same data.</p>
+
 <p>The answer is yes for almost everyone, under the design set out below.</p>
+
 <ol type="1">
-<li><p><strong>Attacks on the margin and on the deciding price do not pay.</strong> Lending positions that end just above the line pay no bonus, so pushing a price briefly to sweep them earns nothing. The lending penalty slides with depth below the line, the perps vault’s take rises gradually from zero at the line, and the deciding window waits for enough volume, so a push that moves the deciding price costs more than it wins, except where the window reaches its maximum length. Under the final rules the best gain from moving the deciding price is $1.4M for traders and $1.1M for the vault on Hyperliquid BTC and ETH over 1.67 years, and $0.52M for a single lending borrower.</p></li>
-<li><p><strong>Liquidation cannot be raced or withheld.</strong> The chain itself runs liquidation in each block, after repayments and added collateral, and hands it to a protocol-run vault. Open liquidators take only what the vault cannot hold.</p></li>
-<li><p><strong>The lending vault pays for itself.</strong> Waiting for the verdict before hedging keeps 97% of the bonus, and at s = 2 the sliding penalty brings in about $20M a year, at the top of what the vault needs.</p></li>
-<li><p><strong>The perps vault is paid from the trader’s margin.</strong> With no bonus at the line, the vault keeps a share of the remaining maintenance margin that rises from zero at the line to the full margin at the take band b past it, where b is the larger of 250 bp and the market’s maintenance margin, and the trader keeps the rest. The take scales with each coin’s risk, because maintenance margin is set from each market’s maximum leverage. On Hyperliquid this gives the vault $65.2M over the backtest; on BTC and ETH alone, after its losses on positions it takes over, it nets $13.2M over 1.67 years, with a worst day of −$763K, and needs no fee top-up.</p></li>
-<li><p><strong>Validators remain the main risk.</strong> The block builder could choose when a fork starts and which trades count toward the deciding price. The validators report the prices, but a block is valid only if it carries the reports of a quorum holding two thirds of stake, so a builder can leave out at most the slowest third. With reports committed before they are revealed and the window started on the exchange’s clock, most of this is removed.</p></li>
+
+<li>
+<p><strong>Attacks on the margin and on the deciding price do not pay.</strong> Lending positions that end just above the line pay no bonus, so pushing a price briefly to sweep them earns nothing.
+The lending penalty slides with depth below the line, the perps vault’s take rises gradually from zero at the line, and the deciding window waits for enough volume, so a push that moves the deciding price costs more than it wins, except where the window reaches its maximum length.
+Under the final rules the best gain from moving the deciding price is $1.4M for traders and $1.1M for the vault on Hyperliquid BTC and ETH over 1.67 years, and $0.52M for a single lending borrower.</p></li>
+
+<li>
+<p><strong>Liquidation cannot be raced or withheld.</strong> The chain itself runs liquidation in each block, after repayments and added collateral, and hands it to a protocol-run vault.
+Open liquidators take only what the vault cannot hold.</p></li>
+
+<li>
+<p><strong>The lending vault pays for itself.</strong> Paid by the sliding penalty at s = 2, a vault that waits for the verdict nets $136.3M over the replay, about $20M a year, with a worst day of −$4.6k.
+The income comes in bursts, so a small share of borrow interest is held in reserve for quiet years.</p></li>
+
+<li>
+<p><strong>The perps vault is paid from the trader’s margin.</strong> With no bonus at the line, the vault keeps a share of the remaining maintenance margin that rises from zero at the line to the full margin at the take band b past it, where b is the larger of 250 bp and the market’s maintenance margin, and the trader keeps the rest.
+The take scales with each coin’s risk, because maintenance margin is set from each market’s maximum leverage.
+On Hyperliquid this gives the vault $65.2M over the backtest; on BTC and ETH alone, after its losses on positions it takes over, it nets $13.2M over 1.67 years, with a worst day of −$763K, and needs no fee top-up.</p></li>
+
+<li>
+<p><strong>Validators remain the main risk.</strong> The block builder could choose when a fork starts and which trades count toward the deciding price.
+The validators report the prices, but a block is valid only if it carries the reports of a quorum holding two thirds of stake, so a builder can leave out at most the slowest third.
+With reports committed before they are revealed and the window started on the exchange’s clock, most of this is removed.</p></li>
 </ol>
-<p><strong>Lenders and GMX-style pool investors keep most of their income.</strong> HLP-style vaults lose the most, since crash-day gains are a large part of their profit. Borrowers gain: with a five-minute window they keep $157.6M of $521M in lending penalties through the fork and $403.9M with the sliding penalty, pay about 37% of today’s penalty on liquidations that stand, and can cure a position before it is liquidated. Some will borrow closer to the line. For ETH-long borrowers the amount is small, but staked-ETH loops could roughly double their debt within 1% of the line.</p>
-<p><strong>How sure the numbers are.</strong> The headline savings and the manipulation results use the final rules (closest price, fixed close, gradual perps take). Figures on liquidator costs (all 112,026 Ethereum liquidations) are used as published. The fork-frequency study, the block-proposer study, the vault hedging study, the borrower study, the griefing study, the vault funding study, the margin study and the sliding-penalty analysis supply the rest; where one was measured under an earlier rule set, the text says where that matters. Only the cost of nudging the fast price (6.1) is an estimate.</p>
+
+<p><strong>Lenders and GMX-style pool investors keep most of their income.</strong> HLP-style vaults lose the most, since crash-day gains are a large part of their profit.
+Borrowers gain: with a five-minute window they keep $157.6M of $521M in lending penalties through the fork and $403.9M with the sliding penalty, pay about 37% of today’s penalty on liquidations that stand, and can cure a position before it is liquidated.
+Some will borrow closer to the line.
+For ETH-long borrowers the amount is small, but staked-ETH loops could roughly double their debt within 1% of the line.</p>
+
+<p><strong>How sure the numbers are.</strong> The headline savings, the manipulation results, the block-proposer study and both vault studies use the final rules (closest price, fixed close, sliding penalty, and a three-venue median).
+Figures on liquidator costs (all 112,026 Ethereum liquidations) are used as published.
+The fork-frequency study, the borrower study, the griefing study, the margin study and the sliding-penalty analysis supply the rest; where one was measured under an earlier rule set, the text says where that matters.
+Only the cost of nudging the fast price (6.1) is an estimate.</p>
+
 <h2 id="the-design">The design</h2>
+
 <p>The paper assumes the following throughout.</p>
+
 <ul>
-<li><p><strong>Execution.</strong> Keeping additional timelines is assumed not to be a constraint. Forks are whole-system: one whole timeline is kept.</p></li>
-<li><p><strong>Prices.</strong> A fast price (P_fast), the stake-weighted median of the validators’ price reports, runs the live system and opens forks. A deciding price (P_res), taken over a window of T seconds that starts at the fork, decides each fork; trades in the block that opened the fork are left out. The method for each price is a per-market setting; P_res is the volume-weighted median of trades in the window. The headline savings here use that median over 300 seconds across Binance, OKX and Bybit. The other studies cited were computed with the volume-weighted average on Binance; the median changes their results little.</p></li>
-<li><p><strong>Closest price, then Rule B.</strong> A fork closes when its window ends, and the timeline whose price P_res lands closest to is kept (Timeline F at the exact midpoint). On the fast side, a liquidation stands if the position is below the line at P_res; a lending position above the line but within m is closed at P_res with no bonus and no penalty; any other liquidation is undone and cancelled with no fee. On the slow side, the liquidations Timeline S made itself stand, and a position still past its line at the close is liquidated in the next block. m applies to lending only and starts at 0.5%; since the margin zone pays nothing, m only decides whether a position just above the line is closed.</p></li>
-<li><p><strong>Sliding penalty.</strong> The lending penalty rate is s × (1 − HF at P_res), capped at today’s bonus and zero at HF ≥ 1. s is a per-market setting that governance can change, starting at 2; a change applies only to forks opened after it, and the volume floor moves with it. A position 0.5% below the line pays 1%; one 2.5% below pays 5%.</p></li>
-<li><p><strong>Volume floor.</strong> The deciding window stays open until its volume is at least s × the collateral in the fork on lending, or twice the notional on perps, up to a maximum length T_max (15 minutes on BTC and ETH). Where the value in a fork is spread around the midpoint, the window also extends, and at T_max orders that would widen that spread wait until the close.</p></li>
-<li><p><strong>Liquidation as a step of the chain.</strong> In each block the chain first runs repayments and added collateral, then moves every position below the line at the fast price to a protocol-run vault, with no transaction needed. Open liquidators take only what the vault cannot hold.</p></li>
-<li><p><strong>Price ladder.</strong> When many positions are liquidated at once, the ladder opens one timeline per distinct liquidation price. A rung only decides which positions are liquidated. Every other action is priced at P_slow in timeline S and at P_fast in every other timeline.</p></li>
-<li><p><strong>Perps.</strong> Lending, perps and CDP stablecoins use the same rules, with one difference: perps have no margin zone and no sliding penalty: when a takeover stands, the vault keeps min(equity, N × mm × min(1, depth past the line / b)), with b = max(250 bp, mm), and the trader keeps the rest of the equity at P_res.</p></li>
+
+<li>
+<p><strong>Execution.</strong> Keeping additional timelines is assumed not to be a constraint.
+Forks are whole-system: one whole timeline is kept.</p></li>
+
+<li>
+<p><strong>Prices.</strong> A fast price (P<sub>fast</sub>), the stake-weighted median of the validators’ price reports, runs the live system and opens forks.
+A deciding price (P<sub>res</sub>), taken over a window of T seconds that starts at the fork, decides each fork; trades in the block that opened the fork are left out.
+The method for each price is a per-market setting; P<sub>res</sub> is the volume-weighted median of trades in the window.
+The headline savings here use that median over 300 seconds across Binance, OKX and Bybit.
+The deciding-price, block-proposer, vault hedging and vault funding studies use the same price.
+The remaining studies were computed with the volume-weighted average on Binance.</p></li>
+
+<li>
+<p><strong>Closest price, then Rule B.</strong> A fork closes when its window ends, and the timeline whose price P<sub>res</sub> lands closest to is kept (Timeline F at the exact midpoint).
+On the fast side, a liquidation stands if the position is below the line at P<sub>res</sub>; a lending position above the line but within m is closed at P<sub>res</sub> with no bonus and no penalty; any other liquidation is undone and cancelled with no fee.
+On the slow side, the liquidations Timeline S made itself stand, and a position still past its line at the close is liquidated in the next block. m applies to lending only and starts at 0.5%; since the margin zone pays nothing, m only decides whether a position just above the line is closed.</p></li>
+
+<li>
+<p><strong>Sliding penalty.</strong> The lending penalty rate is s × (1 − HF at P<sub>res</sub>), capped at today’s bonus and zero at HF ≥ 1. s is a per-market setting that governance can change, starting at 2; a change applies only to forks opened after it, and the volume floor moves with it.
+A position 0.5% below the line pays 1%; one 2.5% below pays 5%.</p></li>
+
+<li>
+<p><strong>Volume floor.</strong> The deciding window stays open until its volume is at least s × the collateral in the fork on lending, or twice the notional on perps, up to a maximum length T<sub>max</sub> (15 minutes on BTC and ETH).
+Where the value in a fork is spread around the midpoint, the window also extends, and at T<sub>max</sub> orders that would widen that spread wait until the close.</p></li>
+
+<li>
+<p><strong>Liquidation as a step of the chain.</strong> In each block the chain first runs repayments and added collateral, then moves every position below the line at the fast price to a protocol-run vault, with no transaction needed.
+Open liquidators take only what the vault cannot hold.</p></li>
+
+<li>
+<p><strong>Price ladder.</strong> When many positions are liquidated at once, the ladder opens one timeline per distinct liquidation price.
+A rung only decides which positions are liquidated.
+Every other action is priced at P<sub>slow</sub> in timeline S and at P<sub>fast</sub> in every other timeline.</p></li>
+
+<li>
+<p><strong>Perps.</strong> Lending, perps and CDP stablecoins use the same rules, with one difference: perps have no margin zone and no sliding penalty: when a takeover stands, the vault keeps min(equity, N × mm × min(1, depth past the line / b)), with b = max(250 bp, mm), and the trader keeps the rest of the equity at P<sub>res</sub>.</p></li>
 </ul>
-<h2 id="how-a-fork-plays-out">1. How a fork plays out</h2>
+
+<h2 id="how-a-fork-plays-out">1.
+How a fork plays out</h2>
+
 <p>Every incentive in this paper is a gain or loss at one of these five steps.</p>
+
 <ol type="1">
-<li><p><strong>Start.</strong> The fast price moves away from the slow price by more than δ, or a position falls below the liquidation line at the fast price.</p></li>
-<li><p><strong>Split.</strong> Two timelines run side by side: F, where the liquidation happens at the fast price, and S, which runs at the slow price. A price ladder adds one timeline per distinct liquidation price. Nothing in either is final before the close.</p></li>
-<li><p><strong>During the fork.</strong> The vault takes the liquidations in F and may hedge on outside exchanges. Borrowers may add collateral or repay. Anyone may trade on any timeline.</p></li>
-<li><p><strong>Decision.</strong> When the window ends, after T seconds or longer while the volume floor is unmet, up to T_max, the timeline whose price P_res lands closest to is kept.</p></li>
-<li><p><strong>Clean-up.</strong> An undone liquidation is cancelled: the borrower gets the collateral back, the vault gets its repayment back, and no fee is paid.</p></li>
+
+<li>
+<p><strong>Start.</strong> The fast price moves away from the slow price by more than δ, or a position falls below the liquidation line at the fast price.</p></li>
+
+<li>
+<p><strong>Split.</strong> Two timelines run side by side: F, where the liquidation happens at the fast price, and S, which runs at the slow price.
+A price ladder adds one timeline per distinct liquidation price.
+Nothing in either is final before the close.</p></li>
+
+<li>
+<p><strong>During the fork.</strong> The vault takes the liquidations in F and may hedge on outside exchanges.
+Borrowers may add collateral or repay.
+Anyone may trade on any timeline.</p></li>
+
+<li>
+<p><strong>Decision.</strong> When the window ends, after T seconds or longer while the volume floor is unmet, up to T<sub>max</sub>, the timeline whose price P<sub>res</sub> lands closest to is kept.</p></li>
+
+<li>
+<p><strong>Clean-up.</strong> An undone liquidation is cancelled: the borrower gets the collateral back, the vault gets its repayment back, and no fee is paid.</p></li>
 </ol>
+
 <table>
 <colgroup>
 <col />
 <col />
 </colgroup>
 <thead>
+
 <tr class="header">
+
 <th>Term</th>
+
 <th>Meaning</th>
 </tr>
 </thead>
 <tbody>
+
 <tr class="odd">
-<td>Fast price (P_fast)</td>
+
+<td>Fast price (P<sub>fast</sub>)</td>
+
 <td>The live market price; quick but easier to push</td>
 </tr>
+
 <tr class="even">
-<td>Slow price (P_slow)</td>
+
+<td>Slow price (P<sub>slow</sub>)</td>
+
 <td>An average price; slow but hard to move</td>
 </tr>
+
 <tr class="odd">
-<td>P_res</td>
+
+<td>P<sub>res</sub></td>
+
 <td>The deciding price over the window, which settles each fork</td>
 </tr>
+
 <tr class="even">
+
 <td>m (margin)</td>
-<td>A zone above the line on lending: positions within m of the line at P_res are closed, but pay no bonus</td>
+
+<td>A zone above the line on lending: positions within m of the line at P<sub>res</sub> are closed, but pay no bonus</td>
 </tr>
+
 <tr class="odd">
+
 <td>s</td>
+
 <td>Slope of the sliding penalty</td>
 </tr>
+
 <tr class="even">
+
 <td>b</td>
+
 <td>Liquidation bonus or fee, as a share of the collateral taken</td>
 </tr>
+
 <tr class="odd">
+
 <td>q</td>
+
 <td>Collateral taken, in units</td>
 </tr>
+
 <tr class="even">
+
 <td>p</td>
+
 <td>Chance, at the start, that the liquidation stands</td>
 </tr>
+
 <tr class="odd">
+
 <td>r</td>
-<td>Price move from the start to P_res</td>
+
+<td>Price move from the start to P<sub>res</sub></td>
 </tr>
+
 <tr class="even">
+
 <td>c</td>
+
 <td>Liquidator’s cost: gas, slippage, payments to block builders</td>
 </tr>
+
 <tr class="odd">
+
 <td>C</td>
-<td>Cost to move P_res by a given amount</td>
+
+<td>Cost to move P<sub>res</sub> by a given amount</td>
 </tr>
+
 <tr class="even">
+
 <td>V</td>
-<td>Everything that settles on one P_res: all positions, forks and contracts using that window</td>
+
+<td>Everything that settles on one P<sub>res</sub>: all positions, forks and contracts using that window</td>
 </tr>
 </tbody>
 </table>
+
 <p>A liquidator, or the vault, that sells the collateral on another exchange right away expects:</p>
+
 <p><span class="eq"><em>E</em>[<em>π</em><sub>hedge</sub>] = <em>p</em> <em>b</em> <em>q</em><em>P</em><sub>fast</sub> − (1 − <em>p</em>) <em>q</em><em>P</em><sub>fast</sub> <em>E</em>[<em>r</em> ∣ revert] − <em>c</em></span></p>
-<p>The middle term is the cost of buying the collateral back when the liquidation is undone; there is no revert fee to cover it. Waiting for the decision before selling avoids that cost, but takes the price risk on liquidations that stand:</p>
+
+<p>The middle term is the cost of buying the collateral back when the liquidation is undone; there is no revert fee to cover it.
+Waiting for the decision before selling avoids that cost, but takes the price risk on liquidations that stand:</p>
+
 <p><span class="eq"><em>E</em>[<em>π</em><sub>wait</sub>] = <em>p</em> (<em>b</em> <em>q</em><em>P</em><sub>fast</sub>+<em>q</em><em>P</em><sub>fast</sub> <em>E</em>[<em>r</em>∣stand]) − <em>c</em></span></p>
-<p>The system is safe when moving the deciding price costs more than it could earn, with k &gt; 1 as a safety factor. k is a per-market setting that governance can change, starting at 3, which roughly covers order books thinning to a third of normal in a crash. Every attack section tests this:</p>
+
+<p>The system is safe when moving the deciding price costs more than it could earn, with k &gt; 1 as a safety factor. k is a per-market setting that governance can change, starting at 3, which roughly covers order books thinning to a third of normal in a crash.
+Every attack section tests this:</p>
+
 <p><span class="eq"><em>C</em>(<em>δ</em>,<em>T</em>) ≥ <em>k</em> ⋅ <em>V</em></span></p>
-<h2 id="validators-and-price-reporters">2. Validators</h2>
-<p>Validators post the prices, each with its consensus vote, so the block builder has some say in when a fork starts and which reports count toward the deciding price. They do not decide who liquidates, because the chain runs liquidation itself. This is the largest remaining risk, and it grows if CATT forks on every price move, because each move gives the block builder a choice of start time.</p>
+
+<h2 id="validators-and-price-reporters">2.
+Validators</h2>
+
+<p>Validators post the prices, each with its consensus vote, so the block builder has some say in when a fork starts and which reports count toward the deciding price.
+They do not decide who liquidates, because the chain runs liquidation itself.
+This is the largest remaining risk, and it grows if CATT forks on every price move, because each move gives the block builder a choice of start time.</p>
+
 <h3 id="what-a-validator-can-do">2.1 What a validator can do</h3>
+
 <table>
 <colgroup>
 <col />
@@ -111,87 +250,108 @@
 <col />
 </colgroup>
 <thead>
+
 <tr class="header">
+
 <th>Move</th>
+
 <th>How it pays</th>
+
 <th>Most it can gain</th>
 </tr>
 </thead>
 <tbody>
+
 <tr class="odd">
+
 <td>Pick the start block</td>
-<td>The start block also sets the deciding window; starting just after a high or low shifts P_res</td>
+
+<td>The start block also sets the deciding window; starting just after a high or low shifts P<sub>res</sub></td>
+
 <td>Everything settling on that window (V)</td>
 </tr>
+
 <tr class="even">
+
 <td>Pick which trades count</td>
-<td>If trades reach P_res through validator reports, the validator chooses which trades and timestamps</td>
+
+<td>If trades reach P<sub>res</sub> through validator reports, the validator chooses which trades and timestamps</td>
+
 <td>Same</td>
 </tr>
+
 <tr class="odd">
+
 <td>Post a fast price without trading</td>
+
 <td>Starts a fork for free, but with no bonus in the margin zone it earns nothing directly</td>
+
 <td>Little</td>
 </tr>
+
 <tr class="even">
+
 <td>Hold back transactions</td>
+
 <td>Delay a borrower’s repayment or added collateral, which run before liquidation only once included</td>
+
 <td>Case by case</td>
 </tr>
+
 <tr class="odd">
+
 <td>Withhold the slow price</td>
+
 <td>If the rules then kept F, every liquidation would stand</td>
+
 <td>Everything that would have been undone</td>
 </tr>
 </tbody>
 </table>
-<p>Staking does not stop this. Choosing between blocks or trades that all look honest cannot be proven as cheating. The payoff also comes on crash days (10 Oct 2025 alone was 52% of Hyperliquid’s saving under the final rules), so validators who behave most days may still cheat on one big day.</p>
+
+<p>Staking does not stop this.
+Choosing between blocks or trades that all look honest cannot be proven as cheating.
+The payoff also comes on crash days (10 Oct 2025 alone was 52% of Hyperliquid’s saving under the final rules), so validators who behave most days may still cheat on one big day.</p>
+
 <h3 id="how-much-a-validator-can-decide-study-4">2.2 How much a validator can decide</h3>
-<p>Tested on 14,739 lending forks (ETH, BTC, LINK, AAVE, CRV; $489M of penalties; 300-second window; Binance one-second prices) (<a href="#doc-s04">the block-proposer study</a>). Under the no-bonus rule outcomes turn at the line itself, where more forks sit close to the deciding price, so the m = 0 figures from the margin study apply.</p>
-<table>
-<colgroup>
-<col />
-<col />
-<col />
-<col />
-</colgroup>
-<thead>
-<tr class="header">
+
+<p>Tested under the final rules on 14,739 lending forks and on BTC and ETH perps forks from Hyperliquid, GMX v2 and Gains (300-second window; three-venue median) (<a href="#doc-s04">the block-proposer study</a>).
+Only positions the deciding price settles are counted.</p>
+<table><thead>
+<tr>
 <th>What the validator does</th>
-<th>Forks it decides, m = 0</th>
-<th>Penalties at stake, m = 0</th>
-<th>Forks it decides, m = 0.5%</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>Moves the start by up to 2 seconds</td>
-<td></td>
-<td></td>
-<td>1.1% ($1.5M)</td>
-</tr>
-<tr class="even">
-<td>Moves the start by up to 12 seconds</td>
-<td>7.9%</td>
-<td>$11.2M</td>
-<td>4.3% ($7.6M)</td>
-</tr>
-<tr class="odd">
+<th>Lending: forks it changes</th>
+<th>Lending: money it controls</th>
+<th>Hyperliquid: forks it changes</th>
+<th>Hyperliquid: money it controls</th></tr></thead><tbody>
+<tr>
+<td>Moves the start by 1 second</td>
+<td>0.5%</td>
+<td>$0.20M (1.5%)</td>
+<td>0.8%</td>
+<td>$7.5M (2.4%)</td></tr>
+<tr>
+<td>Moves the start by 12 seconds</td>
+<td>5.0%</td>
+<td>$2.6M (20%)</td>
+<td>6.8%</td>
+<td>$76M (24%)</td></tr>
+<tr>
 <td>Leaves out 10% of the window’s trading</td>
-<td></td>
-<td></td>
-<td>6.5%</td>
-</tr>
-<tr class="even">
+<td>6.3%</td>
+<td>$4.0M (31%)</td>
+<td>5.4%</td>
+<td>$104M (33%)</td></tr>
+<tr>
 <td>Leaves out 25% of the window’s trading</td>
-<td>21.3%</td>
-<td>$53.3M</td>
-<td>11.3%</td>
-</tr>
-</tbody>
-</table>
-<p>Blank cells were not rerun at m = 0.</p>
+<td>14.6%</td>
+<td>$10.4M (80%)</td>
+<td>13.5%</td>
+<td>$238M (76%)</td></tr></tbody></table>
+<p>Leaving out a tenth of the trading takes more than a third of stake.
+The Hyperliquid figures assume the whole margin changes hands at the line; the gradual take lowers them.</p>
 <h3 id="protections-options-and-trade-offs">2.3 Protections: options and trade-offs</h3>
+
 <table>
 <colgroup>
 <col />
@@ -199,51 +359,95 @@
 <col />
 </colgroup>
 <thead>
+
 <tr class="header">
+
 <th>Option</th>
+
 <th>What it stops</th>
+
 <th>Trade-off</th>
 </tr>
 </thead>
 <tbody>
+
 <tr class="odd">
+
 <td>Validators report prices; a block must carry the previous round’s reports from a quorum of two thirds of stake, and the stake-weighted median is used</td>
+
 <td>Builders leaving reports out at will; they can drop at most the slowest third of stake and cannot change a report</td>
+
 <td>Every validator must run price feeds; a block waits for the quorum’s reports</td>
 </tr>
+
 <tr class="even">
+
 <td>Window starts on the exchange’s clock (first trade that crossed the line, rounded to a fixed grid)</td>
+
 <td>Start-time games</td>
+
 <td>Relies on venue timestamps, which venues control; needs a rule for when venues disagree</td>
 </tr>
+
 <tr class="odd">
+
 <td>Reports hidden until all are in (commit, then reveal)</td>
+
 <td>A builder reading reports before the window is set</td>
-<td>One more round, adding a few seconds before each P_res is final</td>
+
+<td>One more round, adding a few seconds before each P<sub>res</sub> is final</td>
 </tr>
+
 <tr class="even">
+
 <td>A missing slow price falls back to the last good one</td>
+
 <td>Withholding the slow price to force F</td>
+
 <td>In a fast market a stale price can restore liquidations that should stand</td>
 </tr>
+
 <tr class="odd">
+
 <td>Staking with slashing for provable misreports</td>
+
 <td>Plainly false reports</td>
+
 <td>Cannot catch choices that look honest</td>
 </tr>
+
 <tr class="even">
+
 <td>Auction for the right to start or order a fork</td>
+
 <td>Any value left in timing</td>
+
 <td>Adds machinery; little is left to auction once the chain runs liquidation itself</td>
 </tr>
 </tbody>
 </table>
-<p>The block-proposer study finds that the first two options remove both the timing and the leave-out tricks; the next two close the gaps around them. Taken together, what is left is ordinary transaction ordering and censorship.</p>
-<h2 id="liquidators">3. Liquidators</h2>
-<p>Because the chain runs liquidation in each block and hands it to the vault, outside liquidators are a backup rather than the main route. This section asks whether they still show up when they are needed, and whether anyone can game the order of events inside a fork.</p>
+
+<p>The block-proposer study finds that the first two options remove both the timing and the leave-out tricks; the next two close the gaps around them.
+Taken together, what is left is ordinary transaction ordering and censorship.</p>
+
+<h2 id="liquidators">3.
+Liquidators</h2>
+
+<p>Because the chain runs liquidation in each block and hands it to the vault, outside liquidators are a backup rather than the main route.
+This section asks whether they still show up when they are needed, and whether anyone can game the order of events inside a fork.</p>
+
 <h3 id="income">3.1 Income</h3>
-<p>Keeping positions and closing the margin zone with no bonus take away about 30% of lending bonus income under the final rules. Across all 112,026 Ethereum liquidations, costs (gas plus slippage in the same transaction) are 8% to 40% of the penalty depending on the year, or about 4% to 19% if messy multi-step swaps are left out. The top five liquidators take 50% to 89% of penalties for each protocol each year. On large positions the step bonus is mostly excess profit, and losing a third of it would still leave them worth doing.</p>
-<p>The sliding penalty cuts deeper. On liquidations that stand, penalty income falls to about 37% of today’s, and the median rate paid falls from 5.9% to 1.5% of collateral. A position just below the line pays almost nothing, so an outside liquidator may not cover gas and slippage there and would wait until the position sinks further. This is why liquidation is a step of the chain rather than a race: the vault takes every position at once, whatever the penalty.</p>
+
+<p>Keeping positions and closing the margin zone with no bonus take away about 30% of lending bonus income under the final rules.
+Across all 112,026 Ethereum liquidations, costs (gas plus slippage in the same transaction) are 8% to 40% of the penalty depending on the year, or about 4% to 19% if messy multi-step swaps are left out.
+The top five liquidators take 50% to 89% of penalties for each protocol each year.
+On large positions the step bonus is mostly excess profit, and losing a third of it would still leave them worth doing.</p>
+
+<p>The sliding penalty cuts deeper.
+On liquidations that stand, penalty income falls to about 37% of today’s, and the median rate paid falls from 5.9% to 1.5% of collateral.
+A position just below the line pays almost nothing, so an outside liquidator may not cover gas and slippage there and would wait until the position sinks further.
+This is why liquidation is a step of the chain rather than a race: the vault takes every position at once, whatever the penalty.</p>
+
 <table>
 <colgroup>
 <col />
@@ -252,136 +456,150 @@
 <col />
 </colgroup>
 <thead>
+
 <tr class="header">
+
 <th>Penalty</th>
+
 <th>Bonus lost to undone liquidations</th>
+
 <th>Share of collateral not worth liquidating, now → with CATT</th>
+
 <th>Same, for penalties under $1k</th>
 </tr>
 </thead>
 <tbody>
+
 <tr class="odd">
+
 <td>Step, no-bonus zone (m = 0 payments)</td>
+
 <td>32%</td>
+
 <td>5.0% → 12.6%</td>
+
 <td>11.5% → 29.0%</td>
 </tr>
 </tbody>
 </table>
-<p>Source: liquidity test, all Ethereum liquidations. The loss is spread evenly over every liquidation, which overstates it for the ones that stand.</p>
-<h3 id="will-open-liquidators-still-act">3.2 Will open liquidators still act?</h3>
-<p>A liquidator that sells the collateral right away has to buy it back at about P_res if the liquidation is undone. At m = 0 that costs $25.9M in total, 33 basis points of the amount at risk; the worst days were 10 Oct 2025 ($5.4M) and 19 May 2021 ($4.9M). Waiting for the decision before selling avoids this and comes out about $20M ahead; its worst day was a $9.6k loss. Hedging risk therefore costs a few percent of the bonus and does not stop liquidations, but sensible liquidators will wait to hedge, which matters for market makers (Section 5).</p>
-<p>With $5 gas, liquidators that do not know P_res in advance skip 0.29% of liquidations under the no-bonus rule (0.23% of collateral), against 0.22% today. With $190 Ethereum gas they skip 42%, but only 2.1% of collateral. The rise is mostly positions with penalties under $1k. A skipped position that is still under the line when the fork ends is liquidated about T seconds later.</p>
-<p>Since the vault takes nearly everything in normal times, few outside liquidators may sit idle waiting for overflow. That is not a worry: automated liquidators start quickly when there is money to make, so open liquidators get no minimum penalty. The vault’s per-market limits are public, so they can see in advance when overflow is coming.</p>
-<h3 id="order-of-events-inside-a-fork">3.3 Order of events inside a fork</h3>
-<ul>
-<li><p><strong>Curing first.</strong> Repayments and added collateral run before liquidations of the same position in a block, so no one can beat a borrower who cures in the starting block.</p></li>
-<li><p><strong>No free look.</strong> The chain liquidates in the starting block itself, so no one can wait during the fork to see the outcome and take only the winners.</p></li>
-<li><p><strong>No reason to push the price to start a fork.</strong> With no revert fee and no bonus in the margin zone, a fork that ends above the line earns nothing (6.2).</p></li>
-<li><p><strong>Small positions.</strong> Penalties under $1k are 78% of liquidations but 2.3% of the money. The vault takes them like any other, so they are no longer left behind.</p></li>
-</ul>
-<h2 id="the-liquidation-vault">4. The liquidation vault</h2>
-<p>A vault run by the protocol, like HLP on Hyperliquid, takes every liquidation however small. This fixes the small-position problem and moves hedging risk from many liquidators to one group of depositors. For lending, the penalty covers that risk. For perps, the vault keeps a gradual share of the trader’s remaining margin.</p>
-<h3 id="what-the-vault-earns-during-forks-study-6">4.1 What the vault earns during forks</h3>
-<p>A replay of a vault that takes every liquidation, and either hedges right away or waits for the decision. Hedging is assumed to cost 0.10% round trip for ETH and BTC and 0.30% for other assets. All rows are at m = 0, which is how the design pays.</p>
-<table>
-<colgroup>
-<col />
-<col />
-<col />
-<col />
-<col />
-<col />
-</colgroup>
-<thead>
-<tr class="header">
-<th>Market</th>
-<th>Income on liquidations that stand</th>
-<th>Hedge now: net</th>
-<th>Hedge now: loss on undone ones</th>
-<th>Wait: net</th>
-<th>Wait: worst day</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>Lending (step penalty)</td>
-<td>$355.4M bonus</td>
-<td>$323.2M</td>
-<td>$25.9M (33 bp of amount at risk)</td>
-<td>$343.6M</td>
-<td>−$9.6k</td>
-</tr>
-<tr class="even">
-<td>GMX v2</td>
-<td>$7.5M fee and leftover margin</td>
-<td>−$2.9M</td>
-<td>$7.0M (32 bp)</td>
-<td>−$2.3M</td>
-<td>−$3.4M (10 Oct 2025)</td>
-</tr>
-<tr class="odd">
-<td>Hyperliquid</td>
-<td>None counted</td>
-<td>−$404M</td>
-<td></td>
-<td>−$566M</td>
-<td></td>
-</tr>
-</tbody>
-</table>
-<p>Source: <a href="#doc-s06">the vault hedging study</a>. Lending and GMX use 95,679 and 156,302 liquidations; the GMX rows count the trader’s leftover margin the vault keeps. Hyperliquid uses 2.38M liquidations with a price ($56B), counts no fee or leftover margin, and so measures the income the vault would need.</p>
-<p><strong>Lending.</strong> Waiting beats hedging by about $20M and keeps 97% of the bonus ($343.6M of $355.4M). A 5% to 10% bonus is far bigger than a five-minute price move, so only 1.3% to 1.8% of standing liquidations lose money for a vault that waits; the worst single loss was $111k. Hedging halfway through on a forecast does not help. What the vault really needs is cash on hand: up to $172M of repaid debt was tied up in open forks at once on 10 Oct 2025, and $30M on the 99th-percentile day, each for about six minutes.</p>
-<p><strong>GMX v2.</strong> The vault loses $2.3M waiting and $2.9M hedging right away. A liquidation fee of about 20 bp (waiting) or 25 bp (hedging right away), charged on the $1.15B of liquidations that stand, covers it.</p>
-<p>Hyperliquid. The vault hedging study measured a vault that takes over at the fast price, carries the price move during the fork and has no income. The flow is much larger and harder to carry. The income such a vault would need, as a fee on the notional of liquidations that stand:</p>
 
-<figure class="viz"><div class="vt">Waiting is cheaper on ordinary days and dearer in a crash</div><div class="vs">Hyperliquid: income a vault would need to break even, basis points of notional on standing liquidations</div><div class="vk"><span><i style="background:#2a78d6"></i>Hedge at once</span><span><i style="background:#d9602b"></i>Await the verdict</span></div><div class="vr" title="All markets: Hedge at once 141 bp; Await the verdict 197 bp"><span>All markets</span><div><div class="vb"><i style="width:calc((100% - 64px)*0.2452);background:#2a78d6"></i><b>141 bp</b></div><div class="vb"><i style="width:calc((100% - 64px)*0.3426);background:#d9602b"></i><b>197 bp</b></div></div></div><div class="vr" title="Without 10 Oct 2025: Hedge at once 64 bp; Await the verdict 48 bp"><span>Without 10 Oct 2025</span><div><div class="vb"><i style="width:calc((100% - 64px)*0.1113);background:#2a78d6"></i><b>64 bp</b></div><div class="vb"><i style="width:calc((100% - 64px)*0.0835);background:#d9602b"></i><b>48 bp</b></div></div></div><div class="vr" title="Median day: Hedge at once 57 bp; Await the verdict 37 bp"><span>Median day</span><div><div class="vb"><i style="width:calc((100% - 64px)*0.0991);background:#2a78d6"></i><b>57 bp</b></div><div class="vb"><i style="width:calc((100% - 64px)*0.0643);background:#d9602b"></i><b>37 bp</b></div></div></div><div class="vr" title="BTC and ETH: Hedge at once 116 bp; Await the verdict 84 bp"><span>BTC and ETH</span><div><div class="vb"><i style="width:calc((100% - 64px)*0.2017);background:#2a78d6"></i><b>116 bp</b></div><div class="vb"><i style="width:calc((100% - 64px)*0.1461);background:#d9602b"></i><b>84 bp</b></div></div></div><div class="vr" title="Other coins: Hedge at once 224 bp; Await the verdict 575 bp"><span>Other coins</span><div><div class="vb"><i style="width:calc((100% - 64px)*0.3896);background:#2a78d6"></i><b>224 bp</b></div><div class="vb"><i style="width:calc((100% - 64px)*1.0000);background:#d9602b"></i><b>575 bp</b></div></div></div></figure>
-<table>
-<colgroup>
-<col />
-<col />
-<col />
-</colgroup>
-<thead>
-<tr class="header">
-<th>Hyperliquid group</th>
-<th>Hedge at once</th>
-<th>Wait</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>All markets</td>
-<td>141 bp</td>
-<td>197 bp</td>
-</tr>
-<tr class="even">
-<td>BTC and ETH</td>
-<td>116 bp</td>
-<td>84 bp</td>
-</tr>
-<tr class="odd">
-<td>Other coins</td>
-<td>224 bp</td>
-<td>575 bp</td>
-</tr>
-<tr class="even">
-<td>All markets, without 10 Oct 2025</td>
-<td>64 bp</td>
-<td>48 bp</td>
-</tr>
-<tr class="odd">
-<td>All markets, median day</td>
-<td>57 bp</td>
-<td>37 bp</td>
-</tr>
-</tbody>
-</table>
-<p>10 Oct 2025 accounts for $245M of the hedging loss and $467M of the waiting loss. About half of liquidations are undone at m = 0 (52%; 49% by notional). Prices come from the Hyperliquid one-second gap replay where it exists, then Binance one-second trades for BTC, ETH, LINK, CRV and AAVE, then a Binance one-minute estimate; 872,154 events ($9.3B) had no Binance market and are left out. The one-minute estimate overstates losses somewhat (against one-second data it gives $114M of hedging loss where one-second gives $97M), and Binance spot differs a little from Hyperliquid’s mark price.</p>
-<p>On BTC and ETH, a vault that waits needs income of about 84 bp of notional for each liquidation that stands, or about 48 bp across all markets outside the one crash day. This is income, not a buffer held in the vault, and it can come as a fee or as margin the vault keeps. Hyperliquid charges no liquidation fee; its backstop vault takes over a position once equity falls below two thirds of maintenance margin and keeps what is left, which is up to about 0.8% of notional on BTC and 1.3% on ETH. That covers the need on most days but not on a crash day. Smaller coins need far more, because their price swings during a fork are larger. Under the final rules the trader’s equity is valued at P_res, so the price move during the fork stays with the trader, and the vault keeps a share of the remaining maintenance margin that rises from zero at the line to the full margin at the take band past it, the larger of 250 bp and the maintenance margin. BTC and ETH, with a 2.5% margin, use 250 bp; a market with a 5% margin uses 500 bp, so 250 bp past the line the vault keeps half the margin. There is no separate liquidation fee. The take scales with each coin’s risk, because maintenance margin is set from each market’s maximum leverage, and it has no cliff for the trader at the line, which also removes most of the gain from nudging the deciding price (6.3). On Hyperliquid the vault keeps $65.2M over the backtest, against $494.7M if it kept the whole margin; on BTC and ETH alone, after losses on positions it takes over, it nets $13.2M over 1.67 years, with a worst day of −$763K and no fee top-up needed for an 8% return. Shortfalls on a gap day fall on the vault cap and the overflow path in 4.3. A trader can also opt in to a free close-out: once P_fast, with its 3 s hold, reaches a level the trader sets slightly above the liquidation line, the system closes the position at market with no penalty. It is priced like any other close, the trader bears the slippage, and it takes load off the vault.</p>
+<p>Source: liquidity test, all Ethereum liquidations.
+The loss is spread evenly over every liquidation, which overstates it for the ones that stand.</p>
+
+<h3 id="will-open-liquidators-still-act">3.2 Will open liquidators still act?</h3>
+
+<p>A liquidator that sells the collateral right away has to buy it back at about P<sub>res</sub> if the liquidation is undone.
+Measured on Binance prices at m = 0, that costs $25.9M in total, 33 basis points of the amount at risk; the worst days were 10 Oct 2025 ($5.4M) and 19 May 2021 ($4.9M).
+Waiting for the decision before selling avoids this and comes out about $20M ahead at the step penalties of the time; under the sliding penalty its worst day was a $4.6k loss.
+Hedging risk therefore costs a few percent of the bonus and does not stop liquidations, but sensible liquidators will wait to hedge, which matters for market makers (Section 5).</p>
+
+<p>With $5 gas, liquidators that do not know P<sub>res</sub> in advance skip 0.29% of liquidations under the no-bonus rule (0.23% of collateral), against 0.22% today.
+With $190 Ethereum gas they skip 42%, but only 2.1% of collateral.
+The rise is mostly positions with penalties under $1k.
+A skipped position that is still under the line when the fork ends is liquidated about T seconds later.</p>
+
+<p>Since the vault takes nearly everything in normal times, few outside liquidators may sit idle waiting for overflow.
+That is not a worry: automated liquidators start quickly when there is money to make, so open liquidators get no minimum penalty.
+The vault’s per-market limits are public, so they can see in advance when overflow is coming.</p>
+
+<h3 id="order-of-events-inside-a-fork">3.3 Order of events inside a fork</h3>
+
+<ul>
+
+<li>
+<p><strong>Curing first.</strong> Repayments and added collateral run before liquidations of the same position in a block, so no one can beat a borrower who cures in the starting block.</p></li>
+
+<li>
+<p><strong>No free look.</strong> The chain liquidates in the starting block itself, so no one can wait during the fork to see the outcome and take only the winners.</p></li>
+
+<li>
+<p><strong>No reason to push the price to start a fork.</strong> With no revert fee and no bonus in the margin zone, a fork that ends above the line earns nothing (6.2).</p></li>
+
+<li>
+<p><strong>Small positions.</strong> Penalties under $1k are 78% of liquidations but 2.3% of the money.
+The vault takes them like any other, so they are no longer left behind.</p></li>
+</ul>
+
+<h2 id="the-liquidation-vault">4.
+The liquidation vault</h2>
+
+<p>A vault run by the protocol, like HLP on Hyperliquid, takes every liquidation however small.
+This fixes the small-position problem and moves hedging risk from many liquidators to one group of depositors.
+For lending, the penalty covers that risk.
+For perps, the vault keeps a gradual share of the trader’s remaining margin.</p>
+
+<h3 id="what-the-vault-earns-during-forks-study-6">4.1 What the vault earns during forks</h3>
+
+<p>A replay of a vault that takes every liquidation, holds it until the fork closes and then sells over the next 60 seconds.
+Selling is assumed to cost 0.05% of exposure for ETH and BTC and 0.15% for other assets.</p>
+<table><thead>
+<tr>
+<th>Market</th>
+<th>Income</th>
+<th>Vault’s net income</th>
+<th>Worst day</th></tr></thead><tbody>
+<tr>
+<td>Lending, all 95,680 liquidations</td>
+<td>Sliding penalty, s = 2</td>
+<td>$136.3M</td>
+<td>−$4.6k</td></tr>
+<tr>
+<td>Hyperliquid BTC and ETH, 1.67 years</td>
+<td>Gradual take</td>
+<td>$13.2M</td>
+<td>−$763k</td></tr>
+<tr>
+<td>GMX v2 BTC and ETH</td>
+<td>Gradual take</td>
+<td>$3.8M</td>
+<td>not reported</td></tr>
+<tr>
+<td>Gains BTC and ETH</td>
+<td>Gradual take</td>
+<td>$0.96M</td>
+<td>not reported</td></tr></tbody></table>
+<p>Source: <a href="#doc-s06">the vault hedging study</a>.
+The perps rows count positions in forks that the deciding price settles.</p>
+<p><strong>Lending.</strong> Waiting beats hedging right away by about $20M, measured at the step penalties of the time ($418.0M against $398.2M), because a hedge loses on every undone liquidation.
+Hedging halfway through on a forecast narrows the gap but does not close it.
+What the vault really needs is cash on hand: up to $135M of repaid debt was tied up in open forks at once on 10 Oct 2025, and $28M on the 99th-percentile day, each for about six minutes.</p>
+<p><strong>Perps.</strong> If the vault kept the whole margin at the line it would earn far more than it needs: $295.6M on Hyperliquid’s forked BTC and ETH positions.
+The gradual take leaves most of that with traders.</p>
+<figure class="viz">
+<div class="vt">The gradual take leaves most of the margin with traders</div>
+<div class="vs">Vault net income on forked BTC and ETH positions, USD millions</div>
+<div class="vk"><span><i style="background:#2a78d6"></i>Whole margin at the line</span><span><i style="background:#d9602b"></i>Gradual take (adopted)</span></div>
+<div class="vr" title="Hyperliquid: Whole margin at the line $295.6M; Gradual take (adopted) $13.2M"><span>Hyperliquid</span>
+<div>
+<div class="vb"><i style="width:calc((100% - 64px)*1.0000);background:#2a78d6"></i><b>$296M</b></div>
+<div class="vb"><i style="width:calc((100% - 64px)*0.0447);background:#d9602b"></i><b>$13.2M</b></div></div></div>
+<div class="vr" title="GMX v2: Whole margin at the line $46.5M; Gradual take (adopted) $3.8M"><span>GMX v2</span>
+<div>
+<div class="vb"><i style="width:calc((100% - 64px)*0.1573);background:#2a78d6"></i><b>$46.5M</b></div>
+<div class="vb"><i style="width:calc((100% - 64px)*0.0129);background:#d9602b"></i><b>$3.8M</b></div></div></div>
+<div class="vr" title="Gains Network: Whole margin at the line $16.3M; Gradual take (adopted) $0.96M"><span>Gains Network</span>
+<div>
+<div class="vb"><i style="width:calc((100% - 64px)*0.0551);background:#2a78d6"></i><b>$16.3M</b></div>
+<div class="vb"><i style="width:calc((100% - 64px)*0.0040);background:#d9602b"></i><b>$0.96M</b></div></div></div></figure>
+<p>Hyperliquid’s other coins are harder.
+Even keeping the whole margin at the line, the vault would have lost $104M on them, $197M of it on 10 Oct 2025, so smaller coins need margin settings of their own.</p>
+<p>Hyperliquid itself charges no liquidation fee; its backstop vault takes over a position once equity falls below two thirds of maintenance margin and keeps what is left, which is up to about 0.8% of notional on BTC and 1.3% on ETH.
+Under the final rules the trader’s equity is valued at P<sub>res</sub>, so the price move during the fork stays with the trader, and the vault keeps a share of the remaining maintenance margin that rises from zero at the line to the full margin at the take band past it, the larger of 250 bp and the maintenance margin.
+There is no separate liquidation fee.
+The take scales with each coin’s risk, because maintenance margin is set from each market’s maximum leverage, and it has no cliff for the trader at the line, which also removes most of the gain from nudging the deciding price (6.3).
+On Hyperliquid the vault keeps $65.2M over the backtest, against $494.7M if it kept the whole margin; on BTC and ETH alone, after losses on positions it takes over, it nets $13.2M over 1.67 years, with a worst day of −$763K and no fee top-up needed for an 8% return.
+Shortfalls on a gap day fall on the vault cap and the overflow path in 4.3.
+A trader can also opt in to a free close-out: once P<sub>fast</sub>, with its 3 s hold, reaches a level the trader sets slightly above the liquidation line, the system closes the position at market with no penalty.
+It is priced like any other close, the trader bears the slippage, and it takes load off the vault.</p>
+
 <h3 id="who-loses-today">4.2 Who loses today</h3>
-<p>Of what Hyperliquid’s high-gap liquidations on 10 Oct 2025 lost, about 65% would have come back from other traders and market makers and 35% from HLP, almost all through its liquidation sub-vault. HLP’s return of about 12.6% a year would fall to 10.0% if CATT removed half of its two big crash-day gains, and to 7.4% if it removed all of them. A CATT vault has to earn from its take, fees and market-making, not crash windfalls.</p>
+
+<p>Of what Hyperliquid’s high-gap liquidations on 10 Oct 2025 lost, about 65% would have come back from other traders and market makers and 35% from HLP, almost all through its liquidation sub-vault.
+HLP’s return of about 12.6% a year would fall to 10.0% if CATT removed half of its two big crash-day gains, and to 7.4% if it removed all of them.
+A CATT vault has to earn from its take, fees and market-making, not crash windfalls.</p>
+
 <h3 id="paying-for-the-vault">4.3 Paying for the vault</h3>
+
 <table>
 <colgroup>
 <col />
@@ -389,72 +607,149 @@
 <col />
 </colgroup>
 <thead>
+
 <tr class="header">
+
 <th>Option</th>
+
 <th>How it works</th>
+
 <th>Downside</th>
 </tr>
 </thead>
 <tbody>
+
 <tr class="odd">
+
 <td>Penalty on standing liquidations</td>
+
 <td>Lending: the sliding penalty</td>
+
 <td>Not enough for perps</td>
 </tr>
+
 <tr class="even">
+
 <td>Liquidation fee per market</td>
+
 <td>A fee on standing perps liquidations, paid to the vault</td>
+
 <td>Hyperliquid’s smaller coins need a high fee</td>
 </tr>
+
 <tr class="odd">
+
 <td>Fee plus crash reserve</td>
+
 <td>A lower fee, with a reserve for days like 10 Oct 2025</td>
+
 <td>The reserve has to be funded and sized</td>
 </tr>
+
 <tr class="even">
+
 <td>Gradual share of the maintenance margin (adopted)</td>
+
 <td>The vault keeps up to the trader’s margin, rising from zero at the line to the full margin at the take band past it, the larger of 250 bp and the margin</td>
+
 <td>Small on forks that end near the line; varies with leverage</td>
 </tr>
+
 <tr class="odd">
+
 <td>Hybrid: close at market, then kept margin</td>
+
 <td>No-bonus close at market first; the vault takes over deeper positions, keeps the remaining margin, and puts a share into a crash reserve</td>
+
 <td>A cliff for the trader at the takeover point; kept margin is smallest on gap days</td>
 </tr>
+
 <tr class="even">
+
 <td>Optional free close-out (with any option)</td>
+
 <td>The trader sets a level slightly above the liquidation line; the system closes the position at market with no penalty</td>
+
 <td>The trader bears slippage, and a short price push can trigger it</td>
 </tr>
+
 <tr class="odd">
+
 <td>Partial hedge</td>
+
 <td>Hedge the share expected to stand</td>
+
 <td>Adds little for lending</td>
 </tr>
+
 <tr class="even">
+
 <td>Protection fee from borrowers</td>
+
 <td>A small ongoing fee from those who benefit</td>
+
 <td>Raises the product’s price; demand untested</td>
 </tr>
+
 <tr class="odd">
+
 <td>Reversal insurance</td>
+
 <td>A short option that pays when a liquidation is undone</td>
+
 <td>Adds to what settles on the deciding price (6.3)</td>
 </tr>
 </tbody>
 </table>
+
 <p>Bonuses are paid only when a fork ends, so while forks are open, depositors withdraw a fixed amount, not a number of shares.</p>
-<p><strong>Lending.</strong> At s = 2 the sliding penalty keeps about 40% of today’s income, roughly $20M a year on the full lending book, at the top of the $13M to $20M a year the vault needs. At s = 1 (24% of today’s income) the vault would fall short in quiet years, so s should not go below 2 unless the vault has other income. The vault waits to hedge and keeps enough of its own stablecoin for repaid debt tied up in forks; what it cannot cover goes to the overflow path.</p>
-<p>Perps. The vault waits to hedge and keeps a gradual share of the trader’s remaining maintenance margin (4.1), on GMX-style and Hyperliquid-style flow alike. On GMX v2 that is $11.6M over the backtest, which covers the $2.3M loss the vault hedging study found for a vault that waits. Crash-day shortfalls go to the vault cap and the overflow path below. Traders can opt in to a free close-out just above the liquidation line.</p>
-<p>Income comes in bursts (<a href="#doc-s12">the vault funding study</a>). The vault funding study measured the lending vault at m = 0.5% with a zone bonus, earning $418M over 2020 to 2026; at m = 0 the total is $343.6M, so quiet years will be somewhat thinner than these figures. 40% of income came on 10 days, the weakest 12 months earned $8.7M, and the most cash it ever needed was $164M of repaid debt, on 10 Oct 2025. The vault funding study suggests three layers:</p>
+
+<p><strong>Lending.</strong> At s = 2 the sliding penalty keeps about 40% of today’s income, roughly $20M a year on the full lending book, against the $11M to $16M a year needed to pay 8% to 12% on $135M.
+At s = 1 (24% of today’s income) the vault would fall short more often, so s should not go below 2 unless the vault has other income.
+The vault waits to hedge and keeps enough of its own stablecoin for repaid debt tied up in forks; what it cannot cover goes to the overflow path.</p>
+
+<p>Perps.
+The vault waits to hedge and keeps a gradual share of the trader’s remaining maintenance margin (4.1), on GMX-style and Hyperliquid-style flow alike.
+On GMX v2 the take is $11.6M over the backtest, and the vault nets $3.8M on forked BTC and ETH positions after its losses.
+Crash-day shortfalls go to the vault cap and the overflow path below.
+Traders can opt in to a free close-out just above the liquidation line.</p>
+
+<p>Income comes in bursts (<a href="#doc-s12">the vault funding study</a>).
+The lending vault earns $136M over 2020 to 2026 under the sliding penalty. 53% of that came on 10 days, the weakest 12 months earned $2.2M, and the most cash it ever needed was $135M of repaid debt, on 10 Oct 2025.
+The vault funding study suggests these layers:</p>
+
 <ol type="1">
-<li><p><strong>A locked deposit pool</strong>, paid from the penalty, with a lock that lasts only as long as a fork. Deposits and withdrawals are priced at the vault’s marked value, with positions it holds valued at P_fast. Withdrawals from a market’s vault pause while it holds an open fork, and each new deposit must stay for one fork window, with one hour as an outside cap. This stops depositors from leaving ahead of a loss or dropping in for known income. Hyperliquid’s HLP needs 4 days because it unwinds large positions slowly; this vault holds a position only for the minutes of a fork, marked the whole time.</p></li>
-<li><p><strong>A top-up from borrow interest</strong>, held in reserve. The vault starts on liquidation income alone. If its capital falls below target, a top-up switches on: on lending, a small share of borrow interest (the worst shortfall against an 8% target return is $3.7M a year, about 0.3% to 1% of borrow interest); on perps, a share of trading fees. The vault funding study found that liquidation income alone does not hold deposits through quiet periods (HLP’s deposits fell by more than half after September 2025), so the top-up is the backstop for that. The capital target (starting at twice the 99th-percentile day of capital need in each market) and the target return (starting at 8%) are governance settings.</p></li>
+
+<li>
+<p><strong>A locked deposit pool</strong>, paid from the penalty, with a lock that lasts only as long as a fork.
+Deposits and withdrawals are priced at the vault’s marked value, with positions it holds valued at P<sub>fast</sub>.
+Withdrawals from a market’s vault pause while it holds an open fork, and each new deposit must stay for one fork window, with one hour as an outside cap.
+This stops depositors from leaving ahead of a loss or dropping in for known income.
+Hyperliquid’s HLP needs 4 days because it unwinds large positions slowly; this vault holds a position only for the minutes of a fork, marked the whole time.</p></li>
+
+<li>
+<p><strong>A top-up from borrow interest</strong>, held in reserve.
+The vault starts on liquidation income alone.
+If its capital falls below target, a top-up switches on: on lending, a small share of borrow interest (the worst shortfall against an 8% target return on $135M is $8.6M in a year, about 0.7% of interest on a book the size of Aave’s); on perps, a share of trading fees.
+The vault funding study found that liquidation income alone does not hold deposits through quiet periods (HLP’s deposits fell by more than half after September 2025), so the top-up is the backstop for that.
+The capital target (starting at twice the 99th-percentile day of capital need in each market) and the target return (starting at 8%) are governance settings.</p></li>
 </ol>
-<p>The vault should not park its spare cash in the lending markets it protects, or a crash would drain the money it needs. <strong>Vault limits.</strong> The vault is capped per market, as a share of its capital and with a daily loss limit, so one bad market cannot drain the pot for the others. A position the vault cannot take goes, in order, to open liquidators, then to a backstop auction, and only then to auto-deleveraging against traders on the winning side, as on Hyperliquid.</p>
-<p><strong>Vault manager.</strong> The vault has a manager, as Hyperliquid’s HLP does, because a manager can adapt to markets in ways fixed rules cannot. The manager’s reach is bounded. The takeover at the chain liquidation step, the hold through the fork, and the deposit and withdrawal rules stay fixed in the chain’s code, because the no-race and no-free-look results in Appendix A depend on no one choosing which liquidations to take or when. The manager decides what happens after a liquidation stands: how and when to unwind or hedge the position, and the vault’s settings (its per-market caps and loss limits) within ranges set by governance. The manager cannot move depositors’ money out of the vault or skip a takeover.</p>
-<h2 id="lenders-pool-investors-and-market-makers">5. Lenders, pool investors and market makers</h2>
-<p>People who supply money lose little, except HLP-style vaults. Crash-day income does not seem to be why they supply it.</p>
+
+<p>The vault should not park its spare cash in the lending markets it protects, or a crash would drain the money it needs. <strong>Vault limits.</strong> The vault is capped per market, as a share of its capital and with a daily loss limit, so one bad market cannot drain the pot for the others.
+A position the vault cannot take goes, in order, to open liquidators, then to a backstop auction, and only then to auto-deleveraging against traders on the winning side, as on Hyperliquid.</p>
+
+<p><strong>Vault manager.</strong> The vault has a manager, as Hyperliquid’s HLP does, because a manager can adapt to markets in ways fixed rules cannot.
+The manager’s reach is bounded.
+The takeover at the chain liquidation step, the hold through the fork, and the deposit and withdrawal rules stay fixed in the chain’s code, because the no-race and no-free-look results in Appendix A depend on no one choosing which liquidations to take or when.
+The manager decides what happens after a liquidation stands: how and when to unwind or hedge the position, and the vault’s settings (its per-market caps and loss limits) within ranges set by governance.
+The manager cannot move depositors’ money out of the vault or skip a takeover.</p>
+
+<h2 id="lenders-pool-investors-and-market-makers">5.
+Lenders, pool investors and market makers</h2>
+
+<p>People who supply money lose little, except HLP-style vaults.
+Crash-day income does not seem to be why they supply it.</p>
+
 <table>
 <colgroup>
 <col />
@@ -463,54 +758,104 @@
 <col />
 </colgroup>
 <thead>
+
 <tr class="header">
+
 <th>Group</th>
+
 <th>Income CATT takes away</th>
+
 <th>Effect on returns</th>
+
 <th>Likely reaction</th>
 </tr>
 </thead>
 <tbody>
+
 <tr class="odd">
+
 <td>Lenders (Aave, Spark, Morpho, Compound v2)</td>
+
 <td>None; the bonus goes to liquidators</td>
+
 <td>None measurable</td>
+
 <td>None</td>
 </tr>
+
 <tr class="even">
+
 <td>Pools that keep the penalty (Liquity stability pool, Maker surplus, Compound v3 reserves)</td>
+
 <td>At m = 1% with a zone bonus: 17% of Liquity v1 and Compound Ethereum penalties, 10% of Maker’s; somewhat more at m = 0</td>
+
 <td>Small per year, spread over five years</td>
+
 <td>Little</td>
 </tr>
+
 <tr class="odd">
+
 <td>GMX v2 pool investors</td>
+
 <td>Their share of fees, plus losses handed back to traders</td>
+
 <td>0.8 to 1.5 points less a year, on fee returns of 7% to 9%</td>
+
 <td>A little money leaves</td>
 </tr>
+
 <tr class="even">
+
 <td>HLP</td>
+
 <td>Crash-day gains, about 41% of all its profit</td>
+
 <td>12.6% a year falls to 7.4% to 10.0%</td>
+
 <td>Some depositors leave; their extra pay for risk roughly halves</td>
 </tr>
+
 <tr class="odd">
+
 <td>Hyperliquid market makers</td>
+
 <td>About 65% of what the high-gap liquidations lost</td>
+
 <td>0.69 bp of 2025 volume, 0.15 bp outside 10 Oct 2025</td>
+
 <td>Quote less or wider in crashes and forks; normal spreads barely move</td>
 </tr>
 </tbody>
 </table>
 
-<p><strong>Do depositors count on crash income?</strong> HLP deposits rose 27% and 45% after its two big gains. But they swing 21% a month on average with no event at all, and both inflows reversed within two to four months. The clearest reaction was to a scare: 65% left around JELLY in March 2025. So depositors do not seem to chase crash income. With 22 months of data, this is a hint, not proof.</p>
-<p><strong>Bad debt.</strong> Among skipped liquidations, debt left underwater at P_res was $0.18M to $0.20M with Ethereum gas, against $7.4M across all liquidations. An undone liquidation keeps a position the market treated as safe, so it adds no bad debt, except through changes in borrower behaviour (Section 7).</p>
-<p><strong>Market makers during forks.</strong> A trade on a timeline that is thrown away is erased, but the maker’s hedge on another exchange is not. Makers will quote on the timeline they expect to win, or quote wider. They already pull back in crashes: on 5 Aug 2024, Binance futures depth within 1% fell to 30% to 50% of normal over the day, and to 12% to 37% in the worst ten minutes. Whether forks make this worse cannot be measured from past data.</p>
-<h2 id="attackers">6. Attackers</h2>
-<p>The two attacks that paid under a simple design, sweeping the margin zone and moving the deciding price, do not pay under this one. What remains is the cost of clogging the system, which is a cost to size rather than a broken incentive.</p>
+
+<p><strong>Do depositors count on crash income?</strong> HLP deposits rose 27% and 45% after its two big gains.
+But they swing 21% a month on average with no event at all, and both inflows reversed within two to four months.
+The clearest reaction was to a scare: 65% left around JELLY in March 2025.
+So depositors do not seem to chase crash income.
+With 22 months of data, this is a hint, not proof.</p>
+
+<p><strong>Bad debt.</strong> Among skipped liquidations, debt left underwater at P<sub>res</sub> was $0.18M to $0.20M with Ethereum gas, against $7.4M across all liquidations.
+An undone liquidation keeps a position the market treated as safe, so it adds no bad debt, except through changes in borrower behaviour (Section 7).</p>
+
+<p><strong>Market makers during forks.</strong> A trade on a timeline that is thrown away is erased, but the maker’s hedge on another exchange is not.
+Makers will quote on the timeline they expect to win, or quote wider.
+They already pull back in crashes: on 5 Aug 2024, Binance futures depth within 1% fell to 30% to 50% of normal over the day, and to 12% to 37% in the worst ten minutes.
+Whether forks make this worse cannot be measured from past data.</p>
+
+<h2 id="attackers">6.
+Attackers</h2>
+
+<p>The two attacks that paid under a simple design, sweeping the margin zone and moving the deciding price, do not pay under this one.
+What remains is the cost of clogging the system, which is a cost to size rather than a broken incentive.</p>
+
 <h3 id="what-it-costs-to-move-the-fast-price-study-18">6.1 What it costs to move the fast price</h3>
-<p>If the fast price followed the latest trade on one exchange, the thinnest exchange would set it. The fast-price study measures what it costs to walk Binance’s futures order book down, using its published depth from 1% to 5% below the mid on 51 days from Jan 2023 to Nov 2026, for eight markets. The cost includes a 0.05% trading fee. “Thin moments” are the typical day’s 5th-percentile snapshot. “Under the design” uses the median of three venues with a 3-second hold, assuming the other venues hold half to the same depth as Binance.</p>
+
+<p>If the fast price followed the latest trade on one exchange, the thinnest exchange would set it.
+The fast-price study measures what it costs to walk Binance’s futures order book down, using its published depth from 1% to 5% below the mid on 51 days from Jan 2023 to Nov 2026, for eight markets.
+The cost includes a 0.05% trading fee. “Thin moments” are the typical day’s 5th-percentile snapshot. “Under the design” uses the median of three venues with a 3-second hold, assuming the other venues hold half to the same depth as Binance.</p>
+
 <table>
 <colgroup>
 <col />
@@ -522,113 +867,248 @@
 <col />
 </colgroup>
 <thead>
+
 <tr class="header">
+
 <th>Market</th>
+
 <th>Bids within 1%, typical</th>
+
 <th>Push 0.5%, typical</th>
+
 <th>Push 0.5%, thin moments</th>
+
 <th>Push 0.5%, crash (5 Aug 2024)</th>
+
 <th>Push 1%, typical</th>
+
 <th>Push 0.5%, under the design</th>
 </tr>
 </thead>
 <tbody>
+
 <tr class="odd">
+
 <td>BTC</td>
+
 <td>$133M</td>
+
 <td>$199k</td>
+
 <td>$145k</td>
+
 <td>$66k</td>
+
 <td>$731k</td>
+
 <td>$420k to $560k</td>
 </tr>
+
 <tr class="even">
+
 <td>ETH</td>
+
 <td>$63M</td>
+
 <td>$95k</td>
+
 <td>$73k</td>
+
 <td>$26k</td>
+
 <td>$348k</td>
+
 <td>$150k to $200k</td>
 </tr>
+
 <tr class="odd">
+
 <td>SOL</td>
+
 <td>$17M</td>
+
 <td>$26k</td>
+
 <td>$21k</td>
+
 <td>$6.7k</td>
+
 <td>$94k</td>
+
 <td>$42k to $56k</td>
 </tr>
+
 <tr class="even">
+
 <td>XRP</td>
+
 <td>$8.3M</td>
+
 <td>$12k</td>
+
 <td>$10k</td>
+
 <td>$2.2k</td>
+
 <td>$46k</td>
+
 <td>$21k to $27k</td>
 </tr>
+
 <tr class="odd">
+
 <td>DOGE</td>
+
 <td>$6.0M</td>
+
 <td>$9.1k</td>
+
 <td>$6.9k</td>
+
 <td>$2.4k</td>
+
 <td>$33k</td>
+
 <td>$15k to $20k</td>
 </tr>
+
 <tr class="even">
+
 <td>LINK</td>
+
 <td>$2.7M</td>
+
 <td>$4.1k</td>
+
 <td>$3.1k</td>
+
 <td>$0.8k</td>
+
 <td>$15k</td>
+
 <td>$6k to $8k</td>
 </tr>
+
 <tr class="odd">
+
 <td>AAVE</td>
+
 <td>$1.3M</td>
+
 <td>$1.9k</td>
+
 <td>$1.5k</td>
+
 <td>$0.5k</td>
+
 <td>$7.1k</td>
+
 <td>$3k to $4k</td>
 </tr>
+
 <tr class="even">
+
 <td>CRV</td>
+
 <td>$0.8M</td>
+
 <td>$1.2k</td>
+
 <td>$1.0k</td>
+
 <td>$0.6k</td>
+
 <td>$4.4k</td>
+
 <td>$2k to $2.6k</td>
 </tr>
 </tbody>
 </table>
-<p>Three findings:</p>
-<ul>
-<li><p><strong>Books refill slowly.</strong> After a sharp one-second drop, 60% (BTC) to 99% (LINK) of the move is still there 3 seconds later, and about two-thirds after 30 seconds. When depth within 1% falls by a third, it takes a median of 1.5 to 7 minutes to come back. So a hold of a few seconds adds only 1% to 40% to the cost. It filters noise, but it does not make a push expensive.</p></li>
-<li><p><strong>The venue median does most of the work.</strong> To move the median of three venues, an attacker must move two of them, which multiplies the cost by about 1.5 to 2. With five venues the factor is 2 to 3.</p></li>
-<li><p><strong>Crashes thin the book.</strong> On 5 Aug 2024, depth within 1% fell to 30% to 50% of normal over the day, and to 12% to 37% in the worst ten minutes. Binance’s archive stopped updating hours before the 10 Oct 2025 crash, so that day cannot be measured. Markets still recorded in its first 20 minutes show bids within 1% close to zero. An earlier figure in this paper, under $1k to push ETH on that day, came from the frozen record and has been withdrawn.</p></li>
-</ul>
-<p>Under the design, pushing the fast price earns nothing directly (6.2, Appendix A). These costs therefore matter for clogging (6.4), and for thin markets.</p>
-<p>Other venues’ books are not measured, which is the remaining gap.</p>
-<h3 id="the-margin-zone">6.2 The margin zone</h3>
-<p>A band above the line keeps tiny price differences from deciding outcomes. If positions in that band paid a bonus, an attacker could briefly push only the fast price, liquidate positions already in the band, and keep the bonus, because P_res, which the attacker never touched, would still land in the band.</p>
-<ul>
-<li><p><strong>What a bonus would pay.</strong> One sweep of a 0.5% band would pay about $2.5M at the median 2024 to 2026 Aave snapshot, and $7.5M at the largest (assuming a 5% bonus and half of each loan liquidated). Even with no attack, 8% of backtest lending liquidations at m = 0.5% landed in the zone under the final rules, worth $33.2M of penalties.</p></li>
-<li><p><strong>What it would cost.</strong> About $91k to push ETH 0.5% at typical depth, and nothing for a validator who posts the fast price: roughly 25 to 1 in the attacker’s favour.</p></li>
-<li><p><strong>Which positions.</strong> Almost all Aave debt near the line is in staked-ETH loops and stablecoin pairs that ETH price moves do not affect, so an attack would run through the depeg trigger, on thinner markets.</p></li>
-</ul>
-<p>Positions in the band are therefore closed at P_res with <strong>no bonus and no penalty</strong>. The near-insolvent position is still closed, but a sweep earns nothing. On a cheap-gas chain, skipped liquidations rise only from 0.22% to 0.29%, and bonuses paid fall 17%, from $427M to $355M over 2020 to 2026. The sliding penalty pays nothing at HF ≥ 1 in any case, so the zone rule is part of it. Perps have no margin zone: a position above the line at P_res is kept, and one just below it gives the vault only a small share of its margin.</p>
-<h3 id="moving-the-deciding-price-studies-2-and-14">6.3 Moving the deciding price</h3>
-<p>To change outcomes directly, an attacker must hold the deciding price away from the true price. The deciding-price study estimates the cost of a shift as the shift times the trading volume in the window, on the same 14,739 lending forks as the block-proposer study (<a href="#doc-s02">the deciding-price study</a>).</p>
-<p>Under a step penalty, a tiny push that carries a position across the line wins its whole penalty. At m = 0, the margin study finds such a push pays in 8.9% of forks for borrowers ($98.6M at stake) and 7.0% for liquidators ($39.1M). The safety ratio (cost of a 1% shift divided by the value at stake) is comfortable for ETH (81) and BTC (123) in a typical fork, lower for LINK (10.5), AAVE (4.4) and CRV (3.8), and only 0.11 to 0.42 in the worst 5% of thin-asset forks.</p>
-<p>With a rate of s × (1 − HF at P_res), a push of d changes the penalties by at most s × d × the collateral in the fork, while it costs about d × the window’s volume. Both grow with d, so there is no cheap small push that wins a whole penalty. On the same forks:</p>
 
-<figure class="viz"><div class="vt">A sliding penalty removes most of the incentive to manipulate</div><div class="vs">Share of forks in which moving the deciding price would pay, before the volume requirement</div><div class="vk"><span><i style="background:#2a78d6"></i>Borrower’s side</span><span><i style="background:#d9602b"></i>Liquidator’s side</span></div><div class="vr" title="Step penalty: Borrower’s side 8.2%; Liquidator’s side 6.4%"><span>Step penalty</span><div><div class="vb"><i style="width:calc((100% - 64px)*1.0000);background:#2a78d6"></i><b>8.2%</b></div><div class="vb"><i style="width:calc((100% - 64px)*0.7805);background:#d9602b"></i><b>6.4%</b></div></div></div><div class="vr" title="Sliding, s = 1: Borrower’s side 0.45%; Liquidator’s side 0.64%"><span>Sliding, s = 1</span><div><div class="vb"><i style="width:calc((100% - 64px)*0.0549);background:#2a78d6"></i><b>0.45%</b></div><div class="vb"><i style="width:calc((100% - 64px)*0.0780);background:#d9602b"></i><b>0.64%</b></div></div></div><div class="vr" title="Sliding, s = 2: Borrower’s side 1.0%; Liquidator’s side 1.4%"><span>Sliding, s = 2</span><div><div class="vb"><i style="width:calc((100% - 64px)*0.1220);background:#2a78d6"></i><b>1.0%</b></div><div class="vb"><i style="width:calc((100% - 64px)*0.1707);background:#d9602b"></i><b>1.4%</b></div></div></div><div class="vr" title="Sliding, s = 5: Borrower’s side 2.3%; Liquidator’s side 2.9%"><span>Sliding, s = 5</span><div><div class="vb"><i style="width:calc((100% - 64px)*0.2805);background:#2a78d6"></i><b>2.3%</b></div><div class="vb"><i style="width:calc((100% - 64px)*0.3537);background:#d9602b"></i><b>2.9%</b></div></div></div></figure>
+<p>Three findings:</p>
+
+<ul>
+
+<li>
+<p><strong>Books refill slowly.</strong> After a sharp one-second drop, 60% (BTC) to 99% (LINK) of the move is still there 3 seconds later, and about two-thirds after 30 seconds.
+When depth within 1% falls by a third, it takes a median of 1.5 to 7 minutes to come back.
+So a hold of a few seconds adds only 1% to 40% to the cost.
+It filters noise, but it does not make a push expensive.</p></li>
+
+<li>
+<p><strong>The venue median does most of the work.</strong> To move the median of three venues, an attacker must move two of them, which multiplies the cost by about 1.5 to 2.
+With five venues the factor is 2 to 3.</p></li>
+
+<li>
+<p><strong>Crashes thin the book.</strong> On 5 Aug 2024, depth within 1% fell to 30% to 50% of normal over the day, and to 12% to 37% in the worst ten minutes.
+Binance’s archive stopped updating hours before the 10 Oct 2025 crash, so that day cannot be measured.
+Markets still recorded in its first 20 minutes show bids within 1% close to zero.
+An earlier figure in this paper, under $1k to push ETH on that day, came from the frozen record and has been withdrawn.</p></li>
+</ul>
+
+<p>Under the design, pushing the fast price earns nothing directly (6.2, Appendix A).
+These costs therefore matter for clogging (6.4), and for thin markets.</p>
+
+<p>Other venues’ books are not measured, which is the remaining gap.</p>
+
+<h3 id="the-margin-zone">6.2 The margin zone</h3>
+
+<p>A band above the line keeps tiny price differences from deciding outcomes.
+If positions in that band paid a bonus, an attacker could briefly push only the fast price, liquidate positions already in the band, and keep the bonus, because P<sub>res</sub>, which the attacker never touched, would still land in the band.</p>
+
+<ul>
+
+<li>
+<p><strong>What a bonus would pay.</strong> One sweep of a 0.5% band would pay about $2.5M at the median 2024 to 2026 Aave snapshot, and $7.5M at the largest (assuming a 5% bonus and half of each loan liquidated).
+Even with no attack, 8% of backtest lending liquidations at m = 0.5% landed in the zone under the final rules, worth $33.2M of penalties.</p></li>
+
+<li>
+<p><strong>What it would cost.</strong> About $91k to push ETH 0.5% at typical depth, and nothing for a validator who posts the fast price: roughly 25 to 1 in the attacker’s favour.</p></li>
+
+<li>
+<p><strong>Which positions.</strong> Almost all Aave debt near the line is in staked-ETH loops and stablecoin pairs that ETH price moves do not affect, so an attack would run through the depeg trigger, on thinner markets.</p></li>
+</ul>
+
+<p>Positions in the band are therefore closed at P<sub>res</sub> with <strong>no bonus and no penalty</strong>.
+The near-insolvent position is still closed, but a sweep earns nothing.
+On a cheap-gas chain, skipped liquidations rise only from 0.22% to 0.29%, and bonuses paid fall 17%, from $427M to $355M over 2020 to 2026.
+The sliding penalty pays nothing at HF ≥ 1 in any case, so the zone rule is part of it.
+Perps have no margin zone: a position above the line at P<sub>res</sub> is kept, and one just below it gives the vault only a small share of its margin.</p>
+
+<h3 id="moving-the-deciding-price-studies-2-and-14">6.3 Moving the deciding price</h3>
+
+<p>To change outcomes directly, an attacker must hold the deciding price away from the true price.
+The deciding-price study estimates the cost of a shift as the shift times the trading volume in the window, on the same 14,739 lending forks as the block-proposer study (<a href="#doc-s02">the deciding-price study</a>).</p>
+
+<p>Under a step penalty, a tiny push that carries a position across the line wins its whole penalty.
+On Binance prices, such a push pays in 8.2% of forks for borrowers ($95.6M) and 6.4% for liquidators ($37.8M).</p>
+
+<p>With a rate of s × (1 − HF at P<sub>res</sub>), a push of d changes the penalties by at most s × d × the collateral in the fork, while it costs about d × the window’s volume.
+Both grow with d, so there is no cheap small push that wins a whole penalty.
+On the same forks:</p>
+
+
+<figure class="viz">
+<div class="vt">A sliding penalty removes most of the incentive to manipulate</div>
+<div class="vs">Share of forks in which moving the deciding price would pay, before the volume requirement</div>
+<div class="vk"><span><i style="background:#2a78d6"></i>Borrower’s side</span><span><i style="background:#d9602b"></i>Liquidator’s side</span></div>
+<div class="vr" title="Step penalty: Borrower’s side 8.2%; Liquidator’s side 6.4%"><span>Step penalty</span>
+<div>
+<div class="vb"><i style="width:calc((100% - 64px)*1.0000);background:#2a78d6"></i><b>8.2%</b></div>
+<div class="vb"><i style="width:calc((100% - 64px)*0.7805);background:#d9602b"></i><b>6.4%</b></div></div></div>
+<div class="vr" title="Sliding, s = 1: Borrower’s side 0.45%; Liquidator’s side 0.64%"><span>Sliding, s = 1</span>
+<div>
+<div class="vb"><i style="width:calc((100% - 64px)*0.0549);background:#2a78d6"></i><b>0.45%</b></div>
+<div class="vb"><i style="width:calc((100% - 64px)*0.0780);background:#d9602b"></i><b>0.64%</b></div></div></div>
+<div class="vr" title="Sliding, s = 2: Borrower’s side 1.0%; Liquidator’s side 1.4%"><span>Sliding, s = 2</span>
+<div>
+<div class="vb"><i style="width:calc((100% - 64px)*0.1220);background:#2a78d6"></i><b>1.0%</b></div>
+<div class="vb"><i style="width:calc((100% - 64px)*0.1707);background:#d9602b"></i><b>1.4%</b></div></div></div>
+<div class="vr" title="Sliding, s = 5: Borrower’s side 2.3%; Liquidator’s side 2.9%"><span>Sliding, s = 5</span>
+<div>
+<div class="vb"><i style="width:calc((100% - 64px)*0.2805);background:#2a78d6"></i><b>2.3%</b></div>
+<div class="vb"><i style="width:calc((100% - 64px)*0.3537);background:#d9602b"></i><b>2.9%</b></div></div></div></figure>
+
 <table>
 <colgroup>
 <col />
@@ -638,51 +1118,97 @@
 <col />
 </colgroup>
 <thead>
+
 <tr class="header">
+
 <th>Penalty</th>
+
 <th>Penalty income (share of today’s)</th>
+
 <th>Median rate paid</th>
+
 <th>Borrower side: forks where a push pays, profit</th>
+
 <th>Liquidator side: forks where a push pays, profit</th>
 </tr>
 </thead>
 <tbody>
+
 <tr class="odd">
+
 <td>Step (no-bonus zone)</td>
+
 <td>$329.6M (100%)</td>
+
 <td>4.8%</td>
+
 <td>8.2%, $95.6M</td>
+
 <td>6.4%, $37.8M</td>
 </tr>
+
 <tr class="even">
+
 <td>s = 1</td>
+
 <td>$80.0M (24%)</td>
+
 <td>0.8%</td>
+
 <td>0.45%, $4.1M</td>
+
 <td>0.64%, $16.5M</td>
 </tr>
+
 <tr class="odd">
+
 <td>s = 2</td>
+
 <td>$130.3M (40%)</td>
+
 <td>1.6%</td>
+
 <td>1.0%, $10.8M</td>
+
 <td>1.4%, $39.2M</td>
 </tr>
+
 <tr class="even">
+
 <td>s = 5</td>
+
 <td>$215.0M (65%)</td>
+
 <td>4.1%</td>
+
 <td>2.3%, $36.5M</td>
+
 <td>2.9%, $45.0M</td>
 </tr>
 </tbody>
 </table>
 
-<p>The liquidator side that remains at s = 2 comes from a few forks with large pushes (3% to 5%), where collateral is large next to the window’s volume. The volume floor closes these: if the window must hold at least s × the collateral, the gain per unit of push can never exceed its cost, at any size. At s = 2, 1.8% of forks need a longer window (0.8% for ETH and BTC, 5.4% for thin assets), typically about nine minutes instead of five; they hold 20% of the collateral.</p>
-<p>Three limits remain. At T_max the guarantee lapses, so thin assets also need position caps or a longer T_max. The cost model is the deciding-price study’s (one exchange, d × window volume), so using several exchanges should raise the cost further. And an outsider whose payoff settles elsewhere on P_res is not covered by this bound, so everything that settles on a window, including any reversal insurance, counts toward V. The the deciding-price study figures are also upper bounds on gain: a borrower who forces an undo on a position that is really under water is liquidated again at the real price, so the push only buys time.</p>
-<p><strong>Under the final rules.</strong> With the volume-weighted median and the closest price, a single lending borrower gains at most $0.52M by moving the deciding price. On perps, the gradual take and the notional floor together leave a best trader-side gain of $1.4M and a vault-side gain of $1.1M on Hyperliquid BTC and ETH over 1.67 years, while the vault nets $13.2M. A take that changed hands all at once at the line would be cheap to nudge by a few basis points, which is why the take is gradual; a band half as wide (125 bp) would keep $37M of vault income but leave $21.5M of vault-side gain.</p>
-<p><strong>The midpoint.</strong> A position held in one timeline only gains when P_res lands on its side of the midpoint between the two prices. The window therefore also extends while the value spread across the midpoint is large next to the value at stake, and at T_max orders that would widen it wait until the close. This needs order data that past markets do not give, so it is not in the figures above.</p>
-<p>For thin assets, where the window can reach T_max, the options are:</p>
+
+<p>The liquidator side that remains at s = 2 comes from a few forks with large pushes (3% to 5%), where collateral is large next to the window’s volume.
+The volume floor closes these: if the window must hold at least s × the collateral, the gain per unit of push can never exceed its cost, at any size.
+At s = 2, 1.8% of forks need a longer window (0.8% for ETH and BTC, 5.4% for thin assets), typically about nine minutes instead of five; they hold 20% of the collateral.</p>
+
+<p>Three limits remain.
+At T<sub>max</sub> the guarantee lapses, so thin assets also need position caps or a longer T<sub>max</sub>.
+The cost model is the deciding-price study’s (d × window volume, on one exchange in the table above and on three in the final results), so further exchanges should raise the cost.
+And an outsider whose payoff settles elsewhere on P<sub>res</sub> is not covered by this bound, so everything that settles on a window, including any reversal insurance, counts toward V.
+The deciding-price study figures are also upper bounds on gain: a borrower who forces an undo on a position that is really under water is liquidated again at the real price, so the push only buys time.</p>
+
+<p><strong>Under the final rules.</strong> With the volume-weighted median and the closest price, a single lending borrower gains at most $0.52M by moving the deciding price.
+On perps, the gradual take and the notional floor together leave a best trader-side gain of $1.4M and a vault-side gain of $1.1M on Hyperliquid BTC and ETH over 1.67 years, while the vault nets $13.2M.
+A take that changed hands all at once at the line would be cheap to nudge by a few basis points, which is why the take is gradual; a band half as wide (125 bp) would keep $37M of vault income but leave $21.5M of vault-side gain.</p>
+
+<p><strong>The midpoint.</strong> A position held in one timeline only gains when P<sub>res</sub> lands on its side of the midpoint between the two prices.
+The window therefore also extends while the value spread across the midpoint is large next to the value at stake, and at T<sub>max</sub> orders that would widen it wait until the close.
+This needs order data that past markets do not give, so it is not in the figures above.</p>
+
+<p>For thin assets, where the window can reach T<sub>max</sub>, the options are:</p>
+
 <table>
 <colgroup>
 <col />
@@ -690,36 +1216,60 @@
 <col />
 </colgroup>
 <thead>
+
 <tr class="header">
+
 <th>Option</th>
+
 <th>Effect</th>
+
 <th>Trade-off</th>
 </tr>
 </thead>
 <tbody>
+
 <tr class="odd">
+
 <td>Position caps per market</td>
-<td>Keeps collateral small next to the window’s volume, so the floor is met within T_max</td>
+
+<td>Keeps collateral small next to the window’s volume, so the floor is met within T<sub>max</sub></td>
+
 <td>Turns away large traders on thin markets</td>
 </tr>
+
 <tr class="even">
-<td>Longer T_max</td>
+
+<td>Longer T<sub>max</sub></td>
+
 <td>Lets the floor be met more often</td>
+
 <td>Forks stay open longer, locking withdrawals and off-chain hedges for longer (6.4)</td>
 </tr>
+
 <tr class="odd">
-<td>Several venues in P_res</td>
+
+<td>Several venues in P<sub>res</sub></td>
+
 <td>More volume in the window, and a push must move every venue</td>
+
 <td>Needs more listed venues for each market</td>
 </tr>
+
 <tr class="even">
+
 <td>Higher s on thin markets</td>
+
 <td>More penalty income</td>
-<td>A higher floor (s × collateral), so more forks reach T_max</td>
+
+<td>A higher floor (s × collateral), so more forks reach T<sub>max</sub></td>
 </tr>
 </tbody>
 </table>
-<p><strong>Starting values.</strong> T_max and the thin-coin caps are per-market governance settings. With k = 3 and s = 2 the window must see six times the fork’s collateral in volume. On the the deciding-price study lending forks, using Binance volume alone, the starting values are:</p>
+
+<p><strong>Starting values.</strong> T<sub>max</sub> and the thin-coin caps are per-market governance settings.
+With k = 3 and s = 2 the window must see six times the fork’s collateral in volume.
+On the deciding-price study lending forks, using Binance volume alone, the starting values are:</p>
+
 <table>
 <colgroup>
 <col />
@@ -729,55 +1279,98 @@
 <col />
 </colgroup>
 <thead>
+
 <tr class="header">
+
 <th>Market</th>
-<th>T_max</th>
+
+<th>T<sub>max</sub></th>
+
 <th>Forks that still run out of time</th>
+
 <th>Their share of fork collateral</th>
+
 <th>Cap on one account’s collateral</th>
 </tr>
 </thead>
 <tbody>
+
 <tr class="odd">
+
 <td>BTC</td>
+
 <td>15 min</td>
+
 <td>0.3%</td>
+
 <td>7%</td>
+
 <td>none</td>
 </tr>
+
 <tr class="even">
+
 <td>ETH</td>
+
 <td>15 min</td>
+
 <td>1.0%</td>
+
 <td>23%</td>
+
 <td>none</td>
 </tr>
+
 <tr class="odd">
+
 <td>LINK</td>
+
 <td>30 min</td>
+
 <td>1.1%</td>
+
 <td>10%</td>
+
 <td>about $0.9M</td>
 </tr>
+
 <tr class="even">
+
 <td>AAVE</td>
+
 <td>30 min</td>
+
 <td>3.7%</td>
+
 <td>47%</td>
+
 <td>about $0.3M</td>
 </tr>
+
 <tr class="odd">
+
 <td>CRV</td>
+
 <td>30 min</td>
+
 <td>7.8%</td>
+
 <td>76%</td>
+
 <td>about $0.4M</td>
 </tr>
 </tbody>
 </table>
-<p>The cap is the collateral a 30-minute window supports at the coin’s median Binance volume. The share of collateral that runs out of time is high on thin coins because a few large positions carry most of it; the caps are aimed at exactly those. A window that counts several venues sees more volume, so these values are on the cautious side.</p>
+
+<p>The cap is the collateral a 30-minute window supports at the coin’s median Binance volume.
+The share of collateral that runs out of time is high on thin coins because a few large positions carry most of it; the caps are aimed at exactly those.
+A window that counts several venues sees more volume, so these values are on the cautious side.</p>
+
 <h3 id="clogging-the-system-studies-11-and-3">6.4 Clogging the system</h3>
-<p>Forcing forks that earn nothing is accepted by design. The griefing study prices the damage over a simulated hour under several rule sets (<a href="#doc-s11">the griefing study</a>).</p>
+
+<p>Forcing forks that earn nothing is accepted by design.
+The griefing study prices the damage over a simulated hour under several rule sets (<a href="#doc-s11">the griefing study</a>).</p>
+
 <table>
 <colgroup>
 <col />
@@ -785,40 +1378,93 @@
 <col />
 </colgroup>
 <thead>
+
 <tr class="header">
+
 <th>Rules</th>
+
 <th>What the attacker gets</th>
+
 <th>Cost to keep it up</th>
 </tr>
 </thead>
 <tbody>
+
 <tr class="odd">
+
 <td>Latest-trade fast price</td>
+
 <td>1,024+ timelines at once; no limit on nesting</td>
+
 <td>About $300 an hour</td>
 </tr>
+
 <tr class="even">
+
 <td>Merge duplicate forks per market and direction</td>
+
 <td>Little change: whole-system forks multiply across markets, up to 2^(2M) timelines for M markets</td>
+
 <td>Similar</td>
 </tr>
+
 <tr class="odd">
+
 <td>One cap on timelines for the whole chain</td>
+
 <td>Bounded, but a full cap blocks every real fork</td>
+
 <td>About $720 an hour</td>
 </tr>
+
 <tr class="even">
+
 <td>Median-of-venues fast price with a hold period</td>
+
 <td>Each fork needs a sustained push across venues</td>
+
 <td>$16M to $64M an hour for ETH; $0.7M to $2.8M for LINK</td>
 </tr>
 </tbody>
 </table>
-<p>The last row uses the rough push costs from 6.1. With transactions and state free, the number of timelines is not itself a cost, so CATT keeps whole-system forks with no cap and no split by market. What clogging still costs is money outside the chain: withdrawals locked while forks are open, and hedges that market makers and the vault hold off-chain until forks settle. Both grow with how long forks stay open, not with how many timelines exist. A fast price that is costly to move and a fixed end for each fork keep that bounded. The fork-frequency study shows the load without attackers: natural forks alone (δ = 1%, 3-second hold) had up to 59 forks open at once across five assets, and merged whole-system forks reached 1,024 timelines on 563 days (<a href="#doc-s03">the fork-frequency study</a>). That is a size to build for.</p>
-<h3 id="the-margin-and-the-money-study-13">6.5 The margin and the money</h3>
-<p>The margin zone applies to lending only and pays nothing, so m decides whether a borrower just above the line keeps the position or is closed at P_res with no penalty. It moves little money between borrowers and others.</p>
 
-<figure class="viz"><div class="vt">The margin decides who keeps a position, not how much is returned</div><div class="vs">Lending saving by revert margin, USD millions, five-minute window</div><div class="vk"><span><i style="background:#2a78d6"></i>Position kept</span><span><i style="background:#c3c2b7"></i>Closed without penalty</span></div><div class="vr" title="m = 0: $158.3M"><span>m = 0</span><div><div class="vb"><i style="width:calc((100% - 66px)*0.9981);background:#2a78d6"></i><b>$158.3M</b></div></div></div><div class="vr" title="0.1%: $158.6M"><span>0.1%</span><div><div class="vb"><i style="width:calc((100% - 66px)*0.9357);background:#2a78d6"></i><i style="width:calc((100% - 66px)*0.0643);background:#c3c2b7"></i><b>$158.6M</b></div></div></div><div class="vr" title="0.25%: $158.5M"><span>0.25%</span><div><div class="vb"><i style="width:calc((100% - 66px)*0.8770);background:#2a78d6"></i><i style="width:calc((100% - 66px)*0.1223);background:#c3c2b7"></i><b>$158.5M</b></div></div></div><div class="vr" title="0.5%: $157.6M"><span>0.5%</span><div><div class="vb"><i style="width:calc((100% - 66px)*0.7844);background:#2a78d6"></i><i style="width:calc((100% - 66px)*0.2093);background:#c3c2b7"></i><b>$157.6M</b></div></div></div><div class="vr" title="1%: $156.1M"><span>1%</span><div><div class="vb"><i style="width:calc((100% - 66px)*0.6791);background:#2a78d6"></i><i style="width:calc((100% - 66px)*0.3052);background:#c3c2b7"></i><b>$156.1M</b></div></div></div><div class="vr" title="2%: $152.8M"><span>2%</span><div><div class="vb"><i style="width:calc((100% - 66px)*0.5656);background:#2a78d6"></i><i style="width:calc((100% - 66px)*0.3979);background:#c3c2b7"></i><b>$152.8M</b></div></div></div></figure>
+<p>The last row uses the rough push costs from 6.1.
+With transactions and state free, the number of timelines is not itself a cost, so CATT keeps whole-system forks with no cap and no split by market.
+What clogging still costs is money outside the chain: withdrawals locked while forks are open, and hedges that market makers and the vault hold off-chain until forks settle.
+Both grow with how long forks stay open, not with how many timelines exist.
+A fast price that is costly to move and a fixed end for each fork keep that bounded.
+The fork-frequency study shows the load without attackers: natural forks alone (δ = 1%, 3-second hold) had up to 59 forks open at once across five assets, and merged whole-system forks reached 1,024 timelines on 563 days (<a href="#doc-s03">the fork-frequency study</a>).
+That is a size to build for.</p>
+
+<h3 id="the-margin-and-the-money-study-13">6.5 The margin and the money</h3>
+
+<p>The margin zone applies to lending only and pays nothing, so m decides whether a borrower just above the line keeps the position or is closed at P<sub>res</sub> with no penalty.
+It moves little money between borrowers and others.</p>
+
+
+<figure class="viz">
+<div class="vt">The margin decides who keeps a position, not how much is returned</div>
+<div class="vs">Lending saving by revert margin, USD millions, five-minute window</div>
+<div class="vk"><span><i style="background:#2a78d6"></i>Position kept</span><span><i style="background:#c3c2b7"></i>Closed without penalty</span></div>
+<div class="vr" title="m = 0: $158.3M"><span>m = 0</span>
+<div>
+<div class="vb"><i style="width:calc((100% - 66px)*0.9981);background:#2a78d6"></i><b>$158M</b></div></div></div>
+<div class="vr" title="0.1%: $158.6M"><span>0.1%</span>
+<div>
+<div class="vb"><i style="width:calc((100% - 66px)*0.9357);background:#2a78d6"></i><i style="width:calc((100% - 66px)*0.0643);background:#c3c2b7"></i><b>$159M</b></div></div></div>
+<div class="vr" title="0.25%: $158.5M"><span>0.25%</span>
+<div>
+<div class="vb"><i style="width:calc((100% - 66px)*0.8770);background:#2a78d6"></i><i style="width:calc((100% - 66px)*0.1223);background:#c3c2b7"></i><b>$158M</b></div></div></div>
+<div class="vr" title="0.5%: $157.6M"><span>0.5%</span>
+<div>
+<div class="vb"><i style="width:calc((100% - 66px)*0.7844);background:#2a78d6"></i><i style="width:calc((100% - 66px)*0.2093);background:#c3c2b7"></i><b>$158M</b></div></div></div>
+<div class="vr" title="1%: $156.1M"><span>1%</span>
+<div>
+<div class="vb"><i style="width:calc((100% - 66px)*0.6791);background:#2a78d6"></i><i style="width:calc((100% - 66px)*0.3052);background:#c3c2b7"></i><b>$156M</b></div></div></div>
+<div class="vr" title="2%: $152.8M"><span>2%</span>
+<div>
+<div class="vb"><i style="width:calc((100% - 66px)*0.5656);background:#2a78d6"></i><i style="width:calc((100% - 66px)*0.3979);background:#c3c2b7"></i><b>$153M</b></div></div></div></figure>
+
 <table>
 <colgroup>
 <col />
@@ -827,73 +1473,166 @@
 <col />
 </colgroup>
 <thead>
+
 <tr class="header">
+
 <th>m</th>
+
 <th>Lending: kept by borrowers</th>
-<th>Lending: closed at P_res with no penalty</th>
+
+<th>Lending: closed at P<sub>res</sub> with no penalty</th>
+
 <th>Lending: verdicts that change with a different price source</th>
 </tr>
 </thead>
 <tbody>
+
 <tr class="odd">
+
 <td>0</td>
+
 <td>$158.3M</td>
+
 <td>$0</td>
+
 <td>0.93%</td>
 </tr>
+
 <tr class="even">
+
 <td>0.1%</td>
+
 <td>$148.4M</td>
+
 <td>$10.2M</td>
+
 <td>0.78%</td>
 </tr>
+
 <tr class="odd">
+
 <td>0.25%</td>
+
 <td>$139.1M</td>
+
 <td>$19.4M</td>
+
 <td>0.63%</td>
 </tr>
+
 <tr class="even">
+
 <td>0.5%</td>
+
 <td>$124.4M</td>
+
 <td>$33.2M</td>
+
 <td>0.52%</td>
 </tr>
+
 <tr class="odd">
+
 <td>1%</td>
+
 <td>$107.7M</td>
+
 <td>$48.4M</td>
+
 <td>0.35%</td>
 </tr>
+
 <tr class="even">
+
 <td>2%</td>
+
 <td>$89.7M</td>
+
 <td>$63.1M</td>
+
 <td>0.12%</td>
 </tr>
 </tbody>
 </table>
+
 <p>300-second window, 95,680 liquidations, 2020 to 2026.</p>
+
 <ul>
-<li><p><strong>Noise is small.</strong> Even at m = 0, only 0.93% of lending verdicts change if the deciding price comes from Binance alone instead of several exchanges.</p></li>
-<li><p>A bonus in the zone would be expensive. At m = 0.5% it would take $33.2M from lending borrowers and put the same $33.2M of penalties in the zone an attacker would use.</p></li>
-<li><p><strong>The band still earns its place.</strong> Of positions restored within 0.5% of the line, 56% to 72% fall back below it within 1 hour and 86% to 93% within 24 hours, assuming no repayment or added collateral, against 19% within 1 hour for positions above 1.02. Closing them at P_res with no penalty saves a second liquidation. This is why m starts at 0.5% and is set per market.</p></li>
-<li><p>The perps vault is paid by the gradual take, not by m. Perps have no margin zone, so there is no zone bonus to sweep there (4.1).</p></li>
+
+<li>
+<p><strong>Noise is small.</strong> Even at m = 0, only 0.93% of lending verdicts change if the deciding price comes from Binance alone instead of several exchanges.</p></li>
+
+<li>
+<p>A bonus in the zone would be expensive.
+At m = 0.5% it would take $33.2M from lending borrowers and put the same $33.2M of penalties in the zone an attacker would use.</p></li>
+
+<li>
+<p><strong>The band still earns its place.</strong> Of positions restored within 0.5% of the line, 56% to 72% fall back below it within 1 hour and 86% to 93% within 24 hours, assuming no repayment or added collateral, against 19% within 1 hour for positions above 1.02.
+Closing them at P<sub>res</sub> with no penalty saves a second liquidation.
+This is why m starts at 0.5% and is set per market.</p></li>
+
+<li>
+<p>The perps vault is paid by the gradual take, not by m.
+Perps have no margin zone, so there is no zone bonus to sweep there (4.1).</p></li>
 </ul>
-<h2 id="borrowers-and-traders">7. Borrowers and traders</h2>
-<p>Borrowers are the ones CATT pays, and their interests mostly line up with the design. The two risks are borrowers rescuing liquidations that were fair, and borrowers living closer to the line.</p>
-<p><strong>Who gains.</strong> With a 300-second window, lending borrowers keep $157.6M of $521M in penalties through the fork, and $403.9M with the sliding penalty at s = 2. Perps traders keep positions worth $326.2M on Hyperliquid ($158.1M excluding 10 Oct 2025; $36.8M of it on positions liquidated again within 24 hours) and $18.0M on GMX v2. Most of it goes to positions liquidated on a protocol price below the market price: about 30% of lending liquidations were at or above the line at the market price, and 66% to 94% of those get undone. The typical position was 0.28% below the line.</p>
-<p><strong>Curing during a fork.</strong> Repayments and added collateral run before liquidations of the same position within a block, as Hyperliquid runs cancels before new orders. A borrower who sees the trigger can cure at the honest price without racing anyone. A cure counts if it brings HF back above 1 at the worse of P_fast and P_slow, so it holds in whichever timeline is kept, including the middle rungs of a price ladder. The lender is then made whole by the borrower rather than by a sale.</p>
-<p><strong>No off-market prices from the ladder.</strong> Rung prices only decide which positions are liquidated. If a liquidation sits just below a borrower’s own price, pushing the price down to set it off cannot buy an off-market price for a borrow or trade, because those are priced at P_slow or P_fast, never at the rung.</p>
-<p><strong>Borrowing on an old price.</strong> In a real crash, timeline S still values collateral at the slow price, which is too high. Keeping whole timelines means a loan on a discarded timeline never happened, but a borrower can still act only where the loan is bigger. Anything that adds risk during a fork must therefore pass at the worse of the two prices on every timeline, or it fails everywhere.</p>
-<p><strong>Borrowing closer to the line.</strong> Using 45 snapshots of every Aave v2/v3 borrower on Ethereum: people borrowing stablecoins against ETH keep wide safety buffers (typical health factor 1.5 to 2.8). If they kept the same risk of a liquidation that sticks, they would trim buffers by 7% to 22%. That would move their debt within 1% of the line from about zero to $0.2M to $0.6M on average, which is small. The debt that does sit near the line ($49M within 0.5% and $161M within 1%, on average) is staked-ETH loops and stablecoin pairs, which only a depeg reaches: through the depeg trigger for stablecoin pairs, and through the depeg monitor for staked ETH. That is where behaviour change would matter.</p>
-<p><strong>Loops and stable pairs on the depeg trigger.</strong> These borrowers do react to depeg risk. After the staked-ETH discount widened in May 2022, the share of their debt within 5% of the line fell from 44% to 4%, and the book shrank from $2.1B to $0.5B. It went back to 50% to 70% within 5% only in 2024 to 2026, once depeg swings had become small.</p>
-<p>On Binance, staked ETH (BETH/ETH, then WBETH/ETH) fell more than 1% below its daily median about 17 times a year, and 57% of those drops were back within five minutes. USDC/USDT fell more than 1% about once a year, and 86% of those drops recovered; the March 2023 depeg is the one that would have stood.</p>
-<p>A borrower who keeps the same yearly risk of a liquidation that sticks could cut a staked-ETH buffer by 20% to 32%. Applied to every loop and stable-pair borrower, debt within 1% of the line rises from $161M to $405M on average ($211M to $414M in 2024 to 2026), and debt within 0.5% rises from $49M to $98M. This is the one place where CATT visibly moves borrowers toward the line. It raises what a depeg push could reach, though under the design such a push earns nothing (Appendix A).</p>
-<p>This is why the design prices staked ETH, and yield-bearing stablecoins such as USDe and sUSDe, at the issuer’s exchange rate, as many lending markets do today, with no market-price fork trigger. On 10 Oct 2025, WBETH on Binance fell to 0.20 ETH for over an hour, and under a five-minute window on Binance alone a market-price liquidation would have stood. Because the rate can miss a real loss, a depeg monitor watches the market instead: if the median across venues stays well below the issuer’s rate, or redemptions stop, new deposits and new borrowing against the asset pause, while repayments, added collateral and liquidations at the issuer’s rate continue. If the depeg lasts, the asset can be switched, with notice, to its market price less a capped discount, and it then takes the depeg trigger like any market asset. The thresholds, notice period and discount cap are proposals to be set on the testnet.</p>
-<p><strong>Inside knowledge during a fork.</strong> Fast traders see outside prices first and can pile onto the timeline likely to win. Since one whole timeline is kept, this is a smaller version of today’s speed advantage, not a new way to extract money. A delayed-order design would be a useful comparison.</p>
-<p><strong>Checked and blocked.</strong> Pushing P_res up to save a fair liquidation means moving the deciding price for the whole window, which the volume floor makes costly (6.3). Pushing the fast price back to end a fork early is blocked by the fixed fork length.</p>
-<h2 id="summary-by-group">8. Summary by group</h2>
+
+<h2 id="borrowers-and-traders">7.
+Borrowers and traders</h2>
+
+<p>Borrowers are the ones CATT pays, and their interests mostly line up with the design.
+The two risks are borrowers rescuing liquidations that were fair, and borrowers living closer to the line.</p>
+
+<p><strong>Who gains.</strong> With a 300-second window, lending borrowers keep $157.6M of $521M in penalties through the fork, and $403.9M with the sliding penalty at s = 2.
+Perps traders keep positions worth $326.2M on Hyperliquid ($158.1M excluding 10 Oct 2025; $36.8M of it on positions liquidated again within 24 hours) and $18.0M on GMX v2.
+Most of it goes to positions liquidated on a protocol price below the market price: about 30% of lending liquidations were at or above the line at the market price, and 66% to 94% of those get undone.
+The typical position was 0.28% below the line.</p>
+
+<p><strong>Curing during a fork.</strong> Repayments and added collateral run before liquidations of the same position within a block, as Hyperliquid runs cancels before new orders.
+A borrower who sees the trigger can cure at the honest price without racing anyone.
+A cure counts if it brings HF back above 1 at the worse of P<sub>fast</sub> and P<sub>slow</sub>, so it holds in whichever timeline is kept, including the middle rungs of a price ladder.
+The lender is then made whole by the borrower rather than by a sale.</p>
+
+<p><strong>No off-market prices from the ladder.</strong> Rung prices only decide which positions are liquidated.
+If a liquidation sits just below a borrower’s own price, pushing the price down to set it off cannot buy an off-market price for a borrow or trade, because those are priced at P<sub>slow</sub> or P<sub>fast</sub>, never at the rung.</p>
+
+<p><strong>Borrowing on an old price.</strong> In a real crash, timeline S still values collateral at the slow price, which is too high.
+Keeping whole timelines means a loan on a discarded timeline never happened, but a borrower can still act only where the loan is bigger.
+Anything that adds risk during a fork must therefore pass at the worse of the two prices on every timeline, or it fails everywhere.</p>
+
+<p><strong>Borrowing closer to the line.</strong> Using 45 snapshots of every Aave v2/v3 borrower on Ethereum: people borrowing stablecoins against ETH keep wide safety buffers (typical health factor 1.5 to 2.8).
+If they kept the same risk of a liquidation that sticks, they would trim buffers by 7% to 22%.
+That would move their debt within 1% of the line from about zero to $0.2M to $0.6M on average, which is small.
+The debt that does sit near the line ($49M within 0.5% and $161M within 1%, on average) is staked-ETH loops and stablecoin pairs, which only a depeg reaches: through the depeg trigger for stablecoin pairs, and through the depeg monitor for staked ETH.
+That is where behaviour change would matter.</p>
+
+<p><strong>Loops and stable pairs on the depeg trigger.</strong> These borrowers do react to depeg risk.
+After the staked-ETH discount widened in May 2022, the share of their debt within 5% of the line fell from 44% to 4%, and the book shrank from $2.1B to $0.5B.
+It went back to 50% to 70% within 5% only in 2024 to 2026, once depeg swings had become small.</p>
+
+<p>On Binance, staked ETH (BETH/ETH, then WBETH/ETH) fell more than 1% below its daily median about 17 times a year, and 57% of those drops were back within five minutes.
+USDC/USDT fell more than 1% about once a year, and 86% of those drops recovered; the March 2023 depeg is the one that would have stood.</p>
+
+<p>A borrower who keeps the same yearly risk of a liquidation that sticks could cut a staked-ETH buffer by 20% to 32%.
+Applied to every loop and stable-pair borrower, debt within 1% of the line rises from $161M to $405M on average ($211M to $414M in 2024 to 2026), and debt within 0.5% rises from $49M to $98M.
+This is the one place where CATT visibly moves borrowers toward the line.
+It raises what a depeg push could reach, though under the design such a push earns nothing (Appendix A).</p>
+
+<p>This is why the design prices staked ETH, and yield-bearing stablecoins such as USDe and sUSDe, at the issuer’s exchange rate, as many lending markets do today, with no market-price fork trigger.
+On 10 Oct 2025, WBETH on Binance fell to 0.20 ETH for over an hour, and under a five-minute window on Binance alone a market-price liquidation would have stood.
+Because the rate can miss a real loss, a depeg monitor watches the market instead: if the median across venues stays well below the issuer’s rate, or redemptions stop, new deposits and new borrowing against the asset pause, while repayments, added collateral and liquidations at the issuer’s rate continue.
+If the depeg lasts, the asset can be switched, with notice, to its market price less a capped discount, and it then takes the depeg trigger like any market asset.
+The thresholds, notice period and discount cap are proposals to be set on the testnet.</p>
+
+<p><strong>Inside knowledge during a fork.</strong> Fast traders see outside prices first and can pile onto the timeline likely to win.
+Since one whole timeline is kept, this is a smaller version of today’s speed advantage, not a new way to extract money.
+A delayed-order design would be a useful comparison.</p>
+
+<p><strong>Checked and blocked.</strong> Pushing P<sub>res</sub> up to save a fair liquidation means moving the deciding price for the whole window, which the volume floor makes costly (6.3).
+Pushing the fast price back to end a fork early is blocked by the fixed fork length.</p>
+
+<h2 id="summary-by-group">8.
+Summary by group</h2>
+
 <table>
 <colgroup>
 <col />
@@ -903,124 +1642,277 @@
 <col />
 </colgroup>
 <thead>
+
 <tr class="header">
+
 <th>Group</th>
+
 <th>Needs to be true</th>
+
 <th>Holds?</th>
+
 <th>How the design gets there</th>
+
 <th>Evidence</th>
 </tr>
 </thead>
 <tbody>
+
 <tr class="odd">
+
 <td>Validators</td>
+
 <td>Cannot pick the start, the trades counted or the fast price</td>
+
 <td>Only with the oracle protections</td>
+
 <td>Validator reports from a two-thirds quorum, stake-weighted median report, window on exchange clock, hidden reports, fallback to the last slow price</td>
+
 <td>The block-proposer study</td>
 </tr>
+
 <tr class="even">
+
 <td>Liquidators</td>
+
 <td>Cannot race, withhold or take a free look</td>
+
 <td>Yes</td>
+
 <td>Chain runs liquidation in each block into the vault, after repayments; open liquidators take the overflow</td>
+
 <td>Liquidity test; the margin study</td>
 </tr>
+
 <tr class="odd">
+
 <td>Lending vault</td>
+
 <td>Income covers buy-back losses and price risk</td>
-<td>Yes (97% of the bonus, waiting)</td>
+
+<td>Yes on average; quiet years need the top-up</td>
+
 <td>Wait to hedge; sliding penalty with s starting at 2; withdrawals paused during forks</td>
+
 <td>The vault hedging study, the vault funding study and the sliding-penalty analysis</td>
 </tr>
+
 <tr class="even">
+
 <td>Perps vault</td>
+
 <td>Income covers buy-back losses and price risk</td>
+
 <td>Yes with the gradual take; crash-day shortfalls fall on the vault cap and overflow path</td>
+
 <td>The vault keeps a share of the remaining maintenance margin, from zero at the line to the full margin at the take band past it, the larger of 250 bp and the margin ($65.2M on Hyperliquid; $13.2M net on BTC and ETH with no top-up); optional free close-out for traders</td>
+
 <td>The deciding-price study, the vault hedging study and the final-rules replay</td>
 </tr>
+
 <tr class="odd">
+
 <td>Lenders and pool investors</td>
+
 <td>Returns beat alternatives; no extra bad debt</td>
+
 <td>Yes</td>
+
 <td>None needed</td>
+
 <td>Liquidity test</td>
 </tr>
+
 <tr class="even">
+
 <td>HLP-style depositors</td>
+
 <td>Returns beat alternatives without crash gains</td>
+
 <td>Yes; extra pay for risk roughly halves</td>
+
 <td>Earn from fees and market-making</td>
+
 <td>Liquidity test, gap split</td>
 </tr>
+
 <tr class="odd">
+
 <td>Market makers</td>
+
 <td>Keep quoting through forks</td>
+
 <td>Unknown</td>
+
 <td>Reversal insurance; measure crash quoting</td>
+
 <td>Crash depth: the fast-price study; forks not measured</td>
 </tr>
+
 <tr class="even">
+
 <td>Margin-zone attacker</td>
+
 <td>A sweep earns nothing</td>
+
 <td>Yes</td>
+
 <td>No bonus in the band; median fast price with a hold period; depth rule for venues</td>
+
 <td>The margin study; rough push cost</td>
 </tr>
+
 <tr class="odd">
+
 <td>Deciding-price attacker</td>
-<td>Moving P_res costs more than k times the value at stake</td>
-<td>Yes, except at T_max</td>
+
+<td>Moving P<sub>res</sub> costs more than k times the value at stake</td>
+
+<td>Yes, except at T<sub>max</sub></td>
+
 <td>Sliding penalty at s = 2; gradual perps take; volume floor of twice the collateral or notional; midpoint extension; position caps for thin assets; count all value on the window</td>
+
 <td>The deciding-price study and the sliding-penalty analysis</td>
 </tr>
+
 <tr class="even">
+
 <td>Clogger</td>
+
 <td>Locked withdrawals and off-chain hedges stay bounded</td>
+
 <td>Yes, with a costly fast price</td>
+
 <td>Median fast price with a hold period; fixed fork end; whole-system forks with no cap</td>
+
 <td>The fork-frequency study and the griefing study</td>
 </tr>
+
 <tr class="odd">
+
 <td>Borrowers</td>
+
 <td>Cannot rescue fair liquidations or borrow on old prices</td>
+
 <td>Yes</td>
-<td>Cures run first and must restore HF above 1 at the worse of P_fast and P_slow; worse-price rule for new risk</td>
+
+<td>Cures run first and must restore HF above 1 at the worse of P<sub>fast</sub> and P<sub>slow</sub>; worse-price rule for new risk</td>
+
 <td>Reasoned</td>
 </tr>
 </tbody>
 </table>
-<h2 id="a-cdp-version">9. A CDP version</h2>
+
+<h2 id="a-cdp-version">9.
+A CDP version</h2>
+
 <p>The incentives above carry over to a CDP with three differences.</p>
+
 <ol type="1">
-<li><p><strong>Fewer parties hold forked state.</strong> Only vault owners and the stability pool or vault differ between timelines. Stablecoin holders do not, so the lender and market-maker sections (5) mostly fall away, and clogging locks only vault owners’ withdrawals.</p></li>
-<li><p><strong>The stability pool is the vault.</strong> It repays debt with stablecoin it already holds, waits for the verdict, and is paid from borrow interest plus discounted collateral, which is the funding model the vault funding study proposes. In a Liquity-style CDP no keeper chooses whether to liquidate, so the question in 3.2 does not arise; in a Maker-style auction it does.</p></li>
-<li><p><strong>New routes to check.</strong> Redemptions and minting priced during a fork could be used to push vaults toward the line or to move value between timelines. The simplest rule holds both for vaults inside a fork until it resolves, so stablecoin balances never differ between timelines.</p></li>
+
+<li>
+<p><strong>Fewer parties hold forked state.</strong> Only vault owners and the stability pool or vault differ between timelines.
+Stablecoin holders do not, so the lender and market-maker sections (5) mostly fall away, and clogging locks only vault owners’ withdrawals.</p></li>
+
+<li>
+<p><strong>The stability pool is the vault.</strong> It repays debt with stablecoin it already holds, waits for the verdict, and is paid from borrow interest plus discounted collateral, which is the funding model the vault funding study proposes.
+In a Liquity-style CDP no keeper chooses whether to liquidate, so the question in 3.2 does not arise; in a Maker-style auction it does.</p></li>
+
+<li>
+<p><strong>New routes to check.</strong> Redemptions and minting priced during a fork could be used to push vaults toward the line or to move value between timelines.
+The simplest rule holds both for vaults inside a fork until it resolves, so stablecoin balances never differ between timelines.</p></li>
 </ol>
+
 <p>The manipulation and validator figures (6.3 and 2.2) already include the Maker and Liquity v1 liquidations in the Phase 2 Ethereum replay.</p>
 
+
 <h2 id="appendix-a-formal-results">Appendix A: Formal results</h2>
-<p>This appendix states the paper’s main incentive claims as propositions and proves them under stated assumptions. Sections 2 to 7 measure how close real markets come to those assumptions.</p>
-<p><strong>Setting.</strong> One fork, triggered at fast price P = P_fast, decided at P_res. Write r = (P_res − P)/P for the price move over the window. A liquidation of q units of collateral stands with probability p. The liquidation step of the chain hands it to the vault, which earns b·qP if it stands (the penalty, or the fee on perps). The vault either hedges at once, at cost c_h, or waits for the verdict and then sells, at cost c_w.</p>
+
+<p>This appendix states the paper’s main incentive claims as propositions and proves them under stated assumptions.
+Sections 2 to 7 measure how close real markets come to those assumptions.</p>
+
+<p><strong>Setting.</strong> One fork, triggered at fast price P = P<sub>fast</sub>, decided at P<sub>res</sub>.
+Write r = (P<sub>res</sub> − P)/P for the price move over the window.
+A liquidation of q units of collateral stands with probability p.
+The liquidation step of the chain hands it to the vault, which earns b·qP if it stands (the penalty, or the fee on perps).
+The vault either hedges at once, at cost c_h, or waits for the verdict and then sells, at cost c_w.</p>
+
 <p><strong>Proposition 1 (when to hedge).</strong> Waiting is better than hedging at once exactly when</p>
+
 <p><span class="eq"><em>q</em><em>P</em> ⋅ <em>E</em>[<em>r</em>] &gt; <em>c</em><sub>w</sub> − <em>c</em><sub>h</sub>,</span></p>
+
 <p>where E[r] is the unconditional expected move over the window.</p>
-<p><em>Proof.</em> Hedging at once sells at P. If the liquidation stands the vault keeps b·qP; if it is undone it must buy the collateral back at P_res, losing qP·r. So E[π_hedge] = p·b·qP − (1 − p)·qP·E[r | undone] − c_h. Waiting earns nothing if the liquidation is undone and b·qP + qP·r if it stands, so E[π_wait] = p·(b·qP + qP·E[r | stands]) − c_w. The difference is E[π_wait] − E[π_hedge] = qP·(p·E[r | stands] + (1 − p)·E[r | undone]) − (c_w − c_h) = qP·E[r] − (c_w − c_h). ∎</p>
-<p>After a liquidation trigger the price tends to recover (that is why liquidations are undone), so E[r] &gt; 0 and waiting wins. The lending replay agrees: waiting is about $20M ahead (4.1). Where moves keep running after the trigger, as on Hyperliquid’s smaller coins, E[r] can be negative and hedging at once is better (4.1, other coins).</p>
-<p><strong>Proposition 2 (no gain from sweeping the margin zone).</strong> Suppose an attacker pays K &gt; 0 to push P_fast across the liquidation line of a set of positions, without moving P_res. Then the attacker’s payoff is −K.</p>
-<p><em>Proof.</em> Take any position the push triggers. If its HF at P_res is at least 1 + m, it is restored and pays nothing. If its HF at P_res is between 1 and 1 + m, it is closed at P_res with no penalty and no bonus, so nobody earns anything from it. If its HF at P_res is below 1, the liquidation stands, but the chain hands it to the vault, not to the attacker, and the same position would have been liquidated once the honest price crossed the line. So no case pays the attacker, and the payoff is −K. ∎</p>
-<p>The result needs two rules together: no bonus in the zone, and liquidation as a step of the chain. Either one alone leaves a gain (6.2).</p>
-<p><strong>Proposition 3 (the sliding penalty and the volume floor make a deciding-price push unprofitable).</strong> Let each position i pay the penalty π_i = min(B_i, s·max(0, 1 − HF_i))·C_i, where C_i is its collateral value, B_i its cap and HF_i its health factor at P_res. Let Coll = Σ C_i over everything that settles on the window. Assume that holding P_res a relative distance d away from the market costs at least d·W, where W is the window’s traded volume (the the deciding-price study cost model). If the window stays open until W ≥ s·Coll, then no push of any size gains more than it costs.</p>
-<p><em>Proof.</em> HF_i is proportional to price, so a relative push d changes HF_i by HF_i·d. The penalty is non-zero only where HF_i &lt; 1, so there the change in HF_i is at most d, and positions moved across the line from above change by d to first order. The rate s·(1 − HF_i) therefore changes by at most s·d, and the cap B_i can only reduce the change. Summing, the total change in penalties is at most s·d·Coll. The push costs at least d·W ≥ d·s·Coll. So gain ≤ cost for every d. ∎</p>
-<p>Two limits follow from the assumptions. If the window reaches T_max before W ≥ s·Coll, the bound no longer holds (6.3). And Coll must include every contract that settles on the window; a payoff settled elsewhere on P_res is outside the bound. Requiring W ≥ k·s·Coll gives the safety factor k of Section 1. The same argument covers the perps take, which a push d changes by at most (mm / b)·d·N ≤ d·N, since the take band b is at least mm, against a window that must hold twice the notional N; the bound therefore holds in every market.</p>
-<p><strong>Proposition 4 (no race and no free look).</strong> In each block the chain applies, in order, the included repayments and added collateral, then its liquidation step, then open liquidators. Then, for any transactions included in the block, the set of positions liquidated does not depend on who submitted transactions or in what order they were placed.</p>
-<p><em>Proof.</em> The liquidation step takes every position below the line at the fast price after cures have been applied, and no transaction can run between cures and the step. Open liquidators act only on what the vault cannot take, after the step. So the outcome depends only on the included cures and the price. ∎</p>
-<p>What remains is inclusion: a builder can still leave out a cure. That is the censorship risk of Section 2.</p>
-<p><strong>Proposition 5 (the ladder creates no off-market price).</strong> Every action other than a liquidation is priced at P_slow in timeline S and at P_fast in every other timeline. Then every action on the kept timeline is priced at P_slow or at P_fast.</p>
+
+<p><em>Proof.</em> Hedging at once sells at P.
+If the liquidation stands the vault keeps b·qP; if it is undone it must buy the collateral back at P<sub>res</sub>, losing qP·r.
+So E[π_hedge] = p·b·qP − (1 − p)·qP·E[r | undone] − c_h.
+Waiting earns nothing if the liquidation is undone and b·qP + qP·r if it stands, so E[π_wait] = p·(b·qP + qP·E[r | stands]) − c_w.
+The difference is E[π_wait] − E[π_hedge] = qP·(p·E[r | stands] + (1 − p)·E[r | undone]) − (c_w − c_h) = qP·E[r] − (c_w − c_h). ∎</p>
+
+<p>After a liquidation trigger the price tends to recover (that is why liquidations are undone), so E[r] &gt; 0 and waiting wins.
+The lending replay agrees: waiting is about $20M ahead (4.1).
+Where moves keep running after the trigger, as they can on smaller coins in a crash, E[r] can be negative and hedging at once is better.</p>
+
+<p><strong>Proposition 2 (no gain from sweeping the margin zone).</strong> Suppose an attacker pays K &gt; 0 to push P<sub>fast</sub> across the liquidation line of a set of positions, without moving P<sub>res</sub>.
+Then the attacker’s payoff is −K.</p>
+
+<p><em>Proof.</em> Take any position the push triggers.
+If its HF at P<sub>res</sub> is at least 1 + m, it is restored and pays nothing.
+If its HF at P<sub>res</sub> is between 1 and 1 + m, it is closed at P<sub>res</sub> with no penalty and no bonus, so nobody earns anything from it.
+If its HF at P<sub>res</sub> is below 1, the liquidation stands, but the chain hands it to the vault, not to the attacker, and the same position would have been liquidated once the honest price crossed the line.
+So no case pays the attacker, and the payoff is −K. ∎</p>
+
+<p>The result needs two rules together: no bonus in the zone, and liquidation as a step of the chain.
+Either one alone leaves a gain (6.2).</p>
+
+<p><strong>Proposition 3 (the sliding penalty and the volume floor make a deciding-price push unprofitable).</strong> Let each position i pay the penalty π_i = min(B_i, s·max(0, 1 − HF_i))·C_i, where C_i is its collateral value, B_i its cap and HF_i its health factor at P<sub>res</sub>.
+Let Coll = Σ C_i over everything that settles on the window.
+Assume that holding P<sub>res</sub> a relative distance d away from the market costs at least d·W, where W is the window’s traded volume (the deciding-price study cost model).
+If the window stays open until W ≥ s·Coll, then no push of any size gains more than it costs.</p>
+
+<p><em>Proof.</em> HF_i is proportional to price, so a relative push d changes HF_i by HF_i·d.
+The penalty is non-zero only where HF_i &lt; 1, so there the change in HF_i is at most d, and positions moved across the line from above change by d to first order.
+The rate s·(1 − HF_i) therefore changes by at most s·d, and the cap B_i can only reduce the change.
+Summing, the total change in penalties is at most s·d·Coll.
+The push costs at least d·W ≥ d·s·Coll.
+So gain ≤ cost for every d. ∎</p>
+
+<p>Two limits follow from the assumptions.
+If the window reaches T<sub>max</sub> before W ≥ s·Coll, the bound no longer holds (6.3).
+And Coll must include every contract that settles on the window; a payoff settled elsewhere on P<sub>res</sub> is outside the bound.
+Requiring W ≥ k·s·Coll gives the safety factor k of Section 1.
+The same argument covers the perps take, which a push d changes by at most (mm / b)·d·N ≤ d·N, since the take band b is at least mm, against a window that must hold twice the notional N; the bound therefore holds in every market.</p>
+
+<p><strong>Proposition 4 (no race and no free look).</strong> In each block the chain applies, in order, the included repayments and added collateral, then its liquidation step, then open liquidators.
+Then, for any transactions included in the block, the set of positions liquidated does not depend on who submitted transactions or in what order they were placed.</p>
+
+<p><em>Proof.</em> The liquidation step takes every position below the line at the fast price after cures have been applied, and no transaction can run between cures and the step.
+Open liquidators act only on what the vault cannot take, after the step.
+So the outcome depends only on the included cures and the price. ∎</p>
+
+<p>What remains is inclusion: a builder can still leave out a cure.
+That is the censorship risk of Section 2.</p>
+
+<p><strong>Proposition 5 (the ladder creates no off-market price).</strong> Every action other than a liquidation is priced at P<sub>slow</sub> in timeline S and at P<sub>fast</sub> in every other timeline.
+Then every action on the kept timeline is priced at P<sub>slow</sub> or at P<sub>fast</sub>.</p>
+
 <p><em>Proof.</em> Exactly one whole timeline is kept, and it is S or one of the others; each prices actions at one of the two prices. ∎</p>
+
 <p>So a borrower who pushes the price to set off a nearby liquidation cannot borrow or trade at a rung’s price, which closes the route raised in Section 7.</p>
-<p><strong>Proposition 6 (what a block builder can still decide).</strong> Let each validator commit to a P_res report before the window is known, with dishonest validators holding less than a third of stake, and let the window start at a time fixed by venue data. Then the stake-weighted median of the included reports lies between the lowest and highest honest report, whatever the builder includes or leaves out, as long as the included reports carry at least two thirds of stake, which a valid block must.</p>
-<p><em>Proof.</em> With at least two thirds of stake included and less than a third dishonest, honest stake is more than half of the included stake. The stake-weighted median therefore has honest stake at or below it and honest stake at or above it, so it lies between honest reports. ∎</p>
+
+<p><strong>Proposition 6 (what a block builder can still decide).</strong> Let each validator commit to a P<sub>res</sub> report before the window is known, with dishonest validators holding less than a third of stake, and let the window start at a time fixed by venue data.
+Then the stake-weighted median of the included reports lies between the lowest and highest honest report, whatever the builder includes or leaves out, as long as the included reports carry at least two thirds of stake, which a valid block must.</p>
+
+<p><em>Proof.</em> With at least two thirds of stake included and less than a third dishonest, honest stake is more than half of the included stake.
+The stake-weighted median therefore has honest stake at or below it and honest stake at or above it, so it lies between honest reports. ∎</p>
+
 <p>The builder’s influence is then limited to the spread between honest reports, which the block-proposer study finds small once every validator uses the same window (2.2).</p>
-<p><strong>Taken together.</strong> Under these assumptions, playing fair is a best response for every group the paper studies. Nothing is left to win by racing (Proposition 4). Pushing the fast price earns nothing (Proposition 2). Pushing the deciding price costs more than it gains (Proposition 3). The ladder offers no off-market price (Proposition 5). Validators’ influence over the deciding price is bounded (Proposition 6). The vault’s choice between hedging and waiting is a pricing question, not an incentive failure (Proposition 1). The assumptions that real markets can break are the linear push cost, the window reaching T_max, less than a third of stake dishonest, and builder censorship of cures.</p>
+
+<p><strong>Taken together.</strong> Under these assumptions, playing fair is a best response for every group the paper studies.
+Nothing is left to win by racing (Proposition 4).
+Pushing the fast price earns nothing (Proposition 2).
+Pushing the deciding price costs more than it gains (Proposition 3).
+The ladder offers no off-market price (Proposition 5).
+Validators’ influence over the deciding price is bounded (Proposition 6).
+The vault’s choice between hedging and waiting is a pricing question, not an incentive failure (Proposition 1).
+The assumptions that real markets can break are the linear push cost, the window reaching T<sub>max</sub>, less than a third of stake dishonest, and builder censorship of cures.</p>

@@ -127,7 +127,7 @@
 <li><strong>Thin assets fork far more often.</strong> At δ = 1% the sample contains 4,270 forks for BTC and 8,278 for ETH, against 43,872 for CRV.</li>
 <li><strong>A shorter window is not a remedy.</strong> Setting T = 60 s reduces the count about sixfold, but renders the deciding price roughly five times cheaper to displace.</li>
 </ul>
-<h2 id="implications">Implications</h2>
+<h2 id="relation-to-the-final-rules">Relation to the final rules</h2><p>This study was conducted under an earlier formulation, and its counts have not been measured again. It takes the slow price as a volume-weighted average on one venue, where the final rules use a volume-weighted median across several, and it closes a fork once the gap has narrowed, where they close it when the window ends. The second difference should matter little, since the median fork here already closes exactly at T. The counts are best read as an order of magnitude, and as a description of load.</p><h2 id="implications">Implications</h2>
 <ul>
 <li>Forking on price movement requires triggers that respond to a crossing rather than a level, a persistence requirement, and deduplication by market and direction.</li>
 <li>The threshold δ should reflect each market's volatility, so that forks are not concentrated on the thinnest assets.</li>

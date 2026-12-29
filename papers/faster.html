@@ -68,7 +68,7 @@
 <p>Here L<sub>q</sub> is the oracle error at the q-th percentile, M<sub>q</sub> the market's movement during execution, and s the slippage. A faster oracle affects only the first term, so that at equal safety</p>
 <p class="eq">ΔLT = [L<sub>q</sub>(current oracle) − L<sub>q</sub>(fast price)] / (1 + i)</p>
 
-<p><strong>The borrower's buffer.</strong> A borrower maintains a health factor of 1 + h so as not to be liquidated by a transient movement. Under CATT a position is judged at an average over T seconds, and a movement that reverses within T is undone. The borrower need no longer provide for the distance between the low and that average:</p>
+<p><strong>The borrower's buffer.</strong> A borrower maintains a health factor of 1 + h so as not to be liquidated by a transient movement. Under CATT a position is judged at a price measured over T seconds, taken here as an average (the final rules use a volume-weighted median), and a movement that reverses within T is undone. The borrower need no longer provide for the distance between the low and that average:</p>
 <p class="eq">Δh(T) = the q-th percentile of (P̄<sub>T</sub> − min P) / P̄<sub>T</sub> over the window</p>
 
 <p>Since HF = LT × C / D, a borrower holding a health factor H requires collateral C = H × D / LT, from which the collateral released by either change follows directly.</p>

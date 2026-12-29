@@ -2,7 +2,6 @@
   'use strict';
   const $ = id => document.getElementById(id);
   const SEC_YR = 365 * 86400;
-  const NOCLOSE = 65535;
 
   // ---------- formatting
   const fmtUSD = v => {
@@ -46,11 +45,7 @@
 
   // ================= HISTORICAL =================
   let D = null, META = null;
-  const ANCHOR = seg('anchor', () => load(ANCHOR()).catch(loadErr)), TIEB = seg('tie', update), RULE = seg('rule', update), SETTLE = seg('settle', update), Q = seg('q', update);
-  const TMAXV = [300, 600, 900, 1800, 3600, 7200, 14400, Infinity];
-  const TMAXL = ['5 min', '10 min', '15 min', '30 min', '1 h', '2 h', '4 h', 'none'];
-  const PERSL = ['none', '1 block (12 s)', '5 blocks (60 s)'];
-
+  const ANCHOR = seg('anchor', () => load(ANCHOR()).catch(loadErr)), RULE = seg('rule', update), Q = seg('q', update);
   const CACHE = {}; let yearsDone = false, loadedAnchor = null;
   async function load(anchor) {
     if (CACHE[anchor]) { META = CACHE[anchor].meta; D = CACHE[anchor].d; loadedAnchor = anchor; update(); return; }
@@ -84,25 +79,17 @@
   }
 
   function params() {
-    const ti = +$('T').value, ei = +$('eps').value, pi = +$('pers').value;
+    const ti = +$('T').value;
     return {
-      ti, ei, pi, T: META.TG[ti], eps: META.EG[ei], tmax: TMAXV[+$('tmax').value],
-      rule: RULE(), b: +$('b').value, tie: TIEB(), m: +$('m').value, trig: $('trig').checked,
-      settle: SETTLE(), fee: +$('fee').value, penOn: $('penOn').checked, pen: +$('pen').value,
+      ti, T: META.TG[ti],
+      rule: RULE(), m: +$('m').value, slideOn: $('slideOn').checked, s: +$('s').value, trig: $('trig').checked,
+      penOn: $('penOn').checked, pen: +$('pen').value,
       exit: $('exit').checked, liqCap: $('liqCap').checked, r: +$('r').value,
       dl: +$('dl').value, df: +$('df').value, ltA: +$('ltA').value, matM: +$('matM').value,
       q: +Q(), measured: $('measured').checked, bD: +$('bD').value * 1e9, bH: +$('bH').value, bLT: +$('bLT').value, bI: +$('bI').value,
       pA: $('pA').checked, pM: $('pM').checked, cE: $('cE').checked, cB: $('cB').checked, y0: +$('y0').value, y1: +$('y1').value,
     };
   }
-
-  function ncdf(x) { // Abramowitz-Stegun
-    const t = 1 / (1 + 0.2316419 * Math.abs(x));
-    const d = 0.3989423 * Math.exp(-x * x / 2);
-    const p = d * t * (0.3193815 + t * (-0.3565638 + t * (1.781478 + t * (-1.821256 + t * 1.330274))));
-    return x > 0 ? 1 - p : p;
-  }
-  const callATM = (sig, tau) => (!sig || tau <= 0) ? 0 : (s => ncdf(s / 2) - ncdf(-s / 2))(sig * Math.sqrt(tau));
 
   function included(i, P) {
     const pr = D.proto[i], cc = D.cc[i], y = D.year[i];
@@ -112,44 +99,34 @@
   }
 
   // Evaluate one event at T index ti. Returns an outcome record (reused object for speed).
-  const nT = () => META.TG.length, nE = () => META.EG.length, nP = () => META.PG.length;
+  // kind: kept (restored or never lost), band (closed without penalty), F (stands), after (S retained, liquidated once the fork closes),
+  // nofork (both prices past the line), nopres (no volume for P_res), nocross (excluded)
+  const nT = () => META.TG.length;
   function evalEvent(i, P, ti, o) {
     const k = i * nT() + ti;
     const pen = P.penOn ? D.debt[i] * P.pen : D.pen[i];
-    o.fork = true; o.verdict = 'F'; o.reason = ''; o.amax = false; o.lock = 0; o.save = 0; o.fee = 0; o.wrong = false; o.reliq = false; o.bad = 0; o.band = false; o.pen = pen;
-    const m0 = D.m0[k];
-    if (D.nocross && D.nocross[i]) { o.fork = false; o.reason = 'nocross'; return o; }
-    if (P.trig && isFinite(m0) && m0 < 0) { o.fork = false; o.reason = 'nofork'; return o; }
-    const T = META.TG[ti];
-    // closing time
-    const ci = ((i * nT() + ti) * nE() + P.ei) * nP() + P.pi;
-    const c = D.close[ci];
-    const closeS = c === NOCLOSE ? Infinity : c;
-    let fallback = false;
-    if (closeS > P.tmax) { fallback = true; }
-    o.lock = Math.min(closeS, P.tmax, META.WG[META.WG.length - 1]);
-    if (D.nopres[k] === 1) { o.reason = 'nopres'; return o; }
-    o.amax = fallback;
-    const mres = D.mres[k], x = D.x[k];
-    let v;
-    if (P.rule === 'B') v = isFinite(mres) ? (mres >= P.m ? 'S' : 'F') : 'F';
-    else v = !isFinite(x) ? 'F' : x >= 0.5 + P.b ? 'F' : x <= 0.5 - P.b ? 'S' : P.tie;
-    o.verdict = v;
-    o.band = P.rule === 'B' && isFinite(mres) && mres >= 0 && mres < P.m;
-    if (o.band) { const sv = D.save[k]; o.save = P.settle === 'cancel' ? (isFinite(sv) ? sv : D.pen[i]) - D.pen[i] + pen : pen; }
-    if (v === 'S') {
-      const save = D.save[k];
-      const base = isFinite(save) ? save : D.pen[i];
-      o.save = P.settle === 'cancel' ? base - D.pen[i] + pen : pen;
-      o.fee = P.fee * D.coll[i] * callATM(D.sigma[i], T / SEC_YR);
-      o.wrong = isFinite(mres) && mres < 0;
-      // bad-debt exposure while reinstated: worst price over the time the fork was open
+    o.kind = 'F'; o.lock = 0; o.save = 0; o.slide = 0; o.paid = pen; o.wrong = false; o.reliq = false; o.bad = 0; o.pen = pen;
+    if (D.nocross && D.nocross[i]) { o.kind = 'nocross'; return o; }
+    const m0 = D.m0[k], mres = D.mres[k], x = D.x[k];
+    const due = hf => P.slideOn ? Math.min(pen, P.s * Math.max(0, -hf) * D.coll[i]) : pen;
+    if (P.trig && isFinite(m0) && m0 < 0) { o.kind = 'nofork'; o.paid = due(m0); o.slide = pen - o.paid; return o; }
+    o.lock = META.TG[ti];
+    if (D.nopres[k] === 1 || !isFinite(mres)) { o.kind = 'nopres'; return o; }
+    const fast = !(isFinite(x) && x < 0.5), past = mres < 0;
+    let kind;
+    if (P.rule === 'B') kind = past ? 'F' : mres < P.m ? 'band' : 'kept';
+    else if (P.rule === 'A') kind = fast ? 'F' : 'kept';
+    else kind = past ? (fast ? 'F' : 'after') : fast && mres < P.m ? 'band' : 'kept';
+    o.kind = kind;
+    if (kind === 'F' || kind === 'after') { o.paid = due(mres); o.slide = pen - o.paid; }
+    else { const sv = D.save[k]; o.save = (isFinite(sv) ? sv : D.pen[i]) - D.pen[i] + pen; o.paid = 0; o.wrong = past; }
+    if (kind === 'kept' || kind === 'after') {
+      // bad-debt exposure while the position is open: worst price up to the close of the fork
       const W = META.WG; let wi = W.length - 1;
       for (let j = 0; j < W.length; j++) if (W[j] >= o.lock) { wi = j; break; }
-      const pw = D.worst[i * W.length + wi];
-      const ma = D.ma[i], mb = D.mb[i];
+      const pw = D.worst[i * W.length + wi], ma = D.ma[i], mb = D.mb[i];
       if (isFinite(pw) && isFinite(ma) && isFinite(mb)) {
-        const mw = Math.min(ma + mb * pw, o.wrong ? mres : Infinity);
+        const mw = Math.min(ma + mb * pw, past ? mres : Infinity);
         o.reliq = mw < 0;
         const cd = D.proto[i] === 0 ? (1 + mw) / P.ltA : (1 + mw) * P.matM;
         if (cd < 1) o.bad = D.debt[i] * (1 - cd);
@@ -160,32 +137,31 @@
 
   function aggregate(P, ti, withDetail) {
     const N = META.N, o = {};
-    const A = { n: 0, pen: 0, forks: 0, nofork: 0, nocross: 0, nocrossPen: 0, S: 0, Z: 0, F: 0, tmaxF: 0, nopres: 0, save: 0, fee: 0, wrong: 0, wrongVal: 0, reliq: 0, bad: 0, nBad: 0,
-      capSecAll: 0, capSecF: 0, lockSum: 0, lockN: 0, coll: 0 };
-    const byYear = {}, locks = withDetail ? [] : null;
+    const A = { n: 0, pen: 0, coll: 0, c: { kept: 0, band: 0, F: 0, after: 0, nofork: 0, nopres: 0, nocross: 0 }, nocrossPen: 0, forks: 0, save: 0, slide: 0, paid: 0, stands: 0,
+      wrong: 0, wrongVal: 0, reliq: 0, bad: 0, nBad: 0, capSecAll: 0, capSecF: 0 };
+    const byYear = {}, rates = withDetail ? [] : null;
     for (let i = 0; i < N; i++) {
       if (!included(i, P)) continue;
       evalEvent(i, P, ti, o);
-      A.n++; A.pen += o.pen; A.coll += D.coll[i];
-      const Y = withDetail ? (byYear[D.year[i]] = byYear[D.year[i]] || { n: 0, pen: 0, net: 0, S: 0, capF: 0, bad: 0, wrong: 0 }) : null;
+      A.n++; A.pen += o.pen; A.coll += D.coll[i]; A.c[o.kind]++;
+      const Y = withDetail ? (byYear[D.year[i]] = byYear[D.year[i]] || { n: 0, pen: 0, save: 0, slide: 0, kept: 0, band: 0, capF: 0, bad: 0 }) : null;
       if (Y) { Y.n++; Y.pen += o.pen; }
-      if (!o.fork) { if (o.reason === 'nocross') { A.nocross++; A.nocrossPen += o.pen; } else A.nofork++; continue; }
-      A.forks++;
-      if (o.amax) A.tmaxF++;
-      if (o.reason === 'nopres') A.nopres++;
-      if (o.verdict === 'S') { A.S++; A.save += o.save; A.fee += o.fee; if (o.wrong) { A.wrong++; A.wrongVal += o.save; } if (o.reliq) A.reliq++; if (o.bad > 0) { A.bad += o.bad; A.nBad++; } }
-      else if (o.band) { A.Z++; A.save += o.save; }
-      else A.F++;
-      const cap = P.exit ? (D.coll[i] + (P.liqCap ? D.debt[i] : 0)) : 0;
-      const cs = cap * o.lock;
-      A.capSecAll += cs; if (o.verdict === 'F' && !o.band) A.capSecF += cs;
-      A.lockSum += o.lock; A.lockN++;
-      if (locks) locks.push(o.lock);
-      if (Y) { if (o.verdict === 'S') { Y.S++; Y.net += o.save - o.fee; Y.bad += o.bad; if (o.wrong) Y.wrong++; } else if (o.band) Y.net += o.save; else Y.capF += cs; }
+      if (o.kind === 'nocross') { A.nocrossPen += o.pen; continue; }
+      A.save += o.save; A.slide += o.slide; A.bad += o.bad;
+      if (o.bad > 0) A.nBad++; if (o.reliq) A.reliq++; if (o.wrong) { A.wrong++; A.wrongVal += o.save; }
+      const stands = o.kind !== 'kept' && o.kind !== 'band';
+      if (stands) { A.stands++; A.paid += o.paid; if (rates && D.coll[i] > 0) rates.push(o.paid / D.coll[i]); }
+      let cs = 0;
+      if (o.kind !== 'nofork') {
+        A.forks++;
+        cs = (P.exit ? D.coll[i] + (P.liqCap ? D.debt[i] : 0) : 0) * o.lock;
+        A.capSecAll += cs; if (stands) A.capSecF += cs;
+      }
+      if (Y) { Y.save += o.save; Y.slide += o.slide; Y.bad += o.bad; if (o.kind === 'kept') Y.kept++; if (o.kind === 'band') Y.band++; if (stands) Y.capF += cs; }
     }
-    A.net = A.save - A.fee;
+    A.total = A.save + A.slide;
     A.costF = A.capSecF / SEC_YR * P.r; A.costAll = A.capSecAll / SEC_YR * P.r;
-    if (withDetail) { A.byYear = byYear; A.locks = locks; }
+    if (withDetail) { A.byYear = byYear; A.rates = rates; }
     return A;
   }
 
@@ -247,7 +223,7 @@
     for (let g = 0; g <= 3; g++) { const v = mx * g / 3, y = pad.t + (h - pad.t - pad.b) * (1 - g / 3); s += `<line class="gridl" x1="${pad.l}" x2="${w - pad.r}" y1="${y}" y2="${y}"/><text x="${pad.l - 6}" y="${y + 4}" text-anchor="end">${fmtN(v)}</text>`; }
     cnt.forEach((c, j) => {
       const bh = (h - pad.t - pad.b) * c / mx, x = pad.l + j * bw;
-      s += `<rect x="${x + 2}" y="${h - pad.b - bh}" width="${bw - 4}" height="${bh}" fill="${color}" rx="2"><title>${labels[j]}: ${fmtN(c)} forks</title></rect>`;
+      s += `<rect x="${x + 2}" y="${h - pad.b - bh}" width="${bw - 4}" height="${bh}" fill="${color}" rx="2"><title>${labels[j]}: ${fmtN(c)} liquidations</title></rect>`;
       s += `<text x="${x + bw / 2}" y="${h - 14}" text-anchor="middle">${labels[j]}</text>`;
     });
     return s + '</svg>';
@@ -268,12 +244,13 @@
         <div class="legend" id="vLeg"></div>
       </div>
       <div class="two">
-        <div class="panel"><div class="panel-head"><h2>Savings by Window</h2><p class="muted">Net savings for each window, with the other controls as set. The dashed line marks the present value of T.</p></div><div id="cT"></div></div>
+        <div class="panel"><div class="panel-head"><h2>Savings by Window</h2><p class="muted">Value returned to borrowers for each window, with the other controls as set. The dashed line marks the present value of T.</p></div><div id="cT"></div>
+          <div class="legend"><span><i style="background:var(--good)"></i>All savings</span><span><i style="background:var(--slow)"></i>From the fork alone</span></div></div>
         <div class="panel"><div class="panel-head"><h2>Capital Held by Window</h2><p class="muted">The cost of capital held during forks, over the years in scope.</p></div><div id="cCap"></div>
           <div class="legend"><span><i style="background:var(--slow)"></i>All forks</span><span><i style="background:var(--fast)"></i>Forks that upheld the liquidation</span></div></div>
       </div>
       <div class="two">
-        <div class="panel"><div class="panel-head"><h2>Duration of Forks</h2><p class="muted" id="hSub"></p></div><div id="cHist"></div></div>
+        <div class="panel"><div class="panel-head"><h2>Penalties on Standing Liquidations</h2><p class="muted" id="hSub"></p></div><div id="cHist"></div></div>
         <div class="panel"><div class="panel-head"><h2>Cost of Oracle Delay</h2><p class="muted">The value of collateral lost, and of debt left uncovered, had each liquidation executed after the delay shown.</p></div><div id="cDel"></div>
           <div class="legend"><span><i style="background:var(--fast)"></i>Collateral value lost</span><span><i style="background:var(--bad)"></i>Debt left uncovered</span></div></div>
       </div>
@@ -283,12 +260,12 @@
         <h2>Method and Limitations</h2>
         <ul>
           <li><b>Opening of the fork.</b> By default t0 is the first second at which the exchange price crossed the position's liquidation threshold, sought over the twelve hours before the historical liquidation. The threshold is taken from the position's state immediately before that liquidation, so a position altered in the interim is placed less accurately. Where the fast price never crossed the threshold, the liquidation is reported separately, since under CATT it would not then have occurred.</li>
-          <li><b>Prices.</b> P0 is the volume-weighted price over the T seconds before t0, P1 the one-second price at t0, and P_res the volume-weighted price over (t0, t0 + T]. Without volume, the window is doubled up to four hours, after which Timeline F is retained.</li>
-          <li><b>Verdicts.</b> Rule B asks whether the position is liquidatable at P_res. A position above its threshold by at least m is restored; one above it by less is closed at P_res without penalty. Rule A uses x = (P_res − P0) / (P1 − P0).</li>
-          <li><b>Closing time.</b> The first second at or after t0 + T at which the two prices lie within ε and remain so for the persistence period, or the maximum age A_max.</li>
-          <li><b>Savings.</b> Cancellation returns the penalty, together with the difference between the collateral at P_res and the debt. A position closed within the margin recovers the same amount. Repricing returns the penalty alone. Historical penalties are used throughout; the sliding penalty would add a further saving on liquidations that stand.</li>
+          <li><b>Prices.</b> P0 is the volume-weighted price over the T seconds before t0, P1 the one-second price at t0, and P_res the volume-weighted price over (t0, t0 + T]. The final rules take a volume-weighted median across three exchanges. The records held here contain averages from one exchange, a difference that alters few verdicts. Without volume, the window is doubled up to four hours, after which Timeline F is retained.</li>
+          <li><b>The CATT rules.</b> The timeline whose price lies closer to P_res is retained. On the fast side, a liquidation stands if the position is below its threshold at P_res, is closed there without penalty if it is above by less than m, and is reversed otherwise. If Timeline S is retained, a position still past its threshold when the fork closes is liquidated in the next block. That liquidation is priced here at P_res.</li>
+          <li><b>Closing time.</b> A fork closes at t0 + T. The final rules extend the window, to at most fifteen minutes on ETH and BTC, where trading volume is less than twice the collateral in the fork. The records do not contain volume, so the extension is not modelled. It would apply to about 1% of forks on these assets.</li>
+          <li><b>Savings.</b> A reversed liquidation returns the penalty, together with the difference between the collateral at P_res and the debt. A position closed within the margin recovers the same amount. Where a liquidation stands, the saving is the difference between the historical penalty and the sliding one, s × (1 − HF) of the collateral, capped at the historical rate. Where no fork opens, HF is taken at P_slow.</li>
           <li><b>Capital held.</b> The seized collateral, and optionally the liquidator's repayment, multiplied by the time for which the fork was open.</li>
-          <li><b>Exposure to bad debt.</b> For each restored position, any shortfall of collateral against debt at the lowest price while the fork was open. This is an upper bound, since a later liquidation on P_slow would ordinarily intervene. Liquidations are described as wrongly reversed where the position was liquidatable at P_res but Rule A or its tie-break reversed the liquidation.</li>
+          <li><b>Exposure to bad debt.</b> For each position restored or left open, any shortfall of collateral against debt at the lowest price while the fork was open. This is an upper bound, since a later liquidation on P_slow would ordinarily intervene. Under the comparison rule that considers closeness alone, a liquidation is described as wrongly reversed where the position was still past its threshold at P_res.</li>
           <li><b>Oracle delay.</b> The decline in the value of seized collateral over the delay, and any debt left uncovered as a result.</li>
           <li><b>Buffers.</b> ΔLT = (L_q present − L_q fast) / (1 + bonus) and Δh = W_q(T), as derived in Oracle Latency and Buffers.</li>
           <li><b>Limitations.</b> The replay covers Aave v3 and Maker, ETH and BTC, and a single exchange. Each liquidation is treated alone, without nesting or cascades, and behaviour is held fixed.</li>
@@ -302,57 +279,55 @@
     const P = params();
     P.T = META.TG[P.ti];
     // control readouts
-    $('T_o').textContent = fmtDur(P.T); $('eps_o').textContent = fmtPct(P.eps, P.eps < 0.001 ? 2 : P.eps < 0.01 ? 2 : 0);
-    $('pers_o').textContent = PERSL[P.pi]; $('tmax_o').textContent = TMAXL[+$('tmax').value];
-    $('b_o').textContent = P.b.toFixed(2); $('m_o').textContent = fmtPct(P.m, 2); $('fee_o').textContent = P.fee.toFixed(2) + '×';
+    $('T_o').textContent = fmtDur(P.T); $('m_o').textContent = fmtPct(P.m, 2); $('s_o').textContent = P.s.toFixed(1);
     $('pen_o').textContent = fmtPct(P.pen, 1); $('r_o').textContent = fmtPct(P.r, 1);
     $('dl_o').textContent = fmtDur(META.DG[P.dl]); $('df_o').textContent = fmtDur(META.DG[P.df]);
-    ['ctl_b', 'ctl_tie'].forEach(id => $(id).classList.toggle('off', P.rule !== 'A'));
-    $('ctl_m').classList.toggle('off', P.rule !== 'B');
+    $('ctl_m').classList.toggle('off', P.rule === 'A'); $('s').disabled = !P.slideOn; $('s').closest('.ctl').classList.toggle('off', !P.slideOn);
     $('pen').disabled = !P.penOn; $('pen').closest('.ctl').classList.toggle('off', !P.penOn);
     $('liqCap').disabled = !P.exit;
     save();
 
     const A = aggregate(P, P.ti, true);
     // tiles
-    $('tSave').textContent = fmtUSD(A.net);
-    $('tSaveS').textContent = `${fmtPct(A.net / A.pen)} of ${fmtUSD(A.pen)} in penalties. ${fmtN(A.S)} liquidations reversed`+(A.Z ? `, and ${fmtN(A.Z)} closed without penalty` : '')+(A.fee ? `; reversal fees ${fmtUSD(A.fee)}.` : '.') + (A.nocross ? ` Excluded: ${fmtN(A.nocross)} liquidations (${fmtUSD(A.nocrossPen)} in penalties) in which the fast price never crossed the threshold.` : '');
+    $('tSave').textContent = fmtUSD(A.total);
+    $('tSaveS').textContent = `${fmtPct(A.total / A.pen)} of ${fmtUSD(A.pen)} in penalties. The fork returns ${fmtUSD(A.save)}: ${fmtN(A.c.kept)} positions retained` + (A.c.band ? ` and ${fmtN(A.c.band)} closed without penalty` : '') + '.' + (P.slideOn ? ` The sliding penalty returns ${fmtUSD(A.slide)} on liquidations that stand.` : '') + (A.c.nocross ? ` Excluded: ${fmtN(A.c.nocross)} liquidations (${fmtUSD(A.nocrossPen)} in penalties) in which the fast price never crossed the threshold.` : '');
     $('tCap').textContent = fmtUSD(A.costF) + ' / yr';
     const dF = A.capSecF / 86400, dAll = A.capSecAll / 86400, yrs = Math.max(1, (P.y1 - P.y0 + 1));
-    $('tCapS').textContent = P.exit ? `Cost of capital over ${P.y0} to ${P.y1} at ${fmtPct(P.r, 1)}: ${fmtDays(dF)} dollar-days of seized collateral. All forks: ${fmtDays(dAll)} dollar-days (${fmtUSD(A.costAll)}). Median duration ${fmtDur(quantile(A.locks, 0.5))}.` : 'Without the withdrawal rule nothing is held, but a withdrawal may succeed in a timeline that is later discarded.';
+    $('tCapS').textContent = P.exit ? `Cost of capital over ${P.y0} to ${P.y1} at ${fmtPct(P.r, 1)}: ${fmtDays(dF)} dollar-days of seized collateral. All forks: ${fmtDays(dAll)} dollar-days (${fmtUSD(A.costAll)}). Each fork is open for ${fmtDur(P.T)}.` : 'Without the withdrawal rule nothing is held, but a withdrawal may succeed in a timeline that is later discarded.';
     $('tCap').textContent = P.exit ? fmtUSD(A.costF) : '$0';
     $('tBad').textContent = fmtUSD(A.bad);
-    $('tBadS').textContent = `${fmtN(A.nBad)} restored positions would have been worth less than their debt before the fork closed. ${fmtN(A.reliq)} fell below the threshold again at the fast price, which opens a new fork and not a loss. ${fmtN(A.wrong)} were wrongly reversed (${fmtUSD(A.wrongVal)} returned to borrowers).`;
+    $('tBadS').textContent = `${fmtN(A.nBad)} open positions would have been worth less than their debt before the fork closed. ${fmtN(A.reliq)} fell below the threshold again at the fast price, which opens a new fork and not a loss.` + (A.wrong ? ` ${fmtN(A.wrong)} were wrongly reversed (${fmtUSD(A.wrongVal)} returned to borrowers).` : '');
     const L = delayLoss(P, P.dl), Lf = delayLoss(P, P.df);
     $('tDel').textContent = fmtUSD(L.drop - Lf.drop);
     $('tDelS').textContent = `Avoided by moving from a ${fmtDur(META.DG[P.dl])} delay to ${fmtDur(META.DG[P.df])}: ${fmtUSD(L.drop)} lost at the present delay, against ${fmtUSD(Lf.drop)}. Debt left uncovered: ${fmtUSD(L.bad)} against ${fmtUSD(Lf.bad)}.`;
 
     // verdict bar
     const parts = [
-      ['Reversed (Timeline S retained)', A.S, 'var(--slow)'],
-      ['Closed at P_res without penalty', A.Z, 'var(--good)'],
-      ['Liquidation upheld (F)', A.F - A.nopres, 'var(--fast)'],
-      ['F, no volume for P_res', A.nopres, 'var(--bad)'],
-      ['No fork: P_slow had also crossed', A.nofork, 'var(--muted)'],
-      ['Fast price never crossed the threshold', A.nocross, 'var(--grid)'],
+      ['Position retained', A.c.kept, 'var(--slow)'],
+      ['Closed at P_res without penalty', A.c.band, 'var(--good)'],
+      ['Liquidation upheld (F)', A.c.F, 'var(--fast)'],
+      ['S retained, liquidated after the close', A.c.after, 'var(--ink)'],
+      ['F, no volume for P_res', A.c.nopres, 'var(--bad)'],
+      ['No fork: P_slow had also crossed', A.c.nofork, 'var(--muted)'],
+      ['Fast price never crossed the threshold', A.c.nocross, 'var(--grid)'],
     ];
     $('vBar').innerHTML = parts.map(p => p[1] > 0 ? `<span style="width:${100 * p[1] / A.n}%;background:${p[2]}" title="${p[0]}: ${fmtN(p[1])}"></span>` : '').join('');
     $('vLeg').innerHTML = parts.map(p => `<span><i style="background:${p[2]}"></i>${p[0]} <b class="num" style="color:var(--ink)">${fmtN(p[1])}</b> (${fmtPct(p[1] / A.n, 1)})</span>`).join('');
-    $('vSub').textContent = `${fmtN(A.n)} liquidations in scope, ${fmtUSD(A.coll)} of collateral seized. Rule ${P.rule}, T = ${fmtDur(P.T)}, ε = ${fmtPct(P.eps, 2)}.`;
+    $('vSub').textContent = `${fmtN(A.n)} liquidations in scope, ${fmtUSD(A.coll)} of collateral seized. ${{ C: 'The CATT rules', B: 'Position at P_res only', A: 'Closest price only' }[P.rule]}, T = ${fmtDur(P.T)}.`;
 
     // across T
     const TG = META.TG, Tl = TG.map(fmtDur);
     const acrossT = TG.map((_, ti) => aggregate(Object.assign({}, P, { T: TG[ti] }), ti, false));
-    $('cT').innerHTML = lineChart({ xs: TG, xLabels: Tl, mark: P.ti, yFmt: fmtUSD, series: [{ name: 'Net savings', color: 'var(--good)', ys: acrossT.map(a => a.net) }] });
+    $('cT').innerHTML = lineChart({ xs: TG, xLabels: Tl, mark: P.ti, yFmt: fmtUSD, series: [{ name: 'All savings', color: 'var(--good)', ys: acrossT.map(a => a.total) }, { name: 'From the fork alone', color: 'var(--slow)', ys: acrossT.map(a => a.save) }] });
     $('cCap').innerHTML = lineChart({ xs: TG, xLabels: Tl, mark: P.ti, yFmt: fmtUSD, series: [
       { name: 'All forks', color: 'var(--slow)', ys: acrossT.map(a => a.costAll) },
       { name: 'Upheld the liquidation', color: 'var(--fast)', ys: acrossT.map(a => a.costF) }] });
 
-    // histogram of lock time
-    const edges = [0, 30, 60, 120, 300, 600, 900, 1800, 3600, 7200, Infinity];
-    const labels = ['<30s', '30s', '1m', '2m', '5m', '10m', '15m', '30m', '1h', '2h+'];
-    $('cHist').innerHTML = histChart(A.locks, edges, labels, 'var(--slow)');
-    $('hSub').textContent = `Median ${fmtDur(quantile(A.locks, 0.5))}, 90th percentile ${fmtDur(quantile(A.locks, 0.9))}, longest ${fmtDur(quantile(A.locks, 1))}. ${fmtN(A.tmaxF)} forks reached A_max.`;
+    // penalty rate paid where a liquidation stands
+    const edges = [-1, 0.0025, 0.005, 0.01, 0.02, 0.03, 0.05, 0.08, Infinity];
+    const labels = ['<0.25%', '0.25%', '0.5%', '1%', '2%', '3%', '5%', '8%+'];
+    $('cHist').innerHTML = histChart(A.rates, edges, labels, 'var(--fast)');
+    $('hSub').textContent = `The rate paid, as a share of the collateral seized. Median ${fmtPct(quantile(A.rates, 0.5), 2)}, 90th percentile ${fmtPct(quantile(A.rates, 0.9), 2)}. In all, ${fmtN(A.stands)} liquidations stand and pay ${fmtUSD(A.paid)}.`;
 
     // oracle delay curve
     const DG = META.DG, Ls = DG.map((_, di) => delayLoss(P, di));
@@ -380,26 +355,26 @@
 
     // by year table
     const ys = Object.keys(A.byYear).sort();
-    $('yTbl').innerHTML = `<table><thead><tr><th>Year</th><th>Liquidations</th><th>Penalties</th><th>Reversed</th><th>Net saving</th><th>Share</th><th>Wrongly reversed</th><th>Bad-debt exposure</th><th>Capital held, upheld forks</th></tr></thead><tbody>` +
-      ys.map(y => { const r = A.byYear[y]; return `<tr><td>${y}</td><td>${fmtN(r.n)}</td><td>${fmtUSD(r.pen)}</td><td>${fmtN(r.S)}</td><td>${fmtUSD(r.net)}</td><td>${fmtPct(r.net / r.pen)}</td><td>${fmtN(r.wrong)}</td><td>${fmtUSD(r.bad)}</td><td>${fmtDays(r.capF / 86400)} $-days</td></tr>`; }).join('') +
-      `<tr><td><b>Total</b></td><td><b>${fmtN(A.n)}</b></td><td><b>${fmtUSD(A.pen)}</b></td><td><b>${fmtN(A.S)}</b></td><td><b>${fmtUSD(A.net)}</b></td><td><b>${fmtPct(A.net / A.pen)}</b></td><td><b>${fmtN(A.wrong)}</b></td><td><b>${fmtUSD(A.bad)}</b></td><td><b>${fmtDays(A.capSecF / 86400)} $-days</b></td></tr></tbody></table>`;
+    const yr = (y, r, b) => '<tr>' + [y, fmtN(r.n), fmtUSD(r.pen), fmtN(r.kept), fmtN(r.band), fmtUSD(r.save), fmtUSD(r.slide), fmtPct((r.save + r.slide) / r.pen), fmtUSD(r.bad), fmtDays(r.capF / 86400) + ' $-days'].map(v => `<td>${b ? '<b>' + v + '</b>' : v}</td>`).join('') + '</tr>';
+    $('yTbl').innerHTML = `<table><thead><tr><th style="white-space:normal;vertical-align:bottom">Year</th><th style="white-space:normal;vertical-align:bottom">Liquidations</th><th style="white-space:normal;vertical-align:bottom">Penalties</th><th style="white-space:normal;vertical-align:bottom">Retained</th><th style="white-space:normal;vertical-align:bottom">Closed without penalty</th><th style="white-space:normal;vertical-align:bottom">Fork saving</th><th style="white-space:normal;vertical-align:bottom">Sliding saving</th><th style="white-space:normal;vertical-align:bottom">Share returned</th><th style="white-space:normal;vertical-align:bottom">Bad-debt exposure</th><th style="white-space:normal;vertical-align:bottom">Capital held, upheld forks</th></tr></thead><tbody>` +
+      ys.map(y => yr(y, A.byYear[y])).join('') + yr('Total', { n: A.n, pen: A.pen, kept: A.c.kept, band: A.c.band, save: A.save, slide: A.slide, bad: A.bad, capF: A.capSecF }, true) + '</tbody></table>';
   }
 
   // ---------- control wiring and persistence
-  const SEGS_EXTRA = 1; const IDS = ['T', 'eps', 'pers', 'tmax', 'b', 'm', 'trig', 'fee', 'penOn', 'pen', 'exit', 'liqCap', 'r', 'dl', 'df', 'ltA', 'matM', 'measured', 'bD', 'bH', 'bLT', 'bI', 'pA', 'pM', 'cE', 'cB', 'y0', 'y1'];
-  const SEGS = { anchor: 'cross', rule: 'B', tie: 'F', settle: 'cancel', q: '0.99' };
+  const IDS = ['T', 'm', 'slideOn', 's', 'trig', 'penOn', 'pen', 'exit', 'liqCap', 'r', 'dl', 'df', 'ltA', 'matM', 'measured', 'bD', 'bH', 'bLT', 'bI', 'pA', 'pM', 'cE', 'cB', 'y0', 'y1'];
+  const SEGS = { anchor: 'cross', rule: 'C', q: '0.99' };
   const DEF = {};
   IDS.forEach(id => { const e = $(id); DEF[id] = e.type === 'checkbox' ? e.checked : e.value; e.addEventListener('input', update); e.addEventListener('change', update); });
   function save() {
     try {
       const s = {}; IDS.forEach(id => { const e = $(id); s[id] = e.type === 'checkbox' ? e.checked : e.value; });
       Object.keys(SEGS).forEach(k => s['seg_' + k] = $(k).querySelector('[aria-pressed="true"]').dataset.v);
-      localStorage.setItem('catt-explorer', JSON.stringify(s));
+      localStorage.setItem('catt-explorer-2', JSON.stringify(s));
     } catch (e) {}
   }
   function restore() {
     try {
-      const s = JSON.parse(localStorage.getItem('catt-explorer') || 'null'); if (!s) return;
+      const s = JSON.parse(localStorage.getItem('catt-explorer-2') || 'null'); if (!s) return;
       IDS.forEach(id => { if (id === 'y0' || id === 'y1') return; const e = $(id); if (!(id in s)) return; if (e.type === 'checkbox') e.checked = s[id]; else e.value = s[id]; });
       Object.keys(SEGS).forEach(k => s['seg_' + k] && setSeg(k, s['seg_' + k]));
     } catch (e) {}
@@ -415,8 +390,8 @@
 
   // ================= SANDBOX =================
   const sandbox = (function () {
-    const getRule = seg('sRule', run), getTie = seg('sTie', run), getSame = seg('sSame', run), getNest = seg('sNest', run), getRev = seg('sRev', run),
-      getOrd = seg('sOrd', run), getAct = seg('sAct', run), getSet = seg('sSet', run);
+    const getRule = seg('sRule', run), getSame = seg('sSame', run), getNest = seg('sNest', run), getRev = seg('sRev', run),
+      getOrd = seg('sOrd', run), getAct = seg('sAct', run);
     const sel = $('sbScn'); let spec = null;
     const titles = {
       'big-dip-revert': 'Large decline, reversed', 'big-dip-hold': 'Large decline, sustained', 'small-dip-revert': 'Small decline, reversed', 'small-dip-hold': 'Small decline, sustained',
@@ -425,7 +400,7 @@
       'partial': 'Partial recovery', 'lender': 'A lender enters during a fork', 'only-some': 'Action valid in only some timelines', 'early-close': 'An attempt to close a fork early', 'trend': 'Sustained trend' };
     const groups = {};
     (window.SCENARIOS || []).forEach(s => {
-      const g = s.group === 'real' ? 'Historical: ' + s.proto + ', liquidation ' + (s.verdict === 'kept' ? 'upheld' : 'reversed') : 'Illustrative';
+      const g = s.group === 'real' ? 'Historical: ' + s.proto + ', liquidation ' + (s.verdict === 'kept' ? 'upheld' : 'not upheld') : 'Illustrative';
       if (!groups[g]) { groups[g] = document.createElement('optgroup'); groups[g].label = g; }
       groups[g].appendChild(new Option(s.title || titles[s.id] || s.id, s.id));
     });
@@ -433,24 +408,24 @@
     function loadScn() {
       const s = (window.SCENARIOS || []).find(x => x.id === sel.value); if (!s) return;
       const c = JSON.parse(JSON.stringify(s)); ['group', 'move', 'rev', 'title', 'setup', 'proto', 'verdict'].forEach(k => delete c[k]);
-      const sp = s.params || {}; $('sT').value = sp.T || 20; $('sX').value = sp.Tmax || 60;
+      const sp = s.params || {}; $('sT').value = sp.T || 20;
       $('sbSetup').textContent = s.setup || 'Prices are in index points and time in blocks.';
       $('sbJson').value = JSON.stringify(c, null, 1).replace(/\n\s+(\d|-|\])/g, ' $1').replace(/\[\s+/g, '[');
       spec = c; $('sbTitle').textContent = s.title || titles[s.id] || s.id; run();
     }
     sel.onchange = loadScn;
     $('sbJson').addEventListener('input', () => { try { spec = JSON.parse($('sbJson').value); $('sbErr').textContent = ''; run(); } catch (e) { $('sbErr').textContent = 'The text is not yet valid JSON: ' + e.message; } });
-    ['sT', 'sD', 'sE', 'sB', 'sX', 'sDP', 'sCP', 'sFee', 'sPen', 'sExit'].forEach(id => $(id).addEventListener('input', run));
+    ['sT', 'sD', 'sDP', 'sM', 'sS', 'sPen', 'sExit'].forEach(id => $(id).addEventListener('input', run));
     $('sExit').addEventListener('change', run);
 
     function run() {
       if (!spec || $('viewSand').hidden) return;
-      const p = { T: +$('sT').value, delta: +$('sD').value, eps: +$('sE').value, b: +$('sB').value, Tmax: +$('sX').value,
-        divPersist: +$('sDP').value, convPersist: +$('sCP').value, rule: getRule(), tie: getTie(), sameBlock: getSame(), nestPrice: getNest(),
+      const p = { T: +$('sT').value, delta: +$('sD').value, m: +$('sM').value,
+        divPersist: +$('sDP').value, rule: getRule(), sameBlock: getSame(), nestPrice: getNest(),
         revPres: getRev(), order: getOrd(), partialAction: getAct(), exitRule: $('sExit').checked };
-      $('sT_o').textContent = p.T; $('sD_o').textContent = fmtPct(p.delta, 1); $('sE_o').textContent = fmtPct(p.eps, 2); $('sB_o').textContent = p.b.toFixed(2);
-      $('sX_o').textContent = p.Tmax; $('sDP_o').textContent = p.divPersist; $('sCP_o').textContent = p.convPersist;
-      $('sFee_o').textContent = fmtPct(+$('sFee').value, 1); $('sPen_o').textContent = fmtPct(+$('sPen').value, 1);
+      $('sT_o').textContent = p.T; $('sD_o').textContent = fmtPct(p.delta, 1); $('sM_o').textContent = fmtPct(p.m, 2); $('sS_o').textContent = (+$('sS').value).toFixed(1);
+      $('sDP_o').textContent = p.divPersist;
+      $('sPen_o').textContent = fmtPct(+$('sPen').value, 1);
       let r;
       try { r = CATT.simulate(Object.assign({}, spec, { params: Object.assign({}, spec.params || {}, p) })); }
       catch (e) { $('sbErr').textContent = 'The scenario could not run: ' + e.message; return; }
@@ -471,25 +446,25 @@
       s += pl(r.Ps, 'var(--slow)', 2) + pl(r.Pf, 'var(--fast)', 2);
       $('sbFigure').innerHTML = s + '</svg>';
       // fork table
-      const fee = +$('sFee').value, pen = +$('sPen').value, settle = getSet();
+      const pen = +$('sPen').value, slope = +$('sS').value;
       let comp = 0;
       const rows = r.forks.map(k => {
         const pos = k.pos && (spec.positions || []).find(x => x.id === k.pos);
         const debt = pos && pos.debt ? pos.debt : 1000;
         let set = '–';
-        if (k.kind === 'liq' && k.verdict === 'S') {
-          const back = settle === 'cancel' ? 'position restored' : 'closed at P_res';
-          const credit = debt * pen, f = debt * fee; comp += credit - f;
-          set = `${back}; penalty ${fmtUSD(credit)} returned, fee ${fmtUSD(f)} to liquidator`;
+        if (k.kind === 'liq') {
+          const due = debt * (k.outcome === 'stands' || k.outcome === 'after' ? Math.min(pen, slope * Math.max(0, -k.hf)) : 0);
+          comp += debt * pen - due;
+          set = { kept: 'position retained; no penalty', band: 'closed at P_res; no penalty', stands: `liquidation stands; penalty ${fmtUSD(due)}`, after: `S retained, then liquidated in the next block; penalty ${fmtUSD(due)}` }[k.outcome];
         }
-        return `<tr><td>${k.n}${k.parent ? ' (in ' + k.parent + ')' : ''}</td><td>${k.kind === 'liq' ? 'Liquidation ' + k.pos : 'Divergence'}</td><td>${k.t0}</td><td>${k.P0.toFixed(2)}</td><td>${k.P1.toFixed(2)}</td><td>${k.Pres.toFixed(2)}</td><td>${isFinite(k.x) ? k.x.toFixed(2) : '–'}</td><td>${k.ruleA}${k.band ? ' (band)' : ''}</td><td>${k.ruleB || '–'}</td><td><b>${k.verdict}</b>${k.fallback ? ' (A_max)' : ''}</td><td>${k.resolveAt}</td><td style="text-align:left;white-space:normal;min-width:180px">${set}</td></tr>`;
+        return `<tr><td>${k.n}${k.parent ? ' (in ' + k.parent + ')' : ''}</td><td>${k.kind === 'liq' ? 'Liquidation ' + k.pos : 'Divergence'}</td><td>${k.t0}</td><td>${k.P0.toFixed(2)}</td><td>${k.P1.toFixed(2)}</td><td>${k.Pres.toFixed(2)}</td><td>${isFinite(k.x) ? k.x.toFixed(2) : '–'}</td><td>${k.ruleA}</td><td>${k.kind === 'liq' ? (k.hf >= 0 ? '+' : '−') + (Math.abs(k.hf) * 100).toFixed(2) + '%' : '–'}</td><td><b>${k.verdict}</b></td><td>${k.resolveAt}</td><td style="text-align:left;white-space:normal;min-width:180px">${set}</td></tr>`;
       }).join('');
-      $('sbForks').innerHTML = r.forks.length ? `<table><thead><tr><th>Fork</th><th>Trigger</th><th>Opens</th><th>P0</th><th>P1</th><th>P_res</th><th>x</th><th>Rule A</th><th>Rule B</th><th>Retained</th><th>Closes</th><th style="text-align:left">Settlement</th></tr></thead><tbody>${rows}</tbody></table>` : '<p class="muted">No fork opens with these settings.</p>';
+      $('sbForks').innerHTML = r.forks.length ? `<table><thead><tr><th>Fork</th><th>Trigger</th><th>Opens</th><th>P0</th><th>P1</th><th>P_res</th><th>x</th><th>Closer to</th><th>HF − 1 at P_res</th><th>Retained</th><th>Closes</th><th style="text-align:left">Settlement</th></tr></thead><tbody>${rows}</tbody></table>` : '<p class="muted">No fork opens with these settings.</p>';
       $('sbEvents').innerHTML = r.events.length ? `<table><thead><tr><th>Block</th><th>Action</th><th>Lanes passing</th><th>Result</th></tr></thead><tbody>` + r.events.map(e => `<tr><td>${e.t}</td><td style="text-align:left">${e.label}</td><td>${e.okLanes} of ${e.lanes}</td><td style="text-align:left">${!e.appliedLanes ? 'rejected' : e.appliedLanes === e.lanes ? (e.lanes > 1 ? 'applies in every lane' : 'applies') : 'applies in ' + e.appliedLanes + ' of ' + e.lanes + ' lanes'}</td></tr>`).join('') + '</tbody></table>' : '';
       const lockBlocks = r.forks.reduce((a, k) => a + (k.resolveAt - k.t0), 0);
       $('sbKV').innerHTML = [
         [r.forks.length, 'Forks opened'], [r.peak, 'Peak live timelines'], [r.keptPath ? r.keptPath.join(' ') || 'root' : 'unresolved', 'Timeline retained'],
-        [lockBlocks, 'Fork-blocks open in total'], [r.forks.filter(k => k.kind === 'liq' && k.verdict === 'S').length, 'Liquidations reversed'], [fmtUSD(comp), 'Net returned to borrowers'],
+        [lockBlocks, 'Fork-blocks open in total'], [r.forks.filter(k => k.outcome === 'kept').length, 'Positions retained'], [fmtUSD(comp), 'Penalties returned to borrowers'],
       ].map(([v, s]) => `<div><b>${v}</b><span>${s}</span></div>`).join('');
 
     }

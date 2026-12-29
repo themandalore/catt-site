@@ -4,39 +4,39 @@
 & {
   --bg: #fff;
   --surface: #ffffff;
-  --sunk: #ece9d8;
-  --ink: #17202b;
-  --muted: #5b6474;
-  --rule: #c5c2b2;
+  --sunk: #ebebeb;
+  --ink: #000;
+  --muted: #6b6b6b;
+  --rule: #dcdcdc;
   --grid: #e8ebef;
-  --fast: #c2511b;
-  --slow: #22689e;
+  --fast: #2a78d6;
+  --slow: #d9602b;
   --good: #2b7a4b;
   --bad: #b3261e;
   --warn: #9a6a00;
-  --focus: #22689e;
-  --font-display: Tahoma, Verdana, "Segoe UI", sans-serif;
-  --font-body: Tahoma, Verdana, "Segoe UI", sans-serif;
-  --font-mono: Tahoma, Verdana, "Segoe UI", sans-serif;
+  --focus: #2a78d6;
+  --font-display: "Cormorant Garamond", Garamond, Georgia, serif;
+  --font-body: Newsreader, Georgia, serif;
+  --font-mono: "Geist Mono", ui-monospace, Menlo, monospace;
 }
 * { box-sizing: border-box; }
-& { background:#fff; color:var(--ink); font:14px/1.5 var(--font-body); container-type:inline-size; }
-h1, h2, h3 { font-family: var(--font-display); font-weight: 600; margin: 0; line-height: 1.2; text-wrap: balance; }
-h1 { font-size: 2rem; }
-h2 { font-size: 1.3rem; }
-h3 { font-size: 1.02rem; font-family: var(--font-body); font-weight: 600; }
+& { background:#fff; color:var(--ink); font:16px/1.45 var(--font-body); container-type:inline-size; }
+h1, h2, h3 { font-family: var(--font-display); font-weight: 600; margin: 0; line-height: 1.2; text-wrap: balance; font-variant-numeric: lining-nums; }
+h1 { font-size: clamp(37px,4.3vw,52px); font-weight: 500; letter-spacing: -.03em; }
+h2 { font-size: 1.7rem; font-weight: 500; letter-spacing: -.015em; }
+h3 { font-size: 1.3rem; font-weight: 600; }
 p { margin: 0; max-width: 72ch; }
 .muted { color: var(--muted); }
 .mono, code { font-family: var(--font-mono); font-size: 0.9em; }
-.num { font-variant-numeric: tabular-nums; }
-a { color: var(--slow); }
+.num { font-variant-numeric: lining-nums tabular-nums; }
+a { color: inherit; }
 :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 
 .xp { max-width: 1320px; margin: 0 auto; display: flex; flex-direction: column; gap: 22px; }
 header { display: flex; flex-direction: column; gap: 8px; }
-.eyebrow { font: 500 11.5px/1 var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.eyebrow { font: 500 13px/1 var(--font-mono);   color: var(--muted); }
 .tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--rule); flex-wrap: wrap; }
-.tabs button { font: 500 14px/1 var(--font-body); background: none; border: 0; color: var(--muted); padding: 10px 14px; border-bottom: 2px solid transparent; cursor: pointer; }
+.tabs button { font: 500 15.5px/1 var(--font-body); background: none; border: 0; color: var(--muted); padding: 10px 14px; border-bottom: 2px solid transparent; cursor: pointer; }
 .tabs button[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--ink); }
 
 .layout { display: grid; grid-template-columns: 330px minmax(0, 1fr); gap: 22px; align-items: start; }
@@ -44,70 +44,70 @@ header { display: flex; flex-direction: column; gap: 8px; }
 .rail { position: sticky; top: 0px; max-height: calc(100vh - 130px); overflow-y: auto; background: var(--surface); border: 1px solid var(--rule); border-radius: 3px; padding: 6px 16px 16px; display: flex; flex-direction: column; gap: 4px; }
 .rail details { border-bottom: 1px solid var(--rule); padding: 8px 0 12px; }
 .rail details:last-of-type { border-bottom: 0; }
-.rail summary { font: 500 11.5px/1.4 var(--font-mono); letter-spacing: 0.07em; text-transform: uppercase; color: var(--muted); cursor: pointer; padding: 6px 0; list-style-position: outside; }
+.rail summary { font: 500 13px/1.4 var(--font-mono);   color: var(--muted); cursor: pointer; padding: 6px 0; list-style-position: outside; }
 .ctl { display: flex; flex-direction: column; gap: 4px; margin-top: 10px; }
 .ctl-head { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
-.ctl label, .ctl .lbl { font-size: 13.5px; font-weight: 500; }
-.ctl output { font: 500 13px/1 var(--font-mono); white-space: nowrap; }
-.ctl .hint { font-size: 12px; color: var(--muted); line-height: 1.4; }
+.ctl label, .ctl .lbl { font-size: 15px; font-weight: 500; }
+.ctl output { font: 500 14.5px/1 var(--font-mono); white-space: nowrap; }
+.ctl .hint { font-size: 13.5px; color: var(--muted); line-height: 1.4; }
 .ctl.off { opacity: 0.45; }
-input[type="range"] { width: 100%; accent-color: var(--slow); margin: 2px 0; }
+input[type="range"] { width: 100%; accent-color: #000; margin: 2px 0; }
 .seg { display: flex; border: 1px solid var(--rule); border-radius: 3px; overflow: hidden; }
-.seg button { flex: 1; font: 500 12.5px/1 var(--font-body); padding: 7px 6px; border: 0; background: var(--surface); color: var(--muted); cursor: pointer; border-right: 1px solid var(--rule); }
+.seg button { flex: 1; font: 500 14px/1 var(--font-body); padding: 7px 6px; border: 0; background: var(--surface); color: var(--muted); cursor: pointer; border-right: 1px solid var(--rule); }
 .seg button:last-child { border-right: 0; }
 .seg button[aria-pressed="true"] { background: var(--ink); color: var(--surface); }
-.checks { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 13.5px; }
+.checks { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 15px; }
 .checks label { display: inline-flex; gap: 6px; align-items: center; font-weight: 400; }
-select, input[type="number"] { font: 13.5px var(--font-body); padding: 5px 6px; border: 1px solid var(--rule); border-radius: 5px; background: var(--surface); color: var(--ink); min-width: 0; }
+select, input[type="number"] { font: 15px var(--font-body); padding: 5px 6px; border: 1px solid var(--rule); border-radius: 3px; background: var(--surface); color: var(--ink); min-width: 0; }
 .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-.btn { font: 500 13px/1 var(--font-body); padding: 8px 10px; border: 1px solid var(--rule); border-radius: 3px; background: var(--surface); color: var(--ink); cursor: pointer; }
+.btn { font: 500 14.5px/1 var(--font-body); padding: 8px 10px; border: 1px solid var(--rule); border-radius: 3px; background: var(--surface); color: var(--ink); cursor: pointer; }
 
 .results { display: flex; flex-direction: column; gap: 22px; min-width: 0; }
-.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(165px, 1fr)); gap: 12px; }
 .tile { background: var(--surface); border: 1px solid var(--rule); border-radius: 3px; padding: 14px 16px; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
-.tile .k { font-size: 12.5px; color: var(--muted); font-weight: 500; }
-.tile .v { font: 600 1.65rem/1.1 var(--font-display); font-variant-numeric: tabular-nums; }
-.tile .s { font-size: 12.5px; color: var(--muted); line-height: 1.45; }
+.tile .k { font-size: 14px; color: var(--muted); font-weight: 500; }
+.tile .v { font: 500 2.5rem/1.1 var(--font-display); font-variant-numeric: lining-nums tabular-nums; }
+.tile .s { font-size: 14px; color: var(--muted); line-height: 1.45; }
 .tile.good .v { color: var(--good); }
 .tile.bad .v { color: var(--bad); }
 .panel { background: var(--surface); border: 1px solid var(--rule); border-radius: 3px; padding: 16px 18px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
 .panel-head { display: flex; flex-direction: column; gap: 4px; }
 .two { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 22px; }
 .two > * { min-width: 0; }
-.bar { display: flex; height: 26px; border-radius: 5px; overflow: hidden; background: var(--sunk); }
+.bar { display: flex; height: 26px; border-radius: 3px; overflow: hidden; background: var(--sunk); }
 .bar span { display: block; height: 100%; }
-.legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 12.5px; color: var(--muted); }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 14px; color: var(--muted); }
 .legend i { display: inline-block; width: 11px; height: 11px; border-radius: 2px; vertical-align: -1px; margin-right: 6px; }
 .tbl { overflow-x: auto; }
-table { border-collapse: collapse; width: 100%; font-size: 13px; font-variant-numeric: tabular-nums; }
+table { border-collapse: collapse; width: 100%; font-size: 14.5px; font-variant-numeric: lining-nums tabular-nums; }
 th, td { padding: 6px 9px; border-bottom: 1px solid var(--rule); text-align: right; white-space: nowrap; }
 th:first-child, td:first-child { text-align: left; }
-th { font: 500 11px/1.3 var(--font-mono); letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); }
-svg text { fill: var(--muted); font: 11px var(--font-body); }
+th { font: 500 12.5px/1.3 var(--font-mono);   color: var(--muted); }
+svg text { fill: var(--muted); font: 12.5px var(--font-body); }
 svg .axis { stroke: var(--rule); }
 svg .gridl { stroke: var(--grid); }
 .chart { width: 100%; height: auto; display: block; }
 .notes { display: flex; flex-direction: column; gap: 10px; }
 .notes ul { margin: 0; padding-left: 1.2em; display: flex; flex-direction: column; gap: 6px; max-width: 80ch; }
-.pill { display: inline-block; font: 500 11px/1 var(--font-mono); padding: 4px 7px; border-radius: 99px; background: var(--sunk); color: var(--muted); }
+.pill { display: inline-block; font: 500 12.5px/1 var(--font-mono); padding: 4px 7px; border-radius: 99px; background: var(--sunk); color: var(--muted); }
 .loading { padding: 40px; text-align: center; color: var(--muted); }
 .kv { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; }
 .kv div { background: var(--sunk); border-radius: 3px; padding: 10px 12px; display: flex; flex-direction: column; gap: 2px; }
-.kv b { font: 600 1.15rem/1.2 var(--font-display); font-variant-numeric: tabular-nums; }
-.kv span { font-size: 12px; color: var(--muted); }
-textarea { width: 100%; min-height: 110px; font: 12px/1.4 var(--font-mono); background: var(--sunk); color: var(--ink); border: 1px solid var(--rule); border-radius: 3px; padding: 8px; }
+.kv b { font: 600 1.15rem/1.2 var(--font-display); font-variant-numeric: lining-nums tabular-nums; }
+.kv span { font-size: 13.5px; color: var(--muted); }
+textarea { width: 100%; min-height: 110px; font: 13.5px/1.4 var(--font-mono); background: var(--sunk); color: var(--ink); border: 1px solid var(--rule); border-radius: 3px; padding: 8px; }
 #sbFigure svg { max-width: 100%; }
 [hidden] { display: none !important; }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 
-.k { margin: 0; } h2 { margin: 0; } p { font-size: inherit; } table { margin: 0; } li { font-size: 13.5px; } .tile .s, .tile .k { font-size: 12.5px; }
+.k { margin: 0; } h2 { margin: 0; } p { font-size: inherit; } table { margin: 0; } li { font-size: 15px; } .tile .s, .tile .k { font-size: 14px; }
 
 }</style>
 <div class="xp">
   <header>
     <span class="eyebrow">25,769 liquidations, January 2020 to November 2026</span>
     <h1>Outcomes Explorer</h1>
-    <p class="muted">Liquidations of ETH and BTC collateral on Aave v3 and Maker, each replayed through a CATT fork against one-second exchange prices. The controls vary the resolution rules; the results show the effect on penalties returned, capital held during forks, exposure to bad debt and the cost of oracle delay. This is a subset of the liquidations studied in the Backtest Paper, with about a third of Ethereum penalties, and its totals are correspondingly smaller. By default, forks open at the first crossing of the threshold and only where the slow price has not also crossed; the Backtest Paper opens a fork at every historical liquidation, and so reports a larger share returned.</p>
+    <p class="muted">Liquidations of ETH and BTC collateral on Aave v3 and Maker, each replayed through a CATT fork against one-second exchange prices. The controls vary the resolution rules; the results show the effect on penalties returned, capital held during forks, exposure to bad debt and the cost of oracle delay. This is a subset of the liquidations studied in the Backtest Paper, with about a third of Ethereum penalties, and its totals are correspondingly smaller. The defaults are the final CATT rules: the closest price, a fixed five-minute window, a margin of 0.5% and a sliding penalty. Forks open at the first crossing of the threshold, and only where the slow price has not also crossed; the Backtest Paper opens a fork at every historical liquidation, and so reports a larger share returned by the fork itself.</p>
   </header>
 
   <div class="tabs" role="tablist">
@@ -124,35 +124,23 @@ textarea { width: 100%; min-height: 110px; font: 12px/1.4 var(--font-mono); back
           <div class="seg" id="anchor"><button data-v="cross" aria-pressed="true">Fast-price crossing</button><button data-v="hist" aria-pressed="false">Historical liquidation</button></div>
           <span class="hint">Under CATT a fork opens in the first second at which P_fast crosses the position's threshold, ordinarily before the historical liquidation, which awaited a slower oracle. The alternative opens it at the time of that liquidation.</span><span class="hint" id="anchorNote"></span></div>
         <div class="ctl"><span class="lbl">Rule</span>
-          <div class="seg" id="rule"><button data-v="B" aria-pressed="true">B · justified at P_res</button><button data-v="A" aria-pressed="false">A · distance</button></div>
-          <span class="hint">Rule B assesses each liquidation at P_res. Rule A considers where P_res falls between P0 and P1.</span></div>
+          <div class="seg" id="rule"><button data-v="C" aria-pressed="true">CATT rules</button><button data-v="B" aria-pressed="false">Position only</button><button data-v="A" aria-pressed="false">Closest only</button></div>
+          <span class="hint">Under the CATT rules, the timeline whose price lies closer to P_res is retained, and on the fast side each liquidation is then assessed at P_res. The alternatives apply one of these two tests without the other.</span></div>
         <div class="ctl"><div class="ctl-head"><label for="T">T, resolution window</label><output id="T_o"></output></div>
-          <input type="range" id="T" min="0" max="8" step="1" value="4"><span class="hint">The minimum life of a fork, and the window over which P_res is measured.</span></div>
-        <div class="ctl"><div class="ctl-head"><label for="eps">ε, convergence tolerance</label><output id="eps_o"></output></div>
-          <input type="range" id="eps" min="0" max="5" step="1" value="4"><span class="hint">A fork closes once |P_fast − P_slow| / P_slow ≤ ε, after T.</span></div>
-        <div class="ctl"><div class="ctl-head"><label for="pers">Convergence persistence</label><output id="pers_o"></output></div>
-          <input type="range" id="pers" min="0" max="2" step="1" value="0"><span class="hint">The time for which the two prices must remain within ε before the fork closes.</span></div>
-        <div class="ctl"><div class="ctl-head"><label for="tmax">Maximum fork age (A_max)</label><output id="tmax_o"></output></div>
-          <input type="range" id="tmax" min="0" max="7" step="1" value="5"><span class="hint">A fork still open at this age closes and resolves on P_res in the ordinary way. The setting affects how long capital is held, and not the verdict.</span></div>
-        <div class="ctl" id="ctl_b"><div class="ctl-head"><label for="b">b, Rule A band half-width</label><output id="b_o"></output></div>
-          <input type="range" id="b" min="0" max="0.5" step="0.01" value="0.1"><span class="hint">Within ½ ± b the tie-break decides. The value of 0.1 is illustrative.</span></div>
-        <div class="ctl" id="ctl_tie"><span class="lbl">Rule A tie-break</span>
-          <div class="seg" id="tie"><button data-v="F" aria-pressed="true">Timeline F</button><button data-v="S" aria-pressed="false">Timeline S</button></div></div>
+          <input type="range" id="T" min="0" max="8" step="1" value="4"><span class="hint">The life of a fork, and the window over which P_res is measured. CATT adopts five minutes.</span></div>
         <div class="ctl" id="ctl_m"><div class="ctl-head"><label for="m">Revert margin m</label><output id="m_o"></output></div>
-          <input type="range" id="m" min="0" max="0.03" step="0.0025" value="0"><span class="hint">A position at least this far above its threshold at P_res is restored. One above it by less is closed at P_res without penalty, so the saving is the same at every margin.</span></div>
+          <input type="range" id="m" min="0" max="0.03" step="0.0025" value="0.005"><span class="hint">On the fast side, a position at least this far above its threshold at P_res is restored. One above it by less is closed at P_res without penalty. The margin decides who retains the position, and hardly affects the saving.</span></div>
         <div class="ctl"><label class="checks"><input type="checkbox" id="trig" checked> Apply the fork trigger rule</label>
           <span class="hint">A fork opens only if the position is liquidatable at P_fast but not at P_slow; otherwise the liquidation is final at once. When this is off, every liquidation is replayed as a fork.</span></div>
       </details>
       <details open>
         <summary>Settlement and Penalties</summary>
-        <div class="ctl"><span class="lbl">Reverted liquidations</span>
-          <div class="seg" id="settle"><button data-v="cancel" aria-pressed="true">Cancel</button><button data-v="reprice" aria-pressed="false">Reprice</button></div>
-          <span class="hint">Cancellation restores the position, and is the rule CATT adopts. Repricing closes every such position at P_res without penalty, and is shown for comparison.</span></div>
-        <div class="ctl"><div class="ctl-head"><label for="fee">Reversal fee</label><output id="fee_o"></output></div>
-          <input type="range" id="fee" min="0" max="3" step="0.25" value="0"><span class="hint">CATT charges no such fee. It is included for comparison: a payment from borrower to liquidator, expressed as a multiple of the price of an at-the-money option on the seized collateral over T seconds.</span></div>
+        <div class="ctl"><label class="checks"><input type="checkbox" id="slideOn" checked> Apply the sliding penalty</label>
+          <div class="ctl-head"><label for="s">Slope s</label><output id="s_o"></output></div>
+          <input type="range" id="s" min="1" max="5" step="0.5" value="2"><span class="hint">The penalty is s × (1 − HF at P_res) of the collateral, capped at the historical rate. At s = 2, a position 0.5% below its threshold pays 1%. When this is off, a liquidation that stands pays the historical penalty in full.</span></div>
         <div class="ctl"><label class="checks"><input type="checkbox" id="penOn"> Override the liquidation penalty</label>
           <div class="ctl-head"><label for="pen">Penalty, share of debt repaid</label><output id="pen_o"></output></div>
-          <input type="range" id="pen" min="0" max="0.15" step="0.005" value="0.05"><span class="hint">When this is off, each protocol's historical penalty applies (4.5% to 7.5% on Aave, 13% on Maker).</span></div>
+          <input type="range" id="pen" min="0" max="0.15" step="0.005" value="0.05"><span class="hint">The cap on the penalty. When this is off, each protocol's historical rate applies (4.5% to 7.5% on Aave, 13% on Maker).</span></div>
       </details>
       <details open>
         <summary>Capital and Oracles</summary>
@@ -209,27 +197,22 @@ textarea { width: 100%; min-height: 110px; font: 12px/1.4 var(--font-mono); back
       <details open>
         <summary>Parameters (blocks)</summary>
         <div class="ctl"><div class="ctl-head"><label for="sT">T</label><output id="sT_o"></output></div><input type="range" id="sT" min="2" max="40" step="1" value="20"></div>
-        <div class="ctl"><div class="ctl-head"><label for="sD">δ, divergence trigger</label><output id="sD_o"></output></div><input type="range" id="sD" min="0.01" max="0.15" step="0.005" value="0.05"></div>
-        <div class="ctl"><div class="ctl-head"><label for="sE">ε, convergence tolerance</label><output id="sE_o"></output></div><input type="range" id="sE" min="0.0025" max="0.05" step="0.0025" value="0.01"></div>
-        <div class="ctl"><div class="ctl-head"><label for="sB">b, Rule A band</label><output id="sB_o"></output></div><input type="range" id="sB" min="0" max="0.5" step="0.01" value="0.1"></div>
-        <div class="ctl"><div class="ctl-head"><label for="sX">Maximum fork age (A_max)</label><output id="sX_o"></output></div><input type="range" id="sX" min="10" max="120" step="1" value="60"></div>
+        <div class="ctl"><div class="ctl-head"><label for="sD">δ, divergence trigger</label><output id="sD_o"></output></div><input type="range" id="sD" min="0.01" max="0.15" step="0.005" value="0.01"></div>
         <div class="ctl"><div class="ctl-head"><label for="sDP">Divergence persistence</label><output id="sDP_o"></output></div><input type="range" id="sDP" min="0" max="5" step="1" value="0"></div>
-        <div class="ctl"><div class="ctl-head"><label for="sCP">Convergence persistence</label><output id="sCP_o"></output></div><input type="range" id="sCP" min="0" max="10" step="1" value="0"></div>
+        <div class="ctl"><div class="ctl-head"><label for="sM">Revert margin m</label><output id="sM_o"></output></div><input type="range" id="sM" min="0" max="0.03" step="0.0025" value="0.005"></div>
       </details>
       <details open>
         <summary>Rules and Alternatives</summary>
-        <div class="ctl"><span class="lbl">Resolution rule</span><div class="seg" id="sRule"><button data-v="mix" aria-pressed="true">Combined</button><button data-v="A" aria-pressed="false">A only</button><button data-v="B" aria-pressed="false">B only</button></div>
-          <span class="hint">The combined setting is the one CATT adopts: Rule B for liquidations, and Rule A for forks opened by divergence alone.</span></div>
-        <div class="ctl"><span class="lbl">Rule A tie-break</span><div class="seg" id="sTie"><button data-v="F" aria-pressed="true">F</button><button data-v="S" aria-pressed="false">S</button></div></div>
+        <div class="ctl"><span class="lbl">Resolution rule</span><div class="seg" id="sRule"><button data-v="mix" aria-pressed="true">CATT rules</button><button data-v="A" aria-pressed="false">Closest only</button><button data-v="B" aria-pressed="false">Position only</button></div>
+          <span class="hint">CATT retains the timeline whose price lies closer to P_res, and then assesses each liquidation on the fast side at P_res. Forks opened by divergence alone resolve on the closer price.</span></div>
         <div class="ctl"><span class="lbl">Same-block liquidation and divergence</span><div class="seg" id="sSame"><button data-v="one" aria-pressed="true">One fork</button><button data-v="two" aria-pressed="false">Two forks</button></div></div>
         <div class="ctl"><span class="lbl">Price used by a nested timeline</span><div class="seg" id="sNest"><button data-v="inner" aria-pressed="true">Innermost fork</button><button data-v="outer" aria-pressed="false">Outermost open</button></div></div>
         <div class="ctl"><span class="lbl">P_res for a reversal child</span><div class="seg" id="sRev"><button data-v="own" aria-pressed="true">Own window</button><button data-v="parent" aria-pressed="false">Parent's</button></div></div>
         <div class="ctl"><span class="lbl">Nesting order, same block</span><div class="seg" id="sOrd"><button data-v="id" aria-pressed="true">Position id</button><button data-v="size" aria-pressed="false">Size</button><button data-v="line" aria-pressed="false">Line</button></div></div>
         <div class="ctl"><span class="lbl">Action valid in only some timelines</span><div class="seg" id="sAct"><button data-v="where" aria-pressed="true">Execute where valid</button><button data-v="reject" aria-pressed="false">Reject everywhere</button></div></div>
         <div class="ctl"><label class="checks"><input type="checkbox" id="sExit" checked> Apply the withdrawal rule</label></div>
-        <div class="ctl"><span class="lbl">Settlement of reversed liquidations</span><div class="seg" id="sSet"><button data-v="cancel" aria-pressed="true">Cancel</button><button data-v="reprice" aria-pressed="false">Reprice</button></div></div>
-        <div class="ctl"><div class="ctl-head"><label for="sFee">Reversal fee, share of debt (for comparison)</label><output id="sFee_o"></output></div><input type="range" id="sFee" min="0" max="0.02" step="0.001" value="0"></div>
-        <div class="ctl"><div class="ctl-head"><label for="sPen">Liquidation penalty</label><output id="sPen_o"></output></div><input type="range" id="sPen" min="0" max="0.15" step="0.005" value="0.05"></div>
+        <div class="ctl"><div class="ctl-head"><label for="sS">Penalty slope s</label><output id="sS_o"></output></div><input type="range" id="sS" min="1" max="5" step="0.5" value="2"></div>
+        <div class="ctl"><div class="ctl-head"><label for="sPen">Greatest penalty</label><output id="sPen_o"></output></div><input type="range" id="sPen" min="0" max="0.15" step="0.005" value="0.05"></div>
       </details>
     </aside>
     <div class="results">
@@ -244,10 +227,10 @@ textarea { width: 100%; min-height: 110px; font: 12px/1.4 var(--font-mono); back
       <div class="panel notes">
         <h2>About the Sandbox</h2>
         <ul>
-          <li>The historical scenarios are the three largest reversed and three largest upheld liquidations, by penalty, on each of Aave v3 and Maker, under Rule B with T = 5 minutes and ε = 1%. The fast price is sampled every twelve seconds, beginning forty blocks before it crossed the threshold. P_slow is here a simple average and not the volume-weighted average used in the replay, so a verdict may occasionally differ.</li>
+          <li>The historical scenarios are eleven large liquidations on Aave v3 and Maker, five of them upheld and six settled in the borrower’s favour. The fast price is sampled every twelve seconds, beginning forty blocks before it crossed the threshold. Both P_slow and P_res are here simple medians over T, without volume, so a verdict may occasionally differ from the replay.</li>
           <li>The illustrative scenarios use index prices, with time measured in blocks.</li>
-          <li>The sandbox opens a separate, nested fork for each position. The CATT rules group simultaneous liquidations into a single price ladder, which reaches the same verdict for each position with fewer timelines.</li>
-          <li>Settlement is calculated from each position's debt, or 1,000 where a scenario specifies none. The revert margin and the sliding penalty are not represented.</li>
+          <li>The sandbox opens a separate, nested fork for each position. The full rules group simultaneous liquidations into a single price ladder, which reaches the same verdict for each position with fewer timelines.</li>
+          <li>Settlement is calculated from each position's debt, or 1,000 where a scenario specifies none. A fork closes when its window ends; the extension for insufficient volume is not represented.</li>
         </ul>
       </div>
     </div>

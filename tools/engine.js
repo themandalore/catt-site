@@ -1,6 +1,6 @@
 // CATT fork engine: simulates P_fast / P_slow, fork triggers, the timeline tree and resolution.
 (function (root) {
-  const DEFAULTS = { T: 20, delta: 0.05, eps: 0.01, b: 0.1, Tmax: 60, tie: 'F', rule: 'mix', divPersist: 0, convPersist: 0, sameBlock: 'one', nestPrice: 'inner', revPres: 'own', order: 'id', partialAction: 'where', exitRule: true };
+  const DEFAULTS = { T: 20, delta: 0.01, m: 0.005, rule: 'mix', divPersist: 0, sameBlock: 'one', nestPrice: 'inner', revPres: 'own', order: 'id', partialAction: 'where', exitRule: true };
 
   function pathFn(kp) {
     return function (t) {
@@ -13,6 +13,8 @@
     };
   }
 
+  const median = a => { const b = a.slice().sort((x, y) => x - y), h = b.length >> 1; return b.length % 2 ? b[h] : (b[h - 1] + b[h]) / 2; };
+
   function simulate(spec) {
     const P = Object.assign({}, DEFAULTS, spec.params || {});
     const N = spec.N, T = P.T;
@@ -20,17 +22,16 @@
     const Pf = [], Ps = [];
     for (let t = 0; t < N; t++) Pf.push(Math.round(f(t) * 100) / 100);
     const pre = Pf[0];
-    // optional slow-oracle freeze (outage): P_slow holds its last value
+    // P_slow: trailing median over T blocks (no volume in the scenarios, so every block counts equally)
     for (let t = 0; t < N; t++) {
-      let s = 0;
-      for (let k = t - T + 1; k <= t; k++) s += k < 0 ? pre : Pf[k];
-      Ps.push(s / T);
+      const w = [];
+      for (let k = t - T + 1; k <= t; k++) w.push(k < 0 ? pre : Pf[k]);
+      Ps.push(median(w));
     }
     const positions = spec.positions || [];
     const posById = {}; positions.forEach(p => posById[p.id] = p);
     const liq = (pos, p) => pos.side === 'long' ? p <= pos.L : p >= pos.L;
-    const conv0 = t => Math.abs(Pf[t] - Ps[t]) / Ps[t] <= P.eps;
-    const conv = t => { for (let j = t - P.convPersist; j <= t; j++) if (j < 0 || !conv0(j)) return false; return true; };
+    const hfOf = (pos, p) => (pos.side === 'long' ? p / pos.L : pos.L / p) - 1;
 
     // ---- triggers
     const forks = [];
@@ -52,23 +53,22 @@
     forks.forEach((k, i) => {
       k.n = i + 1;
       k.P0 = Ps[k.t0]; k.P1 = Pf[k.t0];
-      let s = 0; for (let t = k.t0; t < k.t0 + T; t++) s += Pf[Math.min(t, N - 1)];
-      k.Pres = s / T;
-      k.x = (k.Pres - k.P0) / (k.P1 - k.P0);
+      // the trigger's own block is left out
+      const w = []; for (let t = k.t0 + 1; t <= k.t0 + T; t++) w.push(Pf[Math.min(t, N - 1)]);
+      k.Pres = median(w);
       decide(k);
-      k.earlyConv = [];
-      for (let t = k.t0 + 1; t < k.t0 + T && t < N; t++) if (conv(t)) k.earlyConv.push(t);
-      k.readyAt = null;
-      for (let t = k.t0 + T; t < Math.min(N, k.t0 + P.Tmax); t++) if (conv(t)) { k.readyAt = t; break; }
-      k.fallback = false;
-      if (k.readyAt === null) { k.readyAt = Math.min(N - 1, k.t0 + P.Tmax); k.fallback = k.t0 + P.Tmax < N; }
+      k.readyAt = Math.min(N - 1, k.t0 + T); // fixed close
     });
     function decide(k) {
       k.x = (k.Pres - k.P0) / (k.P1 - k.P0);
-      k.ruleA = k.x >= 0.5 + P.b ? 'F' : k.x <= 0.5 - P.b ? 'S' : P.tie;
-      k.band = k.x > 0.5 - P.b && k.x < 0.5 + P.b;
-      if (k.kind === 'liq') k.ruleB = liq(posById[k.pos], k.Pres) ? 'F' : 'S';
-      k.verdict = P.rule === 'A' || k.kind !== 'liq' ? k.ruleA : k.ruleB;
+      k.ruleA = k.x >= 0.5 ? 'F' : 'S'; // closest price; an exact midpoint goes to the fast side
+      if (k.kind !== 'liq') { k.verdict = k.ruleA; return; }
+      k.hf = hfOf(posById[k.pos], k.Pres);
+      const past = liq(posById[k.pos], k.Pres), band = !past && k.hf < P.m;
+      if (P.rule === 'A') k.outcome = k.ruleA === 'F' ? 'stands' : 'kept';
+      else if (P.rule === 'B') k.outcome = past ? 'stands' : band ? 'band' : 'kept';
+      else k.outcome = k.ruleA === 'S' ? (past ? 'after' : 'kept') : past ? 'stands' : band ? 'band' : 'kept';
+      k.verdict = k.outcome === 'stands' || k.outcome === 'band' ? 'F' : 'S';
     }
     // parent-first resolution
     forks.forEach((k, i) => {
