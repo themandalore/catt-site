@@ -1,0 +1,59 @@
+<h1 id="who-profits-from-a-transient-price">Who Profits from a Transient Price</h1>
+<p>December 2026</p>
+<h2 id="abstract">Abstract</h2>
+<p>When a price moves sharply and returns, someone gains what the traders caught in the movement lose. Attributing the profit and loss of every fill in the transient windows to the wallet or account concerned, we find that on Hyperliquid the 30 largest wallets made $3.33M across 35 transient movements in ETH and BTC, chiefly as market makers whose resting orders were filled in the dip. Wallets that supplied a large share of the trading that drove each movement lost $3.57M together, and only 23 of 74 came out ahead, a pattern consistent with forced or hurried trading rather than with a profitable push. On GMX v2, across 111 transient movements, traders lost $0.60M net to the liquidity pool, every size group lost, and no account profited repeatedly at scale. No sign is found of manipulation on the venue that pays, with the qualification that a push made on another venue, or spread across many wallets, would not be visible here.</p>
+<h2 id="the-question">The question</h2>
+<p>When a price moves and comes back, who ends with the money? In particular, do wallets push the price and then profit from the liquidations, stop-losses and hurried trading that follow?</p>
+<h2 id="data-and-method">Data and method</h2>
+<ul>
+<li><strong>Windows.</strong> The transient windows of the study of prices beyond liquidation (ETH and BTC, δ = 1%, three seconds' persistence, T = 300 s): 35 within Hyperliquid's published fill data from 22 March 2025, and 111 on GMX v2 from August 2023.</li>
+<li><strong>Trades.</strong> On Hyperliquid, every ETH and BTC fill from 60 seconds before each window to its end, taken from the venue's hourly fill files. On GMX v2, every position increase and decrease, decoded with the account.</li>
+<li><strong>Measure.</strong> Each fill or order against execution at P<sub>res</sub>, on price alone and without fees.</li>
+<li><strong>Size.</strong> Notional traded across all windows on that venue, in percentile tiers.</li>
+<li><strong>Test for a push (Hyperliquid).</strong> For each movement, the price extreme on Hyperliquid is found, and a wallet's push is its taker volume in the direction of the movement before that extreme. A wallet counts as a pusher in a movement if it supplied at least 10% of the push.</li>
+</ul>
+<h2 id="hyperliquid">Hyperliquid</h2>
+<table>
+<thead>
+<tr class="header"><th>Wallet size</th><th>Wallets</th><th>Volume</th><th>Net P&amp;L</th><th>Winners</th></tr>
+</thead>
+<tbody>
+<tr class="odd"><td>Bottom 50%</td><td>14,811</td><td>$0.12B</td><td>+$0.03M</td><td>49%</td></tr>
+<tr class="even"><td>50% to 90%</td><td>11,848</td><td>$0.40B</td><td>−$0.38M</td><td>47%</td></tr>
+<tr class="odd"><td>90% to 99%</td><td>2,666</td><td>$2.39B</td><td>−$2.21M</td><td>49%</td></tr>
+<tr class="even"><td>Top 1%, excluding top 0.1%</td><td>267</td><td>$3.23B</td><td>−$0.72M</td><td>67%</td></tr>
+<tr class="odd"><td>Top 0.1%</td><td>30</td><td>$3.45B</td><td>+$3.33M</td><td>87%</td></tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Market makers take the gain.</strong> Resting orders make up 63% of the volume of the top 0.1%, and earned them $2.74M. Most of these wallets appear in 20 to 30 of the 35 movements.</li>
+<li><strong>Those who push lose.</strong> 74 wallet-movements in 34 movements meet the test for a push. Together they lost $3.57M, and 23 made money. Those that also traded back after the extreme lost $1.07M; those that did not lost $2.51M. In five movements a single wallet supplied more than half the push.</li>
+</ul>
+<h2 id="gmx-v2">GMX v2</h2>
+<table>
+<thead>
+<tr class="header"><th>Account size</th><th>Accounts</th><th>Volume</th><th>Net P&amp;L</th><th>Winners</th></tr>
+</thead>
+<tbody>
+<tr class="odd"><td>Bottom 50%</td><td>762</td><td>$4.8M</td><td>−$0.02M</td><td>30%</td></tr>
+<tr class="even"><td>50% to 90%</td><td>608</td><td>$52.4M</td><td>−$0.14M</td><td>29%</td></tr>
+<tr class="odd"><td>90% to 99%</td><td>137</td><td>$138.0M</td><td>−$0.31M</td><td>32%</td></tr>
+<tr class="even"><td>Top 1%</td><td>16</td><td>$133.3M</td><td>−$0.13M</td><td>38%</td></tr>
+</tbody>
+</table>
+<ul>
+<li>Traders lost $0.60M net. The counterparty is the GM pool, which therefore made the money.</li>
+<li>The largest winner, with $68.5k over four movements, closed short positions it already held at the dip. Fifteen accounts won in three or more movements, $69k between them.</li>
+</ul>
+<h2 id="implications">Implications</h2>
+<ul>
+<li>On an order book, the value that CATT returns to liquidated and stopped-out traders comes largely from market makers who bought the dip; on GMX v2 it comes from the pool. In either case those who pay are providers of liquidity, not manipulators.</li>
+<li>Since no evidence is found on the venues that transient movements are manufactured for profit, the case for CATT rests on such movements being costly to traders, rather than on preventing a known attack. The cost to an attacker of moving the deciding price is treated separately, under Security.</li>
+</ul>
+<h2 id="limitations">Limitations</h2>
+<ul>
+<li>A push placed on Binance, which sets P<sub>res</sub> and feeds the GMX v2 oracle, or divided across many wallets, is not visible here.</li>
+<li>Pushing is observed only from 60 seconds before the window. Profit and loss are measured to P<sub>res</sub>, not to the eventual close of each position, and profit on positions held into the movement, such as short positions opened earlier, is not counted.</li>
+<li>Wallets are not identities: one firm may operate many wallets, and one wallet may serve many users.</li>
+<li>The Hyperliquid sample comprises 35 movements, concentrated in a few events.</li>
+</ul>

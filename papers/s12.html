@@ -1,0 +1,286 @@
+<h1 id="funding-a-liquidation-vault">Funding a Liquidation Vault</h1>
+<p>December 2026</p>
+<h2 id="abstract">Abstract</h2>
+<p>A liquidation vault requires considerable capital for very short periods, and on average its income exceeds its cost many times over. The difficulty is one of timing. Between 2020 and 2026 the lending vault would have earned $418M, of which 40% arose on ten days, while its weakest twelve months yielded $8.7M. Open deposit pools tend to contract in quiet periods, and capital placed in a lending market may be frozen in precisely the circumstances that call for it. We propose a locked deposit pool remunerated from liquidations, supplemented by a modest contribution from borrowing interest in quiet years, with committed credit above it.</p>
+<h2 id="data-and-method">Data and method</h2>
+<ul>
+<li><strong>Income.</strong> The lending replay described in <a href="#doc-s06">Hedging and Remuneration of a Liquidation Vault</a>, with the vault awaiting the verdict before selling, at T = 300 s and m = 0.5%. Income is the bonus on standing liquidations, adjusted for price movement and trading cost.</li>
+<li><strong>Capital.</strong> For each day, the greatest amount of repaid debt held simultaneously in open forks.</li>
+<li><strong>Penalty regime.</strong> Figures assume historical step penalties and a margin band that pays a bonus. Under the CATT rules, with the sliding penalty at s = 2, income would be roughly 40% of these amounts. Quiet years would then fall further below target, and the supplementary contribution would matter more.</li>
+</ul>
+<h2 id="income-arrives-in-bursts">Income arrives in bursts</h2>
+
+<figure class="viz"><div class="vt">A handful of days supplies most of the income</div><div class="vs">Lending vault income by year, USD millions</div><div class="vk"><span><i style="background:#2a78d6"></i>Ten best days of the year</span><span><i style="background:#c3c2b7"></i>All other days</span></div><div class="vr" title="2020: $10.4M"><span>2020</span><div><div class="vb"><i style="width:calc((100% - 66px)*0.0849);background:#2a78d6"></i><i style="width:calc((100% - 66px)*0.0105);background:#c3c2b7"></i><b>$10.4M</b></div></div></div><div class="vr" title="2021: $82.5M"><span>2021</span><div><div class="vb"><i style="width:calc((100% - 66px)*0.5450);background:#2a78d6"></i><i style="width:calc((100% - 66px)*0.2119);background:#c3c2b7"></i><b>$82.5M</b></div></div></div><div class="vr" title="2022: $101.4M"><span>2022</span><div><div class="vb"><i style="width:calc((100% - 66px)*0.7442);background:#2a78d6"></i><i style="width:calc((100% - 66px)*0.1861);background:#c3c2b7"></i><b>$101.4M</b></div></div></div><div class="vr" title="2023: $9.4M"><span>2023</span><div><div class="vb"><i style="width:calc((100% - 66px)*0.0664);background:#2a78d6"></i><i style="width:calc((100% - 66px)*0.0198);background:#c3c2b7"></i><b>$9.4M</b></div></div></div><div class="vr" title="2024: $50.6M"><span>2024</span><div><div class="vb"><i style="width:calc((100% - 66px)*0.3296);background:#2a78d6"></i><i style="width:calc((100% - 66px)*0.1346);background:#c3c2b7"></i><b>$50.6M</b></div></div></div><div class="vr" title="2025: $109.0M"><span>2025</span><div><div class="vb"><i style="width:calc((100% - 66px)*0.7100);background:#2a78d6"></i><i style="width:calc((100% - 66px)*0.2900);background:#c3c2b7"></i><b>$109.0M</b></div></div></div><div class="vr" title="2026 to Nov: $54.8M"><span>2026 to Nov</span><div><div class="vb"><i style="width:calc((100% - 66px)*0.3871);background:#2a78d6"></i><i style="width:calc((100% - 66px)*0.1156);background:#c3c2b7"></i><b>$54.8M</b></div></div></div></figure>
+<table>
+<colgroup>
+<col />
+<col />
+<col />
+<col />
+<col />
+<col />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Year</th>
+<th>Liquidations</th>
+<th>Vault income</th>
+<th>Share from the 10 best days</th>
+<th>Largest capital need</th>
+<th>Date</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>2020 (partial)</td>
+<td>5,320</td>
+<td>$10.4M</td>
+<td>89%</td>
+<td>$13.0M</td>
+<td>26 Nov</td>
+</tr>
+<tr class="even">
+<td>2021</td>
+<td>15,166</td>
+<td>$82.5M</td>
+<td>72%</td>
+<td>$84.1M</td>
+<td>19 May</td>
+</tr>
+<tr class="odd">
+<td>2022</td>
+<td>21,023</td>
+<td>$101.4M</td>
+<td>80%</td>
+<td>$88.5M</td>
+<td>21 Jan</td>
+</tr>
+<tr class="even">
+<td>2023</td>
+<td>2,763</td>
+<td>$9.4M</td>
+<td>77%</td>
+<td>$61.7M</td>
+<td>17 Aug</td>
+</tr>
+<tr class="odd">
+<td>2024</td>
+<td>12,586</td>
+<td>$50.6M</td>
+<td>71%</td>
+<td>$120.9M</td>
+<td>5 Aug</td>
+</tr>
+<tr class="even">
+<td>2025</td>
+<td>21,138</td>
+<td>$109.0M</td>
+<td>71%</td>
+<td>$164.0M</td>
+<td>10 Oct</td>
+</tr>
+<tr class="odd">
+<td>2026 (to Nov)</td>
+<td>17,683</td>
+<td>$54.8M</td>
+<td>77%</td>
+<td>$71.5M</td>
+<td>6 Feb</td>
+</tr>
+</tbody>
+</table>
+<p>The best 1% of days contributed 60% of all income. The median month earned $1.2M and one month in ten less than $0.10M, though no month recorded a loss.</p>
+<h2 id="capital-is-needed-briefly-but-in-full">Capital is needed briefly, but in full</h2>
+
+<figure class="viz"><div class="vt">The capital required varies widely from year to year</div><div class="vs">Largest amount of repaid debt held in open forks at once, USD millions</div><div class="vr" title="2020: $13.0M"><span>2020</span><div><div class="vb"><i style="width:calc((100% - 64px)*0.0793);background:#2a78d6"></i><b>$13.0M</b></div></div></div><div class="vr" title="2021: $84.1M"><span>2021</span><div><div class="vb"><i style="width:calc((100% - 64px)*0.5128);background:#2a78d6"></i><b>$84.1M</b></div></div></div><div class="vr" title="2022: $88.5M"><span>2022</span><div><div class="vb"><i style="width:calc((100% - 64px)*0.5396);background:#2a78d6"></i><b>$88.5M</b></div></div></div><div class="vr" title="2023: $61.7M"><span>2023</span><div><div class="vb"><i style="width:calc((100% - 64px)*0.3762);background:#2a78d6"></i><b>$61.7M</b></div></div></div><div class="vr" title="2024: $120.9M"><span>2024</span><div><div class="vb"><i style="width:calc((100% - 64px)*0.7372);background:#2a78d6"></i><b>$120.9M</b></div></div></div><div class="vr" title="2025: $164.0M"><span>2025</span><div><div class="vb"><i style="width:calc((100% - 64px)*1.0000);background:#2a78d6"></i><b>$164.0M</b></div></div></div><div class="vr" title="2026 to Nov: $71.5M"><span>2026 to Nov</span><div><div class="vb"><i style="width:calc((100% - 64px)*0.4360);background:#2a78d6"></i><b>$71.5M</b></div></div></div></figure>
+<table>
+<colgroup>
+<col />
+<col />
+<col />
+<col />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Capital</th>
+<th>Days over capacity</th>
+<th>Share of all repaid debt on those days</th>
+<th>Share of all income on those days</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>$33M (2025 p99 day)</td>
+<td>16</td>
+<td>43%</td>
+<td>45%</td>
+</tr>
+<tr class="even">
+<td>$67M (twice that)</td>
+<td>9</td>
+<td>29%</td>
+<td>32%</td>
+</tr>
+<tr class="odd">
+<td>$164M (observed peak)</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+</tbody>
+</table>
+<p>A vault sized to the 99th-percentile day would surrender nearly half of its income, and nearly half of the protection it affords, on the days that matter most.</p>
+<h2 id="return-on-capital">Return on capital</h2>
+<table>
+<colgroup>
+<col />
+<col />
+<col />
+<col />
+<col />
+<col />
+<col />
+<col />
+<col />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Capital</th>
+<th>2020</th>
+<th>2021</th>
+<th>2022</th>
+<th>2023</th>
+<th>2024</th>
+<th>2025</th>
+<th>2026</th>
+<th>Weakest 12 months</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>$33M</td>
+<td>31%</td>
+<td>247%</td>
+<td>304%</td>
+<td>28%</td>
+<td>151%</td>
+<td>326%</td>
+<td>164%</td>
+<td>26%</td>
+</tr>
+<tr class="even">
+<td>$67M</td>
+<td>16%</td>
+<td>124%</td>
+<td>152%</td>
+<td>14%</td>
+<td>76%</td>
+<td>163%</td>
+<td>82%</td>
+<td>13%</td>
+</tr>
+<tr class="odd">
+<td>$164M</td>
+<td>6%</td>
+<td>50%</td>
+<td>62%</td>
+<td>6%</td>
+<td>31%</td>
+<td>66%</td>
+<td>33%</td>
+<td>5.3%</td>
+</tr>
+<tr class="even">
+<td>$246M</td>
+<td>4%</td>
+<td>34%</td>
+<td>41%</td>
+<td>4%</td>
+<td>21%</td>
+<td>44%</td>
+<td>22%</td>
+<td>3.5%</td>
+</tr>
+</tbody>
+</table>
+<p>At $164M and a target return of 8%, two years fall short, by at most $3.7M. Measured over trailing 90-day periods, income lay below 8% on an annualised basis for 31% of the time.</p>
+<h2 id="how-existing-backstops-are-funded">How existing backstops are funded</h2>
+<table>
+<colgroup>
+<col />
+<col />
+<col />
+<col />
+<col />
+</colgroup>
+<thead>
+<tr class="header">
+<th>System</th>
+<th>Who deposits</th>
+<th>How they are paid</th>
+<th>Lock-up</th>
+<th>What it covers</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Hyperliquid HLP</td>
+<td>Anyone, USDC</td>
+<td>Market making, liquidations, a share of trading fees</td>
+<td>4 days</td>
+<td>Takes over positions the book cannot absorb</td>
+</tr>
+<tr class="even">
+<td>Liquity v2 Stability Pool</td>
+<td>BOLD holders</td>
+<td>75% of the borrow market's interest, plus collateral at about a 5% discount</td>
+<td>None</td>
+<td>Absorbs liquidated debt</td>
+</tr>
+<tr class="odd">
+<td>Aave Umbrella</td>
+<td>aToken and GHO holders</td>
+<td>Underlying aToken yield plus incentives in AAVE, GHO or USDC</td>
+<td>20-day cooldown</td>
+<td>Bad debt in its own asset; slashed automatically</td>
+</tr>
+<tr class="even">
+<td>Drift insurance fund</td>
+<td>Per-asset stakers</td>
+<td>A share of perp fees (USDC vault) or borrow fees (other assets)</td>
+<td>13 days</td>
+<td>Bankruptcies</td>
+</tr>
+<tr class="odd">
+<td>Jupiter JLP</td>
+<td>Anyone</td>
+<td>75% of fees, including borrow fees, plus what is left of liquidated collateral</td>
+<td>None (mint and burn)</td>
+<td>Counterparty to traders</td>
+</tr>
+</tbody>
+</table>
+<p>Two observations follow. First, liquidation income alone does not retain deposits. HLP, the nearest comparison, earns principally from market making; its deposits nonetheless fell from $604M in September 2025 to about $269M by June 2026, despite a gain of some $41.5M on 10 October 2025. Systems that retain capital pay a continuous share of fees or interest, or impose a cooldown. Second, the CATT vault needs far less support than a stability pool, for it advances debt for minutes and does not absorb it outright.</p>
+<h2 id="where-idle-capital-should-reside">Where idle capital should reside</h2>
+<p>Following the KelpDAO bridge exploit of 18 April 2026, more than $6B was withdrawn from Aave within a day, and the principal pools reached full utilisation. A vault whose reserves were deposited in the market it protected would have been unable to reach them. Its capital should be held elsewhere, at the cost of most of the base yield.</p>
+<h2 id="a-proposed-structure">A proposed structure</h2>
+<ul>
+<li><strong>A locked deposit pool,</strong> receiving the income from standing liquidations, with a withdrawal delay sufficient to prevent departures at the onset of a crash.</li>
+<li><strong>A contribution from borrowing interest</strong> in quiet years. The largest historical shortfall, $3.7M, is about 0.3% of annual interest on a book the size of Aave's in October 2025; paying the whole target return of $13.1M would require about 1%.</li>
+<li><strong>A first-loss tranche</strong> supplied by the protocol. In lending the vault recorded no losing day at m = 0.5%, and this tranche may be small.</li>
+<li><strong>Committed credit</strong> above the pool, available for the minutes in which forks remain open.</li>
+<li><strong>External liquidators</strong> as the final recourse.</li>
+</ul>
+<p>The vault's size should be defined in proportion to the lending book, since both income and need scale with it.</p>
+<h2 id="perpetual-futures">Perpetual futures</h2>
+<p>On GMX v2 a vault hedging at once and inheriting residual margin would have earned between $0.4M and $2.5M a year, too little to support a backstop alone. A second source of income is likely to be required.</p>
+<h2 id="application-to-collateral-backed-stablecoins">Application to collateral-backed stablecoins</h2>
+<p>Liquity's stability pool embodies much of this structure already: a deposit of the protocol's own stablecoin, paid from borrowing interest and from collateral acquired at a discount. The problem of quiet periods remains. Penalties on Ethereum fell from $58M in 2022 to $2.7M in 2026 to date.</p>
+<h2 id="limitations">Limitations</h2>
+<ul>
+<li>Income and capital are measured on established markets across five chains. The ratios apply to a new system only if its pattern of liquidation is similar.</li>
+<li>The size of the loan book and the borrowing rate are taken from published reports.</li>
+<li>Target returns are assumed, and the price of short-lived committed credit could not be determined.</li>
+</ul>
+<h2 id="sources">Sources</h2>
+<ul><li><p><a href="https://hyperliquid.gitbook.io/hyperliquid-docs/hypercore/vaults/protocol-vaults">HLP docs</a>; <a href="https://www.coingecko.com/learn/hyperliquid-hlp-vault-analysis">CoinGecko HLP analysis</a></p></li><li><p><a href="https://docs.liquity.org/v2-faq/bold-and-earn">Liquity v2: BOLD and Earn</a></p></li><li><p><a href="https://aave.com/docs/primitives/umbrella">Aave Umbrella</a></p></li><li><p><a href="https://www.drift.trade/learn/introduction-to-insurance-fund-staking">Drift insurance fund staking</a></p></li><li><p><a href="https://docs.jup.ag/user-docs/earn/jlp/earn">Jupiter JLP</a></p></li><li><p><a href="https://www.coindesk.com/markets/2026/04/20/a-usd300m-borrowing-spike-on-aave-signals-liquidity-crunch-after-exploit">CoinDesk: Aave liquidity crunch, April 2026</a></p></li><li><p><a href="https://www.theblock.co/news/ecosystems/2025-10-21-aave-now-holds-25-billion-in-outstanding-loans-tightening-grip-on-ethereum-lending-as-market-consolidates-375350">The Block: Aave outstanding loans, October 2025</a></p></li></ul>

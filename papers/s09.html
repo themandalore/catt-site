@@ -1,0 +1,82 @@
+<h1 id="precedents-for-the-reversal-of-liquidations">Precedents for the Reversal of Liquidations</h1>
+<p>December 2026</p>
+<h2 id="abstract">Abstract</h2>
+<p>The principle that a liquidation should not stand upon a price that did not hold is already recognised in practice. Binance paid some $283M to affected users after 10 October 2025, followed by a further programme of $300M; Aster refunded about $16.6M; TradeXYZ undertook to cover losses on $57M to $80M of liquidated notional; and Paradex restored its entire chain to an earlier state. Large borrowers, meanwhile, pay for automated protection. The evidence indicates clear demand among venues and large borrowers. It does not establish demand among retail users.</p>
+<h2 id="method">Method</h2>
+<p>We look for revealed preference: expenditure that venues and users already incur to avoid or remedy liquidation on transient prices. The study is based on published sources as of December 2026, with figures as reported by each. No surveys or interviews were conducted.</p>
+<h2 id="remedies-granted-after-the-fact">Remedies granted after the fact</h2>
+
+<figure class="viz"><div class="vt">Venues have already paid for liquidations of this kind</div><div class="vs">Amounts returned to users, USD millions</div><div class="vr" title="Binance, October 2025: $283.0M"><span>Binance, October 2025</span><div><div class="vb"><i style="width:calc((100% - 64px)*1.0000);background:#2a78d6"></i><b>$283.0M</b></div></div></div><div class="vr" title="Aster, September 2025: $16.6M"><span>Aster, September 2025</span><div><div class="vb"><i style="width:calc((100% - 64px)*0.0587);background:#2a78d6"></i><b>$16.6M</b></div></div></div><div class="vr" title="Paradex, January 2026: $0.65M"><span>Paradex, January 2026</span><div><div class="vb"><i style="width:calc((100% - 64px)*0.0040);background:#2a78d6"></i><b>$0.65M</b></div></div></div><div class="vn">Binance and Aster figures are approximate. Binance’s further programmes are excluded. TradeXYZ is omitted because only the liquidated notional was reported.</div></figure>
+<table>
+<colgroup>
+<col />
+<col />
+<col />
+<col />
+<col />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Date</th>
+<th>Venue</th>
+<th>Cause</th>
+<th>What the venue did</th>
+<th>Amount</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>28 to 29 Jul 2026</td>
+<td><a href="https://www.galaxy.com/insights/research/hyperliquid-tradexyz-oracle-liquidations">TradeXYZ</a> (HIP-3 market on Hyperliquid)</td>
+<td>SK Hynix printed 30% down for about 2 minutes at the Korean pre-market open; the perp mark fell 18.7% even through a 150-second EMA</td>
+<td>Discretionary commitment to cover the liquidation losses</td>
+<td>$57M to $80M liquidated notional, about 960 accounts</td>
+</tr>
+<tr class="even">
+<td>Jan 2026</td>
+<td><a href="https://cointelegraph.com/news/paradex-refunds-650k-users-bug-liquidations">Paradex</a></td>
+<td>Corrupted market data written on chain during maintenance triggered liquidations</td>
+<td>Rolled the chain back to a snapshot and refunded users</td>
+<td>$650k to about 200 users</td>
+</tr>
+<tr class="odd">
+<td>10 to 14 Oct 2025</td>
+<td><a href="https://decrypt.co/344026">Binance</a></td>
+<td>USDe, wBETH and BNSOL collateral prices dropped on Binance's own books in the selloff</td>
+<td>Reimbursed users liquidated while holding these assets as collateral within 24 hours; then a <a href="https://news.bloomberglaw.com/crypto/binance-raises-compensation-for-customers-liquidated-in-selloff">further programme</a> for force-liquidated users and loans to institutions</td>
+<td>about $283M, then $300M more plus $100M of loans</td>
+</tr>
+<tr class="even">
+<td>25 to 26 Sep 2025</td>
+<td><a href="https://in.tradingview.com/news/newsbtc:616f16ae9094b:0-what-went-wrong-with-xpl-aster-exchange-moves-to-compensate-users">Aster</a></td>
+<td>XPL perp mark jumped from about $1.30 to nearly $4 while other venues stayed near $1.30</td>
+<td>Refunded affected accounts in USDT, then a second round covering fees</td>
+<td>about $16.6M (sources vary)</td>
+</tr>
+</tbody>
+</table>
+<p>Each case represents, in discretionary form, what CATT proposes to do by rule. The venue concluded in retrospect that a liquidation had rested on a price that did not hold, and undid it either from its own funds or by restoring an earlier state. The principle is conceded; the remedy remains slow, uneven, and dependent on the venue's goodwill.</p>
+<p>The TradeXYZ episode is especially instructive. By Galaxy's account the oracle met its specification, every provider observed the same thin order book, and additional oracles would not have helped. Under CATT with a five-minute window, the liquidations would have executed and then been reverted, the price having returned within two minutes.</p>
+<h2 id="expenditure-on-protection">Expenditure on protection</h2>
+<ul>
+<li><a href="https://help.defisaver.com/features/automation/automation-fees">DeFi Saver</a> automation managed about $263M across 873 positions in mid-August 2026. Fees are charged only upon execution: 0.25% of the amount swapped, 0.1% for correlated assets, and 0.05% where no swap occurs.</li>
+<li>During the decline of January and February 2026, the service reports 382 automated repayments defending about $446M of collateral, with roughly $8.38M of penalties avoided. These figures derive from a case study the company commissioned (<a href="https://www.theblock.co/research/defi-protocols/the-liquidation-buffer-how-defi-saver-helps-users-avoid-liquidation-416903">The Block</a>, <a href="https://cryptobriefing.com/defi-saver-aave-v3-liquidation-protection/">Crypto Briefing</a>).</li>
+</ul>
+<p>Automation protects a position by reducing it early, at some cost in every genuine decline. CATT protects only against movements that reverse. The two are complementary.</p>
+<h2 id="the-moderation-of-penalties">The moderation of penalties</h2>
+<ul>
+<li><a href="https://aave.com/blog/aave-v4-liquidations">Aave V4</a> replaces the fixed close factor with a target health factor, and raises the bonus gradually as health deteriorates.</li>
+<li><a href="https://morpho.org/blog/introducing-pre-liquidations-enhanced-loan-management-on-morpho">Morpho's pre-liquidations</a> allow borrowers to accept earlier, partial liquidation at a lower incentive.</li>
+<li>Fluid charges a penalty of 1% on ETH/USDC at a liquidation threshold of 92%, against roughly 5% and 83% on Aave V3.</li>
+</ul>
+<p>Penalties are becoming smaller and more gradual. The saving attributable to reversal will narrow accordingly, an effect that a backtest on historical rates does not capture. What lower penalties cannot remedy is the loss of the position itself, which is the greater part of the harm in perpetual futures.</p>
+<h2 id="insurance">Insurance</h2>
+<p><a href="https://nexusmutual.io/product-index/leveraged-liquidation-cover">Nexus Mutual's liquidation cover</a> extends to depegs and to the failure or manipulation of an oracle, but does not appear to extend to ordinary transient movements. We found no product that does. CATT's reversal rule may be understood as a parametric form of such cover.</p>
+<h2 id="collateral-backed-stablecoins">Collateral-backed stablecoins</h2>
+<p>Curve's crvUSD is organised around soft liquidation, in which collateral is converted gradually as the price declines and restored as it recovers. This is itself a considered preference against closure on a brief movement. The contrary precedent is Maker's experience of March 2020, when auctions cleared at zero bids, vault owners lost about $8M, and governance declined to compensate them.</p>
+<h2 id="limitations">Limitations</h2>
+<ul>
+<li>The refunds listed are those that were made public; others may have gone unannounced.</li>
+<li>Some venues may have been motivated partly by the limitation of liability.</li>
+<li>Willingness to pay among retail users is not measured.</li>
+</ul>

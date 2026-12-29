@@ -1,0 +1,144 @@
+<h1 id="fork-frequency-and-concurrency">Fork Frequency and Concurrency</h1>
+<p>December 2026</p>
+<h2 id="abstract">Abstract</h2>
+<p>If any material divergence between the fast and slow prices may open a fork, how many forks arise, how many are open at once, and how long do they last? Over nearly seven years of one-second data on five assets, a divergence threshold of 1% with three seconds' persistence yields an average of 38 forks a day, 2,364 on the most active day, and as many as 59 open simultaneously. Some four-fifths of these reflect genuine price movements. The value of forking on divergence therefore resides in a minority of events, and the threshold is best set for each market in proportion to its volatility.</p>
+<h2 id="data-and-method">Data and method</h2>
+<ul>
+<li><strong>Prices.</strong> Binance spot data at one-second resolution for ETH, BTC and LINK from January 2020, CRV from August 2020 and AAVE from October 2020, each to November 2026.</li>
+<li><strong>Fast and slow prices.</strong> P<sub>fast</sub> is the one-second close. P<sub>slow</sub> is a trailing volume-weighted average over 300 seconds, with 60 seconds as a check.</li>
+<li><strong>Trigger.</strong> A fork opens when the relative gap between the two crosses above δ and remains there for the persistence period.</li>
+<li><strong>Closure.</strong> A fork closes when the gap has narrowed to δ/2 after at least T, or at a maximum age of 4T. The price is said to have returned where P<sub>res</sub> lies closer to the pre-fork price than to the fast price.</li>
+</ul>
+<h2 id="results-t-300-s-five-assets-together">Results (T = 300 s, five assets together)</h2>
+
+<figure class="viz"><div class="vt">The threshold governs how often forks arise</div><div class="vs">Mean forks per day on five assets, by divergence threshold and persistence</div><div class="vr" title="0.5%, 3 s: 294"><span>0.5%, 3 s</span><div><div class="vb"><i style="width:calc((100% - 64px)*1.0000);background:#2a78d6"></i><b>294</b></div></div></div><div class="vr" title="1%, none: 74"><span>1%, none</span><div><div class="vb"><i style="width:calc((100% - 64px)*0.2517);background:#2a78d6"></i><b>74</b></div></div></div><div class="vr" title="1%, 3 s: 38"><span>1%, 3 s</span><div><div class="vb"><i style="width:calc((100% - 64px)*0.1293);background:#2a78d6"></i><b>38</b></div></div></div><div class="vr" title="1%, 10 s: 17"><span>1%, 10 s</span><div><div class="vb"><i style="width:calc((100% - 64px)*0.0578);background:#2a78d6"></i><b>17</b></div></div></div><div class="vr" title="2%, 3 s: 3.9"><span>2%, 3 s</span><div><div class="vb"><i style="width:calc((100% - 64px)*0.0133);background:#2a78d6"></i><b>3.9</b></div></div></div><div class="vr" title="3%, 3 s: 1.1"><span>3%, 3 s</span><div><div class="vb"><i style="width:calc((100% - 64px)*0.0040);background:#2a78d6"></i><b>1.1</b></div></div></div><div class="vr" title="3%, 10 s: 0.5"><span>3%, 10 s</span><div><div class="vb"><i style="width:calc((100% - 64px)*0.0040);background:#2a78d6"></i><b>0.5</b></div></div></div></figure>
+<table>
+<colgroup>
+<col />
+<col />
+<col />
+<col />
+<col />
+<col />
+<col />
+<col />
+<col />
+</colgroup>
+<thead>
+<tr class="header">
+<th>δ</th>
+<th>Persistence</th>
+<th>Forks per day, mean</th>
+<th>99th-percentile day</th>
+<th>Worst day</th>
+<th>Most open at once</th>
+<th>Days with 10+ open</th>
+<th>Price came back</th>
+<th>Time with any fork open</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>0.5%</td>
+<td>3 s</td>
+<td>294</td>
+<td>2,704</td>
+<td>5,635 (19 May 2021)</td>
+<td>69</td>
+<td>1,843</td>
+<td>23%</td>
+<td>20%</td>
+</tr>
+<tr class="even">
+<td>1%</td>
+<td>none</td>
+<td>74</td>
+<td>1,350</td>
+<td>4,780 (19 May 2021)</td>
+<td>114</td>
+<td>925</td>
+<td>21%</td>
+<td>4.0%</td>
+</tr>
+<tr class="odd">
+<td>1%</td>
+<td>3 s</td>
+<td>38</td>
+<td>820</td>
+<td>2,364 (19 May 2021)</td>
+<td>59</td>
+<td>563</td>
+<td>20%</td>
+<td>3.3%</td>
+</tr>
+<tr class="even">
+<td>1%</td>
+<td>10 s</td>
+<td>17</td>
+<td>379</td>
+<td>1,079 (19 May 2021)</td>
+<td>37</td>
+<td>223</td>
+<td>18%</td>
+<td>2.3%</td>
+</tr>
+<tr class="odd">
+<td>2%</td>
+<td>3 s</td>
+<td>3.9</td>
+<td>260</td>
+<td>532 (13 Mar 2020)</td>
+<td>40</td>
+<td>100</td>
+<td>19%</td>
+<td>0.4%</td>
+</tr>
+<tr class="even">
+<td>3%</td>
+<td>3 s</td>
+<td>1.1</td>
+<td>162</td>
+<td>258 (19 May 2021)</td>
+<td>46</td>
+<td>42</td>
+<td>19%</td>
+<td>0.1%</td>
+</tr>
+<tr class="odd">
+<td>3%</td>
+<td>10 s</td>
+<td>0.5</td>
+<td>91</td>
+<td>142 (19 May 2021)</td>
+<td>25</td>
+<td>13</td>
+<td>16%</td>
+<td>0.1%</td>
+</tr>
+</tbody>
+</table>
+<figure class="viz"><div class="vt">Many forks may be open at once</div><div class="vs">Greatest number of forks open simultaneously, same settings</div><div class="vr" title="0.5%, 3 s: 69"><span>0.5%, 3 s</span><div><div class="vb"><i style="width:calc((100% - 64px)*0.6053);background:#2a78d6"></i><b>69</b></div></div></div><div class="vr" title="1%, none: 114"><span>1%, none</span><div><div class="vb"><i style="width:calc((100% - 64px)*1.0000);background:#2a78d6"></i><b>114</b></div></div></div><div class="vr" title="1%, 3 s: 59"><span>1%, 3 s</span><div><div class="vb"><i style="width:calc((100% - 64px)*0.5175);background:#2a78d6"></i><b>59</b></div></div></div><div class="vr" title="1%, 10 s: 37"><span>1%, 10 s</span><div><div class="vb"><i style="width:calc((100% - 64px)*0.3246);background:#2a78d6"></i><b>37</b></div></div></div><div class="vr" title="2%, 3 s: 40"><span>2%, 3 s</span><div><div class="vb"><i style="width:calc((100% - 64px)*0.3509);background:#2a78d6"></i><b>40</b></div></div></div><div class="vr" title="3%, 3 s: 46"><span>3%, 3 s</span><div><div class="vb"><i style="width:calc((100% - 64px)*0.4035);background:#2a78d6"></i><b>46</b></div></div></div><div class="vr" title="3%, 10 s: 25"><span>3%, 10 s</span><div><div class="vb"><i style="width:calc((100% - 64px)*0.2193);background:#2a78d6"></i><b>25</b></div></div></div></figure>
+
+<ul>
+<li><strong>Concurrency is substantial on crash days.</strong> At every setting, dozens of forks may be open at once. If each new trigger forks every live timeline without restriction, the number of timelines grows exponentially.</li>
+<li><strong>Deduplication bounds each asset.</strong> Permitting only one open fork per market and direction limits five assets to ten open forks. Because a fork divides the whole system, these may still imply 1,024 timelines, a level reached on 563 days in the sample.</li>
+<li><strong>Most divergences are genuine.</strong> Only 16% to 23% end with the price near its starting point.</li>
+<li><strong>Forks close promptly.</strong> The median fork closes exactly at T, and almost none reaches the maximum age.</li>
+<li><strong>Thin assets fork far more often.</strong> At δ = 1% the sample contains 4,270 forks for BTC and 8,278 for ETH, against 43,872 for CRV.</li>
+<li><strong>A shorter window is not a remedy.</strong> Setting T = 60 s reduces the count about sixfold, but renders the deciding price roughly five times cheaper to displace.</li>
+</ul>
+<h2 id="implications">Implications</h2>
+<ul>
+<li>Forking on price movement requires triggers that respond to a crossing rather than a level, a persistence requirement, and deduplication by market and direction.</li>
+<li>The threshold δ should reflect each market's volatility, so that forks are not concentrated on the thinnest assets.</li>
+<li>The CATT model assumes that maintaining additional timelines is not a binding constraint. The counts reported here describe the load that such an environment must accommodate.</li>
+<li>Since perhaps four in five divergence forks are genuine movements, the benefit must be sought in what is at stake during the remainder, a question taken up in <a href="#doc-s07">Transient Prices Beyond Liquidation</a>.</li>
+</ul>
+<h2 id="application-to-collateral-backed-stablecoins">Application to collateral-backed stablecoins</h2>
+<p>The same prices would open the same forks. What differs is who inhabits them: only vault owners and the stability pool hold forked state, and balances of the stablecoin itself never diverge. With few vaults near their thresholds, most divergence forks would change nothing.</p>
+<h2 id="limitations">Limitations</h2>
+<ul>
+<li>A single venue stands for both prices, and only five assets are examined.</li>
+<li>One-second closes omit sub-second prints, so the briefest dislocations are undercounted.</li>
+<li>The analysis counts timelines and does not measure the computational cost of each.</li>
+</ul>

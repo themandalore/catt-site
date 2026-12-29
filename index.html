@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CATT</title>
+<meta name="description" content="Public site for CATT (Collateralized Alternative Timeline Trading), a model in which lending and derivatives protocols liquidate on a fast price and reverse the liquidation if a slower, manipulation-resistant price does not support it. Presents the whitepaper, backtest, incentive analysis and supporting studies.">
+<style>
+:root{color-scheme:light;--desk:#3a6ea5;--bar1:#0a5ad8;--bar2:#3d8ff5;--bar3:#0846b8;--edge:#0b3fa8;--face:#ece9d8;--pane1:#7ba2e7;--pane2:#6375d6;--box:#d6dff7;--boxh:#215dc6;--sel:#316ac5;--ink:#000;--mute:#555}
+:root[data-theme=dark]{--desk:#17304f}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--desk:#17304f}}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:linear-gradient(#4a80bd,var(--desk));color:var(--ink);font:14px/1.45 Tahoma,Verdana,"Segoe UI",sans-serif;overflow:hidden}
+a{color:#0b3fa8}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px dotted #000;outline-offset:1px}
+.win{position:absolute;inset:clamp(0px,3vw,36px);display:flex;flex-direction:column;background:var(--face);border:3px solid var(--edge);border-top:0;border-radius:8px 8px 0 0;box-shadow:3px 4px 14px rgba(0,0,0,.45);overflow:hidden}
+@media(max-width:600px){.win{inset:0;border-radius:0;border-width:0}}
+.tb{display:flex;align-items:center;gap:8px;height:32px;padding:0 4px 0 8px;background:linear-gradient(var(--bar2),var(--bar1) 18%,var(--bar1) 80%,var(--bar3));color:#fff;font-weight:bold;font-size:14px;text-shadow:1px 1px #0a246a;flex:none}
+.tb .ti{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tb svg{flex:none}
+.wb{display:flex;gap:2px}
+.wb span{width:22px;height:22px;border:1px solid #fff;border-radius:3px;background:linear-gradient(#3c8cf8,#1858d8);display:grid;place-items:center}
+.wb span.x{background:linear-gradient(#e8785a,#c23a17)}
+.wb button{width:22px;height:22px;border:1px solid #fff;border-radius:3px;background:linear-gradient(#e8785a,#c23a17);color:#fff;font-weight:bold;cursor:pointer;padding:0;line-height:1}
+.tools{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;padding:4px 6px;border-bottom:1px solid #fff;box-shadow:0 1px #c5c2b2;flex:none}
+.tools button{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:2px 10px 2px 4px;border:1px solid transparent;border-radius:3px;background:none;cursor:pointer}
+.tools button:hover:not(:disabled){border-color:#c5c2b2;background:#fff8}
+.tools button:disabled{opacity:.45;cursor:default}
+.addr{display:flex;align-items:center;gap:6px;padding:3px 6px 5px;flex:none;border-bottom:1px solid #c5c2b2}
+.addr label{color:var(--mute)}
+.addr div{flex:1;display:flex;align-items:center;gap:6px;background:#fff;border:1px solid #7f9db9;padding:3px 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.body{flex:1;display:grid;grid-template-columns:minmax(0,1fr);overflow:hidden}
+.main{background:#fff;overflow:auto;padding:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(8.4em,1fr));gap:8px 6px;align-content:start}
+.it{display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px 4px;border:1px solid transparent;border-radius:3px;background:none;cursor:pointer;text-align:center;font-size:13px;min-height:44px}
+.it span{padding:1px 3px;overflow-wrap:anywhere}
+.it:hover span,.it:focus-visible span{background:var(--sel);color:#fff}
+.it:focus-visible{outline:1px dotted #000}
+.status{display:flex;gap:16px;padding:3px 8px;border-top:1px solid #c5c2b2;font-size:12px;color:#333;flex:none;white-space:nowrap;overflow:hidden}
+.status span+span{border-left:1px solid #c5c2b2;padding-left:12px}
+.doc{position:absolute;inset:clamp(0px,3vw,40px) clamp(0px,6vw,110px);display:flex;flex-direction:column;background:var(--face);border:3px solid var(--edge);border-top:0;border-radius:8px 8px 0 0;box-shadow:4px 6px 20px rgba(0,0,0,.5);z-index:5}
+.doc[hidden],#tool[hidden]{display:none}.doc.big{inset:clamp(0px,1.5vw,18px)}
+@media(max-width:600px){.doc{inset:0;border-radius:0;border-width:0}}
+.page{flex:1;overflow:auto;background:#fff;margin:6px;border:1px solid #7f9db9;padding:clamp(14px,3vw,30px)}
+.page>div{max-width:78ch;margin:0 auto}.page>div.wide{max-width:1320px}
+.paper img{max-width:100%;height:auto;display:block;margin:10px auto}.paper figure{margin:16px 0}.paper figcaption{font-size:13px;color:var(--mute);text-align:center}
+.paper h3{font-size:15px;margin:1.2em 0 .3em}.paper blockquote{margin:8px 0;padding:4px 12px;border-left:3px solid #c5c2b2;color:#333}.paper code{font-size:13px;overflow-wrap:anywhere}.paper ul.task-list{list-style:none;padding-left:4px}
+.paper li p{margin:.2em 0}.paper td p,.paper th p{margin:0}
+.page h1{font:bold clamp(20px,2.6vw,26px)/1.2 Tahoma,Verdana,sans-serif;margin:0 0 6px}
+.page h2{font-size:16px;margin:1.4em 0 .4em}
+.page p,.page li{font-size:15px}
+.page .k{color:var(--mute);font-size:13px;margin-bottom:12px}
+.page table{border-collapse:collapse;width:100%;font-size:14px;margin:6px 0 12px}
+.page th,.page td{text-align:left;padding:5px 8px;border-bottom:1px solid #ddd;vertical-align:top}
+.page td.n,.page th.n{text-align:right;white-space:nowrap}
+.open{display:inline-flex;align-items:center;gap:8px;margin-top:8px;min-height:36px;padding:4px 16px;background:linear-gradient(#fff,#e3e1d4);border:1px solid #003c74;border-radius:3px;color:#000;text-decoration:none;font-weight:bold}
+.open:hover{box-shadow:inset 0 0 0 2px #f8b636}
+.page .eq{text-align:center;margin:1em 0;font-family:"Palatino Linotype",Palatino,Georgia,serif}.page sub{font-size:.75em;line-height:0}
+.paper p,.paper li{overflow-wrap:anywhere}
+.viz{margin:18px 0 22px!important;padding:12px 0;border-top:1px solid #ddd;border-bottom:1px solid #ddd;font-size:13px;line-height:1.4}
+.vt{font-weight:bold;font-size:15px}.vs,.vn{color:var(--mute)}.vs{margin-bottom:10px}.vn{font-size:12px;margin-top:8px}
+.vk{display:flex;flex-wrap:wrap;gap:4px 18px;margin-bottom:8px}.vk i{display:inline-block;width:11px;height:11px;margin-right:6px;border-radius:2px}
+.vr{display:grid;grid-template-columns:minmax(88px,29%) minmax(0,1fr);gap:0 12px;align-items:center;padding:4px 0}.vr:hover{background:#f3f6fc}
+.vb{display:flex;align-items:center;gap:2px;min-height:17px}.vb i{height:13px;border-radius:0 3px 3px 0;flex:none}.vb b{font-weight:normal;margin-left:5px;white-space:nowrap}
+.vd,.vl{position:relative;height:20px}.vd i{position:absolute;top:3px;height:13px;border-radius:2px}.vd b,.vl b{position:absolute;top:1px;font-weight:normal;white-space:nowrap}.vd u{position:absolute;left:68%;top:-4px;bottom:-4px;border-left:1px solid #a9a79a}
+.vl u{position:absolute;top:-4px;bottom:-4px;border-left:1px solid #e4e2da}.vl s{position:absolute;top:9px;height:2px;background:#c3c2b7}.vl i{position:absolute;top:5px;width:10px;height:10px;margin-left:-5px;border-radius:50%;box-shadow:0 0 0 2px #fff}
+.vx{position:relative;height:16px}.vx em{position:absolute;transform:translateX(-50%);font-style:normal;color:var(--mute);font-size:12px}
+.viz svg{display:block;width:100%;max-width:640px;height:auto;margin:0 auto}.viz svg text{font:12.5px Tahoma,Verdana,sans-serif;fill:#555}.viz svg .d{font-weight:bold;fill:#222}
+.page .vf{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:8px}.page .vf li{padding:9px 11px;background:#eaf1fb;border-left:3px solid #2a78d6;font-size:13px}.vf b,.vf span{display:block}
+.fine{font-size:12px;color:var(--mute);margin-top:18px}
+.scroll{overflow-x:auto}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<div class="win" role="application" aria-label="CATT folders">
+<div class="tb"><svg id="tbi" width="18" height="16"></svg><span class="ti" id="title">CATT</span><span class="wb" aria-hidden="true"><span><svg width="8" height="8"><rect y="6" width="8" height="2" fill="#fff"/></svg></span><span><svg width="9" height="9"><rect x=".75" y=".75" width="7.5" height="7.5" fill="none" stroke="#fff" stroke-width="1.5"/><rect width="9" height="2.5" fill="#fff"/></svg></span><span class="x"><svg width="9" height="9"><path d="M1 1L8 8M8 1L1 8" stroke="#fff" stroke-width="2"/></svg></span></span></div>
+<div class="tools">
+<button id="back" type="button" aria-label="Back"><svg width="26" height="26" viewBox="0 0 26 26"><circle cx="13" cy="13" r="12" fill="#3fa33a" stroke="#1e6b1a"/><path d="M15 7l-6 6 6 6" stroke="#fff" stroke-width="3" fill="none"/></svg>Back</button>
+<button id="up" type="button" aria-label="Up one level"><svg width="26" height="26" viewBox="0 0 26 26"><path d="M2 9h8l2 2h12v12H2z" fill="#f4c94b" stroke="#b98b16"/><path d="M13 21v-8m-4 4l4-4 4 4" stroke="#1e6b1a" stroke-width="2.5" fill="none"/></svg>Up</button>
+</div>
+<div class="addr"><label>Address</label><div id="path"></div></div>
+<div class="body">
+<main class="main"><div class="grid" id="grid"></div></main>
+</div>
+<div class="status"><span id="count"></span><span>Research and design, December 2026</span></div>
+</div>
+
+<div class="doc" id="doc" hidden role="dialog" aria-modal="true" aria-labelledby="dtitle">
+<div class="tb"><svg id="dicon" width="16" height="18"></svg><span class="ti" id="dtitle"></span><span class="wb"><button type="button" id="dclose" aria-label="Close">✕</button></span></div>
+<div class="page"><div id="dbody"></div><div id="tool" class="wide" hidden></div></div>
+</div>
+
+<script>
+{
+const tree={id:'catt',n:'CATT',k:'f',c:[
+ {k:'t',n:'About CATT',b:`<h1>Collateralized Alternative Timeline Trading</h1>
+<p>Collateralized Alternative Timeline Trading (CATT) is a model for protocols that must act on a price before that price can be trusted. A lending market or derivatives exchange liquidates at once on a fast oracle, while preserving a parallel state in which the liquidation did not occur. A slower price, resistant to manipulation and measured only after the event, determines which of the two is retained.</p>
+<h2>The course of a fork</h2>
+<p><b>Division.</b> A fork opens when a position is liquidatable at the fast price but not at the slow one, or when the two prices diverge beyond a set threshold. The protocol opens it of its own accord, in the same block.</p>
+<p><b>Coexistence.</b> In Timeline F the price movement took place and the liquidation executes. In Timeline S it did not, and the position remains open. Every account exists in both, and trading continues.</p>
+<p><b>Resolution.</b> The fork closes when its window ends, after a time T, extended only while trading volume is insufficient. The slow price measured over the window is then compared with the prices before and after the movement, and the timeline whose price it lies closer to is retained. Within Timeline F, each liquidation is assessed against that price: those it supports are upheld, and the others are treated as never having occurred.</p>
+<h2>The problem addressed</h2>
+<p>Every protocol that depends on an oracle must weigh timeliness against resistance to manipulation. To liquidate on a fast price protects solvency, but penalises borrowers for movements that do not last. To wait for a slow price protects borrowers, but permits bad debt to accumulate in a genuine crash. CATT retains the timeliness of the first and renders its consequences reversible.</p>
+<h2>Principal findings</h2>
+<ul><li><b>$557M</b> was paid in penalties across more than 368,000 lending liquidations on five chains between 2020 and 2026.</li>
+<li><b>$158M</b> would have been returned to lending borrowers under CATT with a five-minute window: $124M on positions retained, and $33M on positions just above the threshold, closed without penalty. With the sliding penalty, $404M, or 77% of the penalties replayed, would have been returned in all.</li>
+<li><b>$326M</b> would have been retained by traders on Hyperliquid, of which $158M arose outside 10 October 2025 and $36.8M on positions liquidated again within a day.</li></ul>
+<p class="fine">The estimates derive from our own replay of 95,680 liquidations on Aave, Compound, Maker, Liquity, Morpho and Spark. They hold behaviour fixed, and are best regarded as upper bounds. Methods and limitations are set out under Research. The rules described here are proposals offered for discussion.</p>`},
+ {id:'design',n:'Design',k:'f',c:[
+  {k:'d',n:'Whitepaper',p:'whitepaper',s:'An introduction to the model: two oracles, forks and timelines, the price ladder, resolution and incentives.'},
+ ]},
+ {id:'research',n:'Research',k:'f',c:[
+  {id:'backtest',n:'Backtest',k:'f',c:[
+   {k:'d',n:'Backtest Paper',p:'backtest',s:'The principal empirical study: what liquidations have cost, how much CATT would have returned, at whose expense, and where the result is fragile.'},
+   {k:'t',n:'Summary of Results',b:`<h1>Summary of Results</h1><p>The table gives the value that CATT would have returned to borrowers and traders with a five-minute window under the final rules. The first column is the saving on positions retained; the second omits 10 October 2025, the one day that dominates the perpetual futures results.</p><figure class="viz"><div class="vt">Hyperliquid and lending account for most of the saving</div><div class="vs">Saving on positions retained, USD millions, five-minute window</div><div class="vk"><span><i style="background:#2a78d6"></i>All days</span><span><i style="background:#d9602b"></i>Excluding 10 October 2025</span></div><div class="vr" title="Lending: All days $124.4M; Excluding 10 October 2025 $119.1M"><span>Lending</span><div><div class="vb"><i style="width:calc((100% - 64px)*0.3814);background:#2a78d6"></i><b>$124.4M</b></div><div class="vb"><i style="width:calc((100% - 64px)*0.3651);background:#d9602b"></i><b>$119.1M</b></div></div></div><div class="vr" title="Hyperliquid: All days $326.2M; Excluding 10 October 2025 $158.1M"><span>Hyperliquid</span><div><div class="vb"><i style="width:calc((100% - 64px)*1.0000);background:#2a78d6"></i><b>$326.2M</b></div><div class="vb"><i style="width:calc((100% - 64px)*0.4847);background:#d9602b"></i><b>$158.1M</b></div></div></div><div class="vr" title="GMX v2: All days $18.0M; Excluding 10 October 2025 $17.7M"><span>GMX v2</span><div><div class="vb"><i style="width:calc((100% - 64px)*0.0552);background:#2a78d6"></i><b>$18.0M</b></div><div class="vb"><i style="width:calc((100% - 64px)*0.0543);background:#d9602b"></i><b>$17.7M</b></div></div></div><div class="vr" title="Gains Network: All days $4.9M; Excluding 10 October 2025 $4.9M"><span>Gains Network</span><div><div class="vb"><i style="width:calc((100% - 64px)*0.0150);background:#2a78d6"></i><b>$4.9M</b></div><div class="vb"><i style="width:calc((100% - 64px)*0.0150);background:#d9602b"></i><b>$4.9M</b></div></div></div></figure><div class="scroll"><table><tr><th>Venue</th><th class="n">Saving on positions retained</th><th class="n">Excluding 10 October 2025</th></tr><tr><td>Lending, five chains</td><td class="n">$124.4M</td><td class="n">$119.1M</td></tr><tr><td>Hyperliquid (upper bound)</td><td class="n">$326.2M</td><td class="n">$158.1M</td></tr><tr><td>GMX v2</td><td class="n">$18.0M</td><td class="n">$17.7M</td></tr><tr><td>Gains Network</td><td class="n">$4.9M</td><td class="n">$4.9M</td></tr><tr><td>crvUSD</td><td class="n">$3.0M</td><td class="n">not measured</td></tr><tr><td>Liquity v2</td><td class="n">$0.24M</td><td class="n">not measured</td></tr></table></div><p class="fine">Lending: 95,680 liquidations on Ethereum, Arbitrum, Base, Optimism and Polygon, at a 0.5% margin. A further $33.2M of lending positions just above the threshold are closed at the resolution price without penalty, and under the sliding penalty the liquidations that stand pay $143.5M rather than $389.8M, so that $403.9M, or 77% of the penalties replayed, is returned in all. Perpetual futures have no margin zone; where a liquidation stands, the vault retains a share of the remaining margin that rises from nothing at the threshold to the full margin at the take band, the larger of 250 basis points and the market’s maintenance margin, $65.2M in all on Hyperliquid. The Hyperliquid estimate is an upper bound: 52% of it arises on 10 October 2025, $36.8M of it is on positions liquidated again within 24 hours, and the unwinding of auto-deleveraging is not modelled. Savings on GMX v2 are largely a transfer from the liquidity pool to traders. Every deciding price is the volume-weighted median of trades on Binance, OKX and Bybit.</p>`},
+   {k:'d',n:'The Cost of Liquidation',p:'phase1',s:'Penalties, bad debt, slippage and precautionary buffers across Ethereum and four layer-two networks, 2020 to 2026.'},
+   {k:'d',n:'Oracle Latency and Buffers',p:'faster',s:'The extent to which a faster oracle would permit borrowers to hold less collateral at the same level of safety.'},
+   {k:'t',n:'Note on Method',b:`<h1>Note on Method</h1><p>Each historical liquidation is taken as given and replayed individually. A fork is opened at the liquidation, and the deciding price is computed from one-second exchange data over the window that follows. The timeline whose price lies closer to the deciding price is retained, and within Timeline F the verdict is reached by asking whether the position would still have been liquidatable at that price. A reversed liquidation is cancelled.</p><p>The replay supposes that participants would have behaved as they did. Under CATT they would probably not have: borrowers might hold thinner buffers, and liquidators would take account of the risk of reversal. The figures should be read accordingly.</p>`}
+  ]},
+  {id:'incentives',n:'Incentives',k:'f',c:[
+   {k:'d',n:'Incentives under Reversible Liquidation',p:'incentive',s:'Whether honest conduct remains preferable for validators, liquidators, vaults, lenders, attackers and borrowers once liquidations may be reversed. Includes formal results.'},
+   {k:'d',n:'Borrower Behaviour',p:'s08',s:'Whether borrowers would hold thinner buffers, from 45 snapshots of Aave borrowers. ETH-long borrowers keep wide buffers and would barely move; the debt near the threshold is in loops and stablecoin pairs, most of them priced at the issuer’s rate, which CATT does not change.'},
+   {k:'d',n:'Buffers by Distance and by Threshold',p:'s25',s:'Borrowers closest to the threshold gain least from CATT: at the 0.5% margin the share reversed rises from 1% to 26% as the buffer widens. On Morpho Blue, correlated pairs move toward the line as the threshold rises, while volatile-collateral borrowers keep wide buffers.'},
+   {k:'d',n:'The Revert Margin',p:'s13b',s:'Whether a margin band without bonus discourages liquidators, and what becomes of positions after they are restored.'},
+   {k:'d',n:'Vault Hedging and Remuneration',p:'s06',s:'Whether a liquidation vault should hedge at once or await the verdict, in lending and in perpetual futures.'},
+   {k:'d',n:'Funding a Liquidation Vault',p:'s12',s:'How a vault with bursts of income and brief needs for capital might be sustained through quiet periods.'}
+  ]},
+  {id:'security',n:'Security',k:'f',c:[
+   {k:'d',n:'Moving the Deciding Price',p:'s02',s:'When it would be profitable to displace the price that settles a fork, and how a sliding penalty and volume requirement prevent it.'},
+   {k:'d',n:'Moving Depeg-Trigger Prices',p:'s23',s:'Only USDC is deep enough to carry a depeg trigger: pushing it 1% costs $23k to $30k on a typical day and $1.6k to $2.1k on the thinnest. Staked ETH, USDe and sUSDe are priced at the issuer’s rate.'},
+   {k:'d',n:'Measured Cost to Move USDC',p:'s26',s:'Actual falls of USDC on Binance spot test the book-walk estimate. In the thinnest case, $1.2M to $1.6M of net selling moved the price 1% in 18 seconds at a loss of about $5k to $8k, and it recovered within a minute, so the estimate lies on the conservative side.'},
+   {k:'d',n:'Moving the Fast Price',p:'s18',s:'The cost of displacing the fast price in eight markets, measured from published order-book depth.'},
+   {k:'d',n:'Block-Proposer Discretion',p:'s04',s:'How far a block proposer could influence a verdict by choosing when the window begins or which trades it contains.'},
+   {k:'d',n:'Griefing the Fork Tree',p:'s11',s:'The cost of attacks that seek disruption rather than profit.'},
+   {k:'d',n:'Fork Frequency and Concurrency',p:'s03',s:'How many forks would arise in ordinary conditions and in crises, and how many would be open at once.'}
+  ]},
+  {id:'context',n:'Context',k:'f',c:[
+   {k:'d',n:'Transient Prices Beyond Liquidation',p:'s07',s:'What stop-loss, limit and market orders lose or gain when executed at prices that do not hold, on GMX v2 and Hyperliquid.'},
+   {k:'d',n:'Who Profits from a Transient Price',p:'s24',s:'In transient movements the gain goes to providers of liquidity: on Hyperliquid the 30 largest wallets, mostly market makers, made $3.33M, while wallets that drove the movements lost $3.57M; on GMX v2 traders lost $0.60M to the pool. No sign of a profitable push is found on the venues.'},
+   {k:'d',n:'Precedents for Reversal',p:'s09',s:'Cases in which venues have already compensated or undone liquidations, and what borrowers pay for protection.'},
+   {k:'d',n:'Precedents in Traditional Markets',p:'s17',s:'Trade adjustment, reference rates, volatility auctions and default auctions, with a test of estimators for the deciding price.'}
+  ]}
+ ]},
+ {k:'d',w:1,n:'Outcomes Explorer',tool:1,s:'An interactive replay of 25,769 historical liquidations, and a sandbox of price scenarios, under resolution rules of the reader’s choosing.'}
+]};
+
+/* index folders */
+const F={},P={};
+(function walk(f,par){F[f.id]=f;P[f.id]=par;f.c.forEach(x=>x.k==='f'&&walk(x,f.id))})(tree,null);
+
+/* icons, original drawings */
+const folder=(s=48)=>`<svg width="${s}" height="${s*.8}" viewBox="0 0 60 48" aria-hidden="true"><defs><linearGradient id="fg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fde58a"/><stop offset="1" stop-color="#e8b43a"/></linearGradient></defs><path d="M3 6h18l5 5h31v33H3z" fill="#d9a32b" stroke="#a87812"/><rect x="7" y="13" width="44" height="22" fill="#fff" stroke="#c9c9c9"/><path d="M2 18h56l-3 27H5z" fill="url(#fg)" stroke="#b98b16"/></svg>`;
+const page=(s=48,kind='d')=>{const c=kind==='t'?'#7a7a7a':kind==='w'?'#2f9a3c':'#2b62d0';
+ return `<svg width="${s*.8}" height="${s}" viewBox="0 0 40 50" aria-hidden="true"><path d="M3 2h24l10 10v36H3z" fill="#fff" stroke="#8a8a8a"/><path d="M27 2v10h10" fill="#e6e6e6" stroke="#8a8a8a"/>${kind==='w'?`<rect x="7" y="16" width="26" height="18" rx="2" fill="${c}"/><path d="M10 30l6-7 5 5 4-4 5 6z" fill="#fff" opacity=".85"/>`:`<rect x="7" y="9" width="14" height="4" fill="${c}"/>${[18,23,28,33,38].map(y=>`<rect x="7" y="${y}" width="${y==38?16:26}" height="2" fill="${kind==='t'?'#9a9a9a':'#8fb0ee'}"/>`).join('')}`}</svg>`};
+const icon=(x,s)=>x.k==='f'?folder(s):page(s,x.k==='t'?'t':x.w?'w':'d');
+const typeName=x=>x.k==='f'?'File folder':x.k==='t'?'Text document':x.w?'Interactive page':'Document';
+
+const $=s=>document.querySelector(s);
+let cur='catt',hist=[];
+const pathOf=id=>{const a=[];for(let i=id;i;i=P[i])a.unshift(F[i].n);return 'C:\\'+a.join('\\')};
+
+function show(id,push=true){if(!F[id])id='catt';if(push&&id!==cur)hist.push(cur);cur=id;const f=F[id];
+ $('#title').textContent=f.n;$('#tbi').innerHTML=folder(18);
+ $('#path').innerHTML=folder(16)+'<span></span>';$('#path span').textContent=pathOf(id);
+ $('#grid').innerHTML=f.c.map((x,i)=>`<button class="it" type="button" data-i="${i}">${icon(x,48)}<span></span></button>`).join('');
+ [...$('#grid').children].forEach((b,i)=>{b.querySelector('span').textContent=f.c[i].n;b.title=f.c[i].s||typeName(f.c[i])});
+ const nf=f.c.filter(x=>x.k==='f').length,nd=f.c.length-nf;
+ $('#count').textContent=[nf&&nf+(nf>1?' folders':' folder'),nd&&nd+(nd>1?' documents':' document')].filter(Boolean).join(', ');
+ $('#back').disabled=!hist.length;$('#up').disabled=!P[id];
+ if(location.hash.slice(1)!==id)history.replaceState(null,'','#'+id)}
+
+const byP={};(function w(f){f.c.forEach(x=>{if(x.p&&!byP[x.p])byP[x.p]=x;if(x.k==='f')w(x)})})(tree);
+let toolP=null;
+const script=f=>new Promise((ok,no)=>{const e=document.createElement('script');e.src='tools/'+f;e.onload=ok;e.onerror=no;document.head.append(e)});
+async function loadTool(){const t=$('#tool');if(toolP)return toolP;t.innerHTML='<p>Loading the Outcomes Explorer…</p>';
+ toolP=(async()=>{const r=await fetch('tools/explorer.html');if(!r.ok)throw 0;t.innerHTML=await r.text();
+  if(innerWidth<900)t.querySelectorAll('.rail details').forEach(d=>d.open=false);
+  for(const f of ['engine.js','scenarios.js','real_scenarios.js','app.js'])await script(f)})();
+ try{await toolP}catch(e){toolP=null;t.innerHTML='<p>The Outcomes Explorer could not be loaded. Please try again in a moment.</p>'}}
+async function open(x){if(x.k==='f'){show(x.id);return}
+ $('#tool').hidden=!x.tool;$('#doc').classList.toggle('big',!!x.tool);
+ $('#dtitle').textContent=x.n+(x.k==='t'?'.txt':x.p?'.doc':'');$('#dicon').innerHTML=page(18,x.k==='t'?'t':x.w?'w':'d');
+ const b=$('#dbody');b.className='';$('#doc').hidden=false;$('.page').scrollTop=0;
+ if(x.p)history.replaceState(null,'','#doc-'+x.p);
+ if(x.tool){b.innerHTML='';history.replaceState(null,'','#explorer');await loadTool()}
+ else if(x.k==='t')b.innerHTML=x.b;
+ else if(x.p){b.className='paper';b.innerHTML='<p class="k">Opening…</p>';
+  try{const r=await fetch('papers/'+x.p+'.html');if(!r.ok)throw 0;b.innerHTML=await r.text();
+   b.querySelectorAll('table').forEach(t=>{if(!t.parentElement.classList.contains('scroll')){const d=document.createElement('div');d.className='scroll';t.before(d);d.append(t)}})}
+  catch(e){b.innerHTML='<p>This document could not be loaded. Please try again in a moment.</p>'}}
+ $('#dclose').focus()}
+const close=()=>{$('#doc').hidden=true;$('#tool').hidden=true;$('#dbody').innerHTML='';history.replaceState(null,'','#'+cur)};
+$('#dbody').addEventListener('click',e=>{const a=e.target.closest('a[href^="#doc-"]');if(a){e.preventDefault();const x=byP[a.getAttribute('href').slice(5)];if(x)open(x)}});
+
+$('#grid').addEventListener('click',e=>{const b=e.target.closest('.it');if(b)open(F[cur].c[+b.dataset.i])});
+$('#back').addEventListener('click',()=>hist.length&&show(hist.pop(),false));
+$('#up').addEventListener('click',()=>P[cur]&&show(P[cur]));
+$('#dclose').addEventListener('click',close);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#doc').hidden)close();else if(e.key==='Backspace'&&$('#doc').hidden&&P[cur]){e.preventDefault();show(P[cur])}});
+window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(h.startsWith('doc-')&&byP[h.slice(4)])open(byP[h.slice(4)]);else if(F[h]&&h!==cur){$('#doc').hidden||close();show(h)}});
+{const toolX=tree.c.find(x=>x.tool);const h=location.hash.slice(1),d=h==='explorer'?toolX:h.startsWith('doc-')&&byP[h.slice(4)];show(F[h]?h:'catt',false);if(d)open(d)}
+}
+</script>
+</body>
+</html>

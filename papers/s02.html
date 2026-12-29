@@ -1,0 +1,277 @@
+<h1 id="the-cost-of-moving-the-deciding-price">The Cost of Moving the Deciding Price</h1>
+<p>December 2026</p>
+<h2 id="abstract">Abstract</h2>
+<p>The security of CATT rests on a single inequality: displacing the deciding price P<sub>res</sub> must cost more than the fork decides. We test it on 14,739 lending forks carrying $489M of penalties. Under a fixed window and a conventional step penalty, displacement would have been profitable in 5.9% of forks at a revert margin of 0.5%, yielding $81M to individual borrowers seeking reversal and $100M to a coalition. Profit is concentrated in large positions on days when window volume was small relative to the position. A fixed window is therefore the wrong instrument. A penalty that slides with depth, joined to a volume requirement proportional to the collateral at issue, removes the incentive by construction.</p>
+<h2 id="data-and-method">Data and method</h2>
+<ul>
+<li><strong>Forks.</strong> Lending replay at T = 300 s for five driving assets (ETH, BTC, LINK, AAVE and CRV), which account for 93% of penalties. Liquidations on the same driver share a fork while the first remains open. The sample comprises 14,739 forks and 81,410 liquidations; the median fork contains one liquidation and the largest 775.</li>
+<li><strong>Prices and volume.</strong> Binance spot data at one-second resolution. The baseline P<sub>res</sub> is the volume-weighted average over [t0, t0 + T].</li>
+<li><strong>Verdicts.</strong> The health factor of each position is rescaled by the ratio of the displaced price to the baseline. A liquidation stands if the result is below 1 + m.</li>
+<li><strong>Cost of attack.</strong> An attacker who holds the price displaced by d for the whole window trades against all other volume at the displaced price, at a cost of d × the window's volume × a venue factor (1 for Binance alone, 3 for three venues of equal volume). This is a central estimate and not a bound.</li>
+<li><strong>Gain.</strong> For a borrower, the penalties converted from standing to reverted; for a liquidator, the converse. A single party controls one position; a coalition controls every position the same displacement affects.</li>
+</ul>
+<h2 id="results-under-a-step-penalty">Results under a step penalty</h2>
+<table>
+<colgroup>
+<col />
+<col />
+<col />
+<col />
+<col />
+<col />
+</colgroup>
+<thead>
+<tr class="header">
+<th>m</th>
+<th>Side</th>
+<th>Venue factor</th>
+<th>Forks where profitable (single party)</th>
+<th>Profit, single party</th>
+<th>Profit, coalition</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>0</td>
+<td>Borrower</td>
+<td>1</td>
+<td>8.2%</td>
+<td>$80M</td>
+<td>$99M</td>
+</tr>
+<tr class="even">
+<td>0</td>
+<td>Liquidator</td>
+<td>1</td>
+<td>6.7%</td>
+<td>$32M</td>
+<td>$39M</td>
+</tr>
+<tr class="odd">
+<td>0.5%</td>
+<td>Borrower</td>
+<td>1</td>
+<td>5.9%</td>
+<td>$81M</td>
+<td>$100M</td>
+</tr>
+<tr class="even">
+<td>0.5%</td>
+<td>Borrower</td>
+<td>3</td>
+<td>2.6%</td>
+<td>$51M</td>
+<td>$59M</td>
+</tr>
+<tr class="odd">
+<td>0.5%</td>
+<td>Liquidator</td>
+<td>1</td>
+<td>2.4%</td>
+<td>$15M</td>
+<td>$20M</td>
+</tr>
+<tr class="even">
+<td>0.5%</td>
+<td>Liquidator</td>
+<td>3</td>
+<td>1.2%</td>
+<td>$9M</td>
+<td>$11M</td>
+</tr>
+<tr class="odd">
+<td>1%</td>
+<td>Borrower</td>
+<td>1</td>
+<td>4.2%</td>
+<td>$70M</td>
+<td>$88M</td>
+</tr>
+<tr class="even">
+<td>1%</td>
+<td>Liquidator</td>
+<td>1</td>
+<td>1.2%</td>
+<td>$9M</td>
+<td>$11M</td>
+</tr>
+</tbody>
+</table>
+<p>The step penalty rewards very small displacements, because a position carried just across the threshold gains or loses its entire penalty. Three features of the result deserve notice.</p>
+<ul>
+<li><strong>The margin has two edges.</strong> It guards against noise, but where the band carries a penalty it also leaves many standing positions just below 1 + m, within easy reach of a borrower. When the band is settled without penalty or bonus, both prizes turn instead at HF = 1, and the m = 0 rows apply at every margin. On the corresponding rerun, displacement pays for borrowers in 8.9% of forks ($98.6M to a coalition) and for liquidators in 7.0% ($39.1M).</li>
+<li><strong>Profit is highly concentrated.</strong> The median profitable fork yields $7k, while the five largest yield between $4.8M and $15.4M each. The clearest instance is a single ETH position on 21 January 2022, with $16.1M of penalties set against $17.5M of volume in the window.</li>
+<li><strong>Exposure varies by year.</strong> The profitable share on the borrower's side ranged from 3.5% in 2021 to 12.1% in 2026.</li>
+</ul>
+<h3 id="by-asset-m-05-borrower-side">By asset (m = 0.5%, borrower side)</h3>
+
+<figure class="viz"><div class="vt">Thinly traded assets are the most exposed</div><div class="vs">Share of forks in which displacement would pay a coalition of borrowers, step penalty, m = 0.5%</div><div class="vr" title="AAVE: 20.8%"><span>AAVE</span><div><div class="vb"><i style="width:calc((100% - 64px)*1.0000);background:#2a78d6"></i><b>20.8%</b></div></div></div><div class="vr" title="CRV: 18.4%"><span>CRV</span><div><div class="vb"><i style="width:calc((100% - 64px)*0.8846);background:#2a78d6"></i><b>18.4%</b></div></div></div><div class="vr" title="LINK: 11.3%"><span>LINK</span><div><div class="vb"><i style="width:calc((100% - 64px)*0.5433);background:#2a78d6"></i><b>11.3%</b></div></div></div><div class="vr" title="ETH: 4.7%"><span>ETH</span><div><div class="vb"><i style="width:calc((100% - 64px)*0.2260);background:#2a78d6"></i><b>4.7%</b></div></div></div><div class="vr" title="BTC: 3.0%"><span>BTC</span><div><div class="vb"><i style="width:calc((100% - 64px)*0.1442);background:#2a78d6"></i><b>3.0%</b></div></div></div></figure>
+<table>
+<colgroup>
+<col />
+<col />
+<col />
+<col />
+<col />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Driver</th>
+<th>Forks</th>
+<th>Share profitable</th>
+<th>Profit, coalition</th>
+<th>Penalties</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>AAVE</td>
+<td>1,144</td>
+<td>20.8%</td>
+<td>$3.4M</td>
+<td>$9.1M</td>
+</tr>
+<tr class="even">
+<td>CRV</td>
+<td>255</td>
+<td>18.4%</td>
+<td>$1.1M</td>
+<td>$4.5M</td>
+</tr>
+<tr class="odd">
+<td>LINK</td>
+<td>1,868</td>
+<td>11.3%</td>
+<td>$3.6M</td>
+<td>$19.6M</td>
+</tr>
+<tr class="even">
+<td>ETH</td>
+<td>7,800</td>
+<td>4.7%</td>
+<td>$72.9M</td>
+<td>$324.1M</td>
+</tr>
+<tr class="odd">
+<td>BTC</td>
+<td>3,672</td>
+<td>3.0%</td>
+<td>$19.4M</td>
+<td>$131.3M</td>
+</tr>
+</tbody>
+</table>
+<h3 id="cost-of-a-1-displacement-relative-to-the-value-at-stake">Cost of a 1% displacement relative to the value at stake</h3>
+<table>
+<colgroup>
+<col />
+<col />
+<col />
+<col />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Driver</th>
+<th>k, 5th percentile</th>
+<th>k, 25th</th>
+<th>k, median</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>CRV</td>
+<td>0.11</td>
+<td>0.85</td>
+<td>3.8</td>
+</tr>
+<tr class="even">
+<td>AAVE</td>
+<td>0.20</td>
+<td>1.3</td>
+<td>4.4</td>
+</tr>
+<tr class="odd">
+<td>LINK</td>
+<td>0.42</td>
+<td>2.8</td>
+<td>10.5</td>
+</tr>
+<tr class="even">
+<td>ETH</td>
+<td>1.1</td>
+<td>14</td>
+<td>81</td>
+</tr>
+<tr class="odd">
+<td>BTC</td>
+<td>2.6</td>
+<td>22</td>
+<td>123</td>
+</tr>
+</tbody>
+</table>
+<p>For ETH and BTC the median fork is well protected: a displacement of 1% costs 80 to 120 times the penalties it decides. The tail is not. In 5% of forks on thinly traded assets, the same displacement costs less than half of what it decides.</p>
+<h2 id="three-design-responses">Three design responses</h2>
+<p><strong>A sliding penalty.</strong> The penalty rate is s × (1 − HF at P<sub>res</sub>), capped at the prevailing bonus and zero at or above HF = 1. A displacement of d then alters the penalties by at most s × d × the collateral in the fork, while costing about d × the window's volume. Both scale with d, and no small displacement can capture a whole penalty.</p>
+
+<figure class="viz"><div class="vt">A sliding penalty removes most of the incentive to manipulate</div><div class="vs">Share of forks in which moving the deciding price would pay, before the volume requirement</div><div class="vk"><span><i style="background:#2a78d6"></i>Borrower’s side</span><span><i style="background:#d9602b"></i>Liquidator’s side</span></div><div class="vr" title="Step penalty: Borrower’s side 8.2%; Liquidator’s side 6.4%"><span>Step penalty</span><div><div class="vb"><i style="width:calc((100% - 64px)*1.0000);background:#2a78d6"></i><b>8.2%</b></div><div class="vb"><i style="width:calc((100% - 64px)*0.7805);background:#d9602b"></i><b>6.4%</b></div></div></div><div class="vr" title="Sliding, s = 1: Borrower’s side 0.45%; Liquidator’s side 0.64%"><span>Sliding, s = 1</span><div><div class="vb"><i style="width:calc((100% - 64px)*0.0549);background:#2a78d6"></i><b>0.45%</b></div><div class="vb"><i style="width:calc((100% - 64px)*0.0780);background:#d9602b"></i><b>0.64%</b></div></div></div><div class="vr" title="Sliding, s = 2: Borrower’s side 1.0%; Liquidator’s side 1.4%"><span>Sliding, s = 2</span><div><div class="vb"><i style="width:calc((100% - 64px)*0.1220);background:#2a78d6"></i><b>1.0%</b></div><div class="vb"><i style="width:calc((100% - 64px)*0.1707);background:#d9602b"></i><b>1.4%</b></div></div></div><div class="vr" title="Sliding, s = 5: Borrower’s side 2.3%; Liquidator’s side 2.9%"><span>Sliding, s = 5</span><div><div class="vb"><i style="width:calc((100% - 64px)*0.2805);background:#2a78d6"></i><b>2.3%</b></div><div class="vb"><i style="width:calc((100% - 64px)*0.3537);background:#d9602b"></i><b>2.9%</b></div></div></div></figure>
+<table>
+<colgroup>
+<col />
+<col />
+<col />
+<col />
+<col />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Penalty</th>
+<th>Penalty income (share of historical)</th>
+<th>Median rate paid</th>
+<th>Borrower side: forks profitable, profit</th>
+<th>Liquidator side: forks profitable, profit</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Step penalty, band without bonus</td>
+<td>$329.6M (100%)</td>
+<td>4.8%</td>
+<td>8.2%, $95.6M</td>
+<td>6.4%, $37.8M</td>
+</tr>
+<tr class="even">
+<td>s = 1</td>
+<td>$80.0M (24%)</td>
+<td>0.8%</td>
+<td>0.45%, $4.1M</td>
+<td>0.64%, $16.5M</td>
+</tr>
+<tr class="odd">
+<td>s = 2</td>
+<td>$130.3M (40%)</td>
+<td>1.6%</td>
+<td>1.0%, $10.8M</td>
+<td>1.4%, $39.2M</td>
+</tr>
+<tr class="even">
+<td>s = 5</td>
+<td>$215.0M (65%)</td>
+<td>4.1%</td>
+<td>2.3%, $36.5M</td>
+<td>2.9%, $45.0M</td>
+</tr>
+</tbody>
+</table>
+<p><strong>A volume requirement tied to the slope.</strong> P<sub>res</sub> is not final until the window's volume reaches s × the collateral in the fork, subject to T<sub>max</sub>. In combination with the sliding penalty, this renders displacement unprofitable at any magnitude. With s = 2, only 1.8% of forks require a longer window (0.8% for ETH and BTC, 5.4% for thinner assets), typically nine minutes rather than five. Being the larger forks, they hold 20% of the collateral. At T<sub>max</sub> the guarantee lapses, and thin assets therefore require position limits as well.</p>
+<p><strong>Priority for repayment.</strong> Within a block, a borrower's repayment or additional collateral is executed before any liquidation of the same position. A borrower who observes the trigger can remedy the position at the honest price without competing against liquidators.</p>
+<p>A slope of s = 2 retains about 40% of present penalty income and, with the volume requirement, leaves no profitable displacement in the model.</p>
+<h2 id="application-to-collateral-backed-stablecoins">Application to collateral-backed stablecoins</h2>
+<p>The sample already includes liquidations from Maker and Liquity v1. The conclusions carry over, with one qualification: penalties in these systems are higher (13% at Maker, up to 10% at Liquity v1), and liquidations are more concentrated, the largest 1% of liquidated vault owners having paid 59% of $157M. The value at stake per dollar of collateral is accordingly greater. Redemptions priced during a fork constitute a distinct channel that warrants separate examination.</p>
+<h2 id="limitations">Limitations</h2>
+<ul>
+<li>The cost model is linear in displacement and volume. It omits price impact and the reactions of other traders.</li>
+<li>Volume is drawn from Binance spot markets alone; the factor of three is a rough representation of several venues.</li>
+<li>Forks are grouped by driving asset across chains, as though all activity took place on one system.</li>
+<li>Health factors are rescaled by a single price, which approximates positions holding several volatile assets.</li>
+</ul>

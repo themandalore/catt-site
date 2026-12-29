@@ -1,0 +1,114 @@
+<h1 id="the-cost-of-moving-the-fast-price">The Cost of Moving the Fast Price</h1>
+<p>December 2026</p>
+<h2 id="abstract">Abstract</h2>
+<p>The fast price is, by design, the more easily moved of CATT's two prices. We measure how easily, using published order-book depth for eight perpetual futures markets on 51 days between January 2023 and November 2026. A displacement of 0.5% typically costs about $199k for BTC and $95k for ETH, but only $1k to $4k for the thinnest markets considered. Requiring agreement among several venues raises the cost considerably; a holding period of a few seconds adds little.</p>
+<h2 id="data-and-method">Data and method</h2>
+<p>The cost is that of trading through Binance's futures order book from 1% to 5% below the mid-price, including a fee of 0.05%. Thin conditions denote the fifth percentile of snapshots on a typical day. The final column applies the median of three venues with a three-second holding period, on the assumption that the other venues hold between half and the same depth as Binance.</p>
+
+<figure class="viz"><div class="vt">A crash makes every market cheaper to move</div><div class="vs">Cost of a 0.5% displacement on Binance futures, logarithmic scale</div><div class="vk"><span><i style="background:#2a78d6"></i>Typical day</span><span><i style="background:#d9602b"></i>Crash of 5 August 2024</span></div><div class="vr" title="BTC: Typical day $199k; Crash of 5 August 2024 $66k"><span>BTC</span><div class="vl"><u style="left:17.4%"></u><u style="left:50.8%"></u><u style="left:84.1%"></u><s style="left:78.1%;width:16.0%"></s><i style="left:94.1%;background:#2a78d6"></i><i style="left:78.1%;background:#d9602b"></i></div></div><div class="vr" title="ETH: Typical day $95k; Crash of 5 August 2024 $26k"><span>ETH</span><div class="vl"><u style="left:17.4%"></u><u style="left:50.8%"></u><u style="left:84.1%"></u><s style="left:64.6%;width:18.8%"></s><i style="left:83.4%;background:#2a78d6"></i><i style="left:64.6%;background:#d9602b"></i></div></div><div class="vr" title="SOL: Typical day $26k; Crash of 5 August 2024 $6.7k"><span>SOL</span><div class="vl"><u style="left:17.4%"></u><u style="left:50.8%"></u><u style="left:84.1%"></u><s style="left:45.0%;width:19.6%"></s><i style="left:64.6%;background:#2a78d6"></i><i style="left:45.0%;background:#d9602b"></i></div></div><div class="vr" title="XRP: Typical day $12k; Crash of 5 August 2024 $2.2k"><span>XRP</span><div class="vl"><u style="left:17.4%"></u><u style="left:50.8%"></u><u style="left:84.1%"></u><s style="left:28.8%;width:24.6%"></s><i style="left:53.4%;background:#2a78d6"></i><i style="left:28.8%;background:#d9602b"></i></div></div><div class="vr" title="DOGE: Typical day $9.1k; Crash of 5 August 2024 $2.4k"><span>DOGE</span><div class="vl"><u style="left:17.4%"></u><u style="left:50.8%"></u><u style="left:84.1%"></u><s style="left:30.1%;width:19.3%"></s><i style="left:49.4%;background:#2a78d6"></i><i style="left:30.1%;background:#d9602b"></i></div></div><div class="vr" title="LINK: Typical day $4.1k; Crash of 5 August 2024 $0.8k"><span>LINK</span><div class="vl"><u style="left:17.4%"></u><u style="left:50.8%"></u><u style="left:84.1%"></u><s style="left:14.2%;width:23.7%"></s><i style="left:37.9%;background:#2a78d6"></i><i style="left:14.2%;background:#d9602b"></i></div></div><div class="vr" title="AAVE: Typical day $1.9k; Crash of 5 August 2024 $0.5k"><span>AAVE</span><div class="vl"><u style="left:17.4%"></u><u style="left:50.8%"></u><u style="left:84.1%"></u><s style="left:7.4%;width:19.3%"></s><i style="left:26.7%;background:#2a78d6"></i><i style="left:7.4%;background:#d9602b"></i></div></div><div class="vr" title="CRV: Typical day $1.2k; Crash of 5 August 2024 $0.6k"><span>CRV</span><div class="vl"><u style="left:17.4%"></u><u style="left:50.8%"></u><u style="left:84.1%"></u><s style="left:10.0%;width:10.0%"></s><i style="left:20.1%;background:#2a78d6"></i><i style="left:10.0%;background:#d9602b"></i></div></div><div class="vr"><span></span><div class="vx"><em style="left:17.4%">$1k</em><em style="left:50.8%">$10k</em><em style="left:84.1%">$100k</em></div></div></figure>
+<table>
+<colgroup>
+<col />
+<col />
+<col />
+<col />
+<col />
+<col />
+<col />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Market</th>
+<th>Bids within 1%, typical</th>
+<th>Push 0.5%, typical</th>
+<th>Push 0.5%, thin moments</th>
+<th>Push 0.5%, crash (5 Aug 2024)</th>
+<th>Push 1%, typical</th>
+<th>Push 0.5%, under the design</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>BTC</td>
+<td>$133M</td>
+<td>$199k</td>
+<td>$145k</td>
+<td>$66k</td>
+<td>$731k</td>
+<td>$420k to $560k</td>
+</tr>
+<tr class="even">
+<td>ETH</td>
+<td>$63M</td>
+<td>$95k</td>
+<td>$73k</td>
+<td>$26k</td>
+<td>$348k</td>
+<td>$150k to $200k</td>
+</tr>
+<tr class="odd">
+<td>SOL</td>
+<td>$17M</td>
+<td>$26k</td>
+<td>$21k</td>
+<td>$6.7k</td>
+<td>$94k</td>
+<td>$42k to $56k</td>
+</tr>
+<tr class="even">
+<td>XRP</td>
+<td>$8.3M</td>
+<td>$12k</td>
+<td>$10k</td>
+<td>$2.2k</td>
+<td>$46k</td>
+<td>$21k to $27k</td>
+</tr>
+<tr class="odd">
+<td>DOGE</td>
+<td>$6.0M</td>
+<td>$9.1k</td>
+<td>$6.9k</td>
+<td>$2.4k</td>
+<td>$33k</td>
+<td>$15k to $20k</td>
+</tr>
+<tr class="even">
+<td>LINK</td>
+<td>$2.7M</td>
+<td>$4.1k</td>
+<td>$3.1k</td>
+<td>$0.8k</td>
+<td>$15k</td>
+<td>$6k to $8k</td>
+</tr>
+<tr class="odd">
+<td>AAVE</td>
+<td>$1.3M</td>
+<td>$1.9k</td>
+<td>$1.5k</td>
+<td>$0.5k</td>
+<td>$7.1k</td>
+<td>$3k to $4k</td>
+</tr>
+<tr class="even">
+<td>CRV</td>
+<td>$0.8M</td>
+<td>$1.2k</td>
+<td>$1.0k</td>
+<td>$0.6k</td>
+<td>$4.4k</td>
+<td>$2k to $2.6k</td>
+</tr>
+</tbody>
+</table>
+<h2 id="findings">Findings</h2>
+<ul>
+<li><strong>Books refill slowly.</strong> Three seconds after a sharp one-second decline, between 60% (BTC) and 99% (LINK) of the movement persists; about two thirds remains after thirty seconds. When depth within 1% falls by a third, recovery takes a median of 1.5 to 7 minutes. A brief holding period thus filters noise, but raises the cost of displacement by only 1% to 40%.</li>
+<li><strong>The median of venues does most of the work.</strong> To move the median of three, an attacker must move two, which multiplies the cost by about 1.5 to 2. With five venues the factor is 2 to 3.</li>
+<li><strong>Crashes thin the book.</strong> On 5 August 2024, depth within 1% fell to between 30% and 50% of its ordinary level over the day, and to between 12% and 37% in the worst ten minutes.</li>
+</ul>
+<h2 id="interpretation">Interpretation</h2>
+<p>Under the CATT rules, moving the fast price earns nothing in itself. These costs bear instead on <a href="#doc-s11">griefing</a> and on the suitability of thin markets for listing.</p>
+<h2 id="limitations">Limitations</h2>
+<p>Depth on other venues is assumed. Binance's archive ceased updating some hours before the crash of 10 October 2025, and that day consequently cannot be measured; 5 August 2024 serves as the observed crash day.</p>

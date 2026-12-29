@@ -1,0 +1,112 @@
+<h1 id="transient-prices-beyond-liquidation">Transient Prices Beyond Liquidation</h1>
+<p>December 2026</p>
+<h2 id="abstract">Abstract</h2>
+<p>Liquidations are not the only orders executed at prices that fail to hold. On GMX v2, stop-loss orders filled during transient movements in ETH and BTC cost traders $184k relative to the deciding price, about two thirds of the $273k that liquidations cost in the same 111 windows. Limit orders gained $60k. Forking on price movement generally, rather than on liquidation alone, would thus increase the value returned in such windows by some 45% to 67%. On Hyperliquid, in 35 transient windows since March 2025, stop-loss orders cost traders $0.86M against $2.71M for liquidations on the same basis, about a third, rising to $1.35M (51%) when the difference between Hyperliquid and Binance prices is allowed for. These figures measure price alone and are not to be added to the liquidation estimates of the backtest.</p>
+<h2 id="data-and-method">Data and method</h2>
+<ul>
+<li><strong>Windows.</strong> Divergence forks in ETH and BTC at δ = 1%, three seconds' persistence and T = 300 s, from August 2023 to November 2026, merged where they overlap: 620 windows. A movement is classed as transient where P<sub>res</sub> lies closer to the pre-fork price than to the fast price. By this criterion 111 windows are transient and 509 genuine.</li>
+<li><strong>Orders.</strong> Every position increase and decrease on GMX v2 in each window, for ETH and BTC markets.</li>
+<li><strong>Measure.</strong> The trader's profit or loss from execution at the realised price rather than at P<sub>res</sub>. Fees and forfeited margin are excluded, which understates the cost of liquidation but places all order types on a common basis.</li>
+</ul>
+<h2 id="transient-movements">Transient movements</h2>
+
+<figure class="viz"><div class="vt">Liquidations, market entries and stop-losses cost traders most</div><div class="vs">Traders’ profit or loss against the deciding price, GMX v2, 111 transient windows</div><div class="vk"><span><i style="background:#d9602b"></i>Loss</span><span><i style="background:#2a78d6"></i>Gain</span></div><div class="vr" title="Liquidation: −$273k"><span>Liquidation</span><div class="vd"><u></u><i style="left:2.0%;width:66.0%;background:#d9602b"></i><b style="left:69.5%">−$273k</b></div></div><div class="vr" title="Market increase: −$233k"><span>Market increase</span><div class="vd"><u></u><i style="left:11.7%;width:56.3%;background:#d9602b"></i><b style="left:69.5%">−$233k</b></div></div><div class="vr" title="Stop-loss decrease: −$184k"><span>Stop-loss decrease</span><div class="vd"><u></u><i style="left:23.5%;width:44.5%;background:#d9602b"></i><b style="left:69.5%">−$184k</b></div></div><div class="vr" title="Limit decrease: +$11k"><span>Limit decrease</span><div class="vd"><u></u><i style="left:68.0%;width:2.7%;background:#2a78d6"></i><b style="left:72.2%">+$11k</b></div></div><div class="vr" title="Market decrease: +$28k"><span>Market decrease</span><div class="vd"><u></u><i style="left:68.0%;width:6.8%;background:#2a78d6"></i><b style="left:76.3%">+$28k</b></div></div><div class="vr" title="Limit increase: +$48k"><span>Limit increase</span><div class="vd"><u></u><i style="left:68.0%;width:11.6%;background:#2a78d6"></i><b style="left:81.1%">+$48k</b></div></div></figure>
+<table>
+<colgroup>
+<col />
+<col />
+<col />
+<col />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Order type</th>
+<th>Orders</th>
+<th>Size</th>
+<th>Trader P&amp;L against P<sub>res</sub></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Liquidation</td>
+<td>530</td>
+<td>$37.2M</td>
+<td>−$273k</td>
+</tr>
+<tr class="even">
+<td>Stop-loss decrease</td>
+<td>197</td>
+<td>$41.4M</td>
+<td>−$184k</td>
+</tr>
+<tr class="odd">
+<td>Market increase</td>
+<td>873</td>
+<td>$149.7M</td>
+<td>−$233k</td>
+</tr>
+<tr class="even">
+<td>Market decrease</td>
+<td>461</td>
+<td>$84.3M</td>
+<td>+$28k</td>
+</tr>
+<tr class="odd">
+<td>Limit increase</td>
+<td>195</td>
+<td>$12.1M</td>
+<td>+$48k</td>
+</tr>
+<tr class="even">
+<td>Limit decrease</td>
+<td>45</td>
+<td>$3.7M</td>
+<td>+$11k</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Stop-loss orders are the principal cost beyond liquidation,</strong> at 67% of the liquidation figure.</li>
+<li><strong>Limit orders benefit.</strong> Fills gained traders $60k, which a fork would likewise reverse. The net cost of triggered orders is $124k.</li>
+<li><strong>Market orders are voluntary,</strong> yet would be repriced in each timeline. Traders who opened positions by market order in these windows lost $233k relative to P<sub>res</sub>.</li>
+<li><strong>The effect is concentrated.</strong> Three windows, on 4 and 5 March and 23 May 2024, account for $181k of the net.</li>
+</ul>
+<h2 id="hyperliquid">Hyperliquid</h2>
+<p>The same comparison was made for ETH and BTC perpetual futures on Hyperliquid, over the 245 windows that fall within its published fill data from 22 March 2025, of which 35 are transient. Fills carry no order type. A taker order is classed as triggered when its order identifier lies more than 5,000 behind those being issued, since a trigger order retains the identifier it received when placed; the venue's public order lookup confirms the classification wherever it still holds the order. A triggered close filled on the losing side of the pre-window price is taken as a stop-loss, a rule correct for about 94% of value where the lookup can check it.</p>
+<table>
+<thead>
+<tr class="header"><th>Order type</th><th>Orders</th><th>Size</th><th>Trader P&amp;L against P<sub>res</sub></th></tr>
+</thead>
+<tbody>
+<tr class="odd"><td>Liquidation</td><td>1,811</td><td>$159.4M</td><td>−$2.71M</td></tr>
+<tr class="even"><td>Stop-loss</td><td>2,370</td><td>$111.6M</td><td>−$0.86M</td></tr>
+<tr class="odd"><td>Take-profit</td><td>1,551</td><td>$13.9M</td><td>+$0.07M</td></tr>
+<tr class="even"><td>Stop entry</td><td>174</td><td>$2.6M</td><td>−$0.01M</td></tr>
+<tr class="odd"><td>Market (taker)</td><td>144,592</td><td>$2,905M</td><td>−$2.77M</td></tr>
+<tr class="even"><td>Resting limit (maker)</td><td>178,861</td><td>$3,074M</td><td>+$3.80M</td></tr>
+<tr class="odd"><td>TWAP slices</td><td>5,588</td><td>$40.7M</td><td>−$0.20M</td></tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Stop-loss orders cost about a third as much as liquidations,</strong> against two thirds on GMX v2. ETH accounts for $0.77M of the $0.86M.</li>
+<li><strong>The effect is concentrated.</strong> Three windows, on 11 and 17 September 2025 and 31 January 2026, account for 64% of the stop-loss figure.</li>
+<li><strong>Market and limit orders largely offset.</strong> On an order book the maker of one fill is the counterparty of the taker, so these lines are transfers between traders, whereas on GMX v2 the pool takes the other side.</li>
+<li><strong>The price basis matters.</strong> The deciding price is taken from Binance. Adjusting it for each window's gap between Hyperliquid and Binance raises the stop-loss figure to $1.35M, or 51% of liquidations; since that gap is itself affected by the start of the movement, the range of a third to a half is reported.</li>
+</ul>
+<h2 id="genuine-movements">Genuine movements</h2>
+<p>Where the movement was genuine, CATT would have altered none of these orders. Stop-loss volume in such windows was four times that in transient ones. A rule that reverted stop-losses too readily would therefore be costly to the counterparty, which underlines the importance of the tie-breaking rule in favour of Timeline F.</p>
+<h2 id="implications">Implications</h2>
+<ul>
+<li>On venues that execute against an oracle, there is a substantive case for forking on price movement as well as on liquidation.</li>
+<li>The value returned to traders is a transfer from the liquidity pool and not a net gain to the system.</li>
+<li>Market orders placed during a fork are priced at P<sub>slow</sub> in Timeline S and at P<sub>fast</sub> in every other timeline, and may be directed to a single timeline.</li>
+<li>In lending markets the comparable items are small, since few actions other than liquidation depend upon the oracle price.</li>
+</ul>
+<h2 id="application-to-collateral-backed-stablecoins">Application to collateral-backed stablecoins</h2>
+<p>These systems have no stop-loss or limit orders. The relevant actions are redemption, minting and the withdrawal of collateral. A transient price may render redemption profitable at the expense of vault owners, and such actions should therefore be priced at P<sub>res</sub> or deferred until the fork resolves.</p>
+<h2 id="limitations">Limitations</h2>
+<ul>
+<li>The analysis is confined to ETH and BTC on GMX v2 and Hyperliquid, and to windows identified from Binance prices.</li>
+<li>On Hyperliquid, order types are inferred where the venue no longer records them, and the period covers 35 transient windows over 21 months.</li>
+<li>Swaps on automated market makers are out of scope, as they do not rely on an oracle and are identical in both timelines.</li>
+</ul>

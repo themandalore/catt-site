@@ -1,0 +1,288 @@
+<h1 id="the-revert-margin">The Revert Margin</h1>
+<p>December 2026</p>
+<h2 id="abstract">Abstract</h2>
+<p>Under the CATT rules a position whose health factor at P<sub>res</sub> lies between 1 and 1 + m is closed at that price, without penalty or bonus. Every payment therefore turns at HF = 1, and the margin m determines only whether a borrower just above the threshold retains the position. We ask whether such a rule discourages liquidators, and what value of m is appropriate. Reluctance is negligible where execution is inexpensive: 0.29% of liquidations would be declined, against 0.22% if the band paid a bonus. As to the margin, 56% to 72% of positions restored within 0.5% of the threshold fall below it again within an hour. For most of these, closure without penalty is the better outcome, and a margin of about 0.5% is a sensible default.</p>
+<h2 id="data-and-method">Data and method</h2>
+<ul>
+<li><strong>Liquidations.</strong> 95,679 from the lending replay and 156,302 from GMX v2, at T = 300 s.</li>
+<li><strong>Participation.</strong> At t0 a liquidator observes the gap between the prices and the size of the position, but not P<sub>res</sub>. The expected bonus is the share of penalties that stood in comparable cases. The liquidator pays fixed gas of $5 or $190, slippage of 11% of the penalty and, as an upper bound, the cost of an at-the-money hedge, and declines where the expected bonus is less than the cost.</li>
+<li><strong>After restoration.</strong> For 81,410 lending liquidations with one-second reference data, the health factor is traced over the following 24 hours on the assumption that the borrower takes no action.</li>
+</ul>
+<h2 id="participation">Participation</h2>
+<table>
+<colgroup>
+<col />
+<col />
+<col />
+<col />
+<col />
+<col />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Gas per liquidation</th>
+<th>Rule</th>
+<th>Declined at t0</th>
+<th>Share of collateral</th>
+<th>Declined though warranted</th>
+<th>Their collateral</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>$5</td>
+<td>Band retains bonus (m = 0.5%)</td>
+<td>0.22%</td>
+<td>0.20%</td>
+<td>138</td>
+<td>$4.9M</td>
+</tr>
+<tr class="even">
+<td>$5</td>
+<td>Band without bonus (any m)</td>
+<td>0.29%</td>
+<td>0.23%</td>
+<td>194</td>
+<td>$6.3M</td>
+</tr>
+<tr class="odd">
+<td>$190</td>
+<td>Band retains bonus (m = 0.5%)</td>
+<td>33%</td>
+<td>1.4%</td>
+<td>21,633</td>
+<td>$70.3M</td>
+</tr>
+<tr class="even">
+<td>$190</td>
+<td>Band without bonus (any m)</td>
+<td>42%</td>
+<td>2.1%</td>
+<td>26,863</td>
+<td>$103.0M</td>
+</tr>
+</tbody>
+</table>
+<p>Where execution costs $5, reluctance is confined almost entirely to small positions. A position declined but still below the threshold when the fork closes is liquidated at that point; the 194 such cases over seven years held $6.3M of collateral. At $190, 42% of liquidations would be declined, though these represent only 2.1% of collateral. In CATT the question arises only for overflow, since the protocol's vault assumes every eligible position as a matter of course.</p>
+<h2 id="consequences-for-the-vault">Consequences for the vault</h2>
+<table>
+<colgroup>
+<col />
+<col />
+<col />
+<col />
+<col />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Book and strategy</th>
+<th>m = 0</th>
+<th>m = 0.5%, band with bonus</th>
+<th>m = 0.5%, no bonus</th>
+<th>m = 1%, no bonus</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Lending, awaiting the verdict</td>
+<td>$343.6M</td>
+<td>$418.0M</td>
+<td>$343.0M</td>
+<td>$342.7M</td>
+</tr>
+<tr class="even">
+<td>Lending, hedging at once</td>
+<td>$323.2M</td>
+<td>$398.2M</td>
+<td>$323.2M</td>
+<td>$323.2M</td>
+</tr>
+<tr class="odd">
+<td>GMX, wait (inherited margin)</td>
+<td>−$2.3M</td>
+<td>+$3.8M</td>
+<td>−$3.5M</td>
+<td>−$3.7M</td>
+</tr>
+<tr class="even">
+<td>GMX, hedging at once</td>
+<td>−$2.9M</td>
+<td>+$4.4M</td>
+<td>−$2.9M</td>
+<td>−$2.9M</td>
+</tr>
+</tbody>
+</table>
+<p>The lending vault retains 97% of the bonus on standing liquidations at any margin. A vault for perpetual futures loses money at every margin when the band pays nothing, and requires a separate source of income.</p>
+<h2 id="consequences-for-manipulation">Consequences for manipulation</h2>
+<table>
+<colgroup>
+<col />
+<col />
+<col />
+<col />
+<col />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Side</th>
+<th>Forks where profitable</th>
+<th>Coalition profit</th>
+<th>Single-party profit</th>
+<th>m = 0.5%, band with bonus</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Borrower</td>
+<td>8.9%</td>
+<td>$98.6M</td>
+<td>$80.4M</td>
+<td>6.6%, $100.4M</td>
+</tr>
+<tr class="even">
+<td>Liquidator</td>
+<td>7.0%</td>
+<td>$39.1M</td>
+<td>$31.5M</td>
+<td>2.6%, $19.6M</td>
+</tr>
+</tbody>
+</table>
+<p>The total at stake for borrowers scarcely changes, while that for liquidators doubles. These figures assume a step penalty, and are the principal argument for <a href="#doc-s02">the sliding penalty and volume requirement</a>.</p>
+<table>
+<colgroup>
+<col />
+<col />
+<col />
+<col />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Lever</th>
+<th>Forks with an altered verdict</th>
+<th>Penalties affected</th>
+<th>m = 0.5%, band with bonus</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Start ±2 s</td>
+<td>2.4%</td>
+<td>$2.4M (0.5%)</td>
+<td>1.1%, $1.5M</td>
+</tr>
+<tr class="even">
+<td>Start ±12 s</td>
+<td>7.9%</td>
+<td>$11.2M (2.3%)</td>
+<td>4.3%, $7.6M</td>
+</tr>
+<tr class="odd">
+<td>Omit 10% of trades</td>
+<td>11.6%</td>
+<td>$20.8M (4.3%)</td>
+<td>6.5%, $14.7M</td>
+</tr>
+<tr class="even">
+<td>Omit 25% of trades</td>
+<td>21.3%</td>
+<td>$53.3M (10.9%)</td>
+<td>11.3%, $35.9M</td>
+</tr>
+</tbody>
+</table>
+<p>With the decisive threshold at HF = 1, where positions cluster, a proposer's discretion governs more penalties. This strengthens the case for <a href="#doc-s04">quorum reporting and an anchored window</a>.</p>
+<h2 id="what-becomes-of-restored-positions">What becomes of restored positions</h2>
+
+<figure class="viz"><div class="vt">Most positions restored near the threshold fall below it within a day</div><div class="vs">Share below the threshold again, by health factor at the deciding price</div><div class="vk"><span><i style="background:#2a78d6"></i>Within 1 hour</span><span><i style="background:#d9602b"></i>Within 24 hours</span></div><div class="vr" title="1.000 to 1.001: Within 1 hour 72.0%; Within 24 hours 93.0%"><span>1.000 to 1.001</span><div><div class="vb"><i style="width:calc((100% - 64px)*0.7200);background:#2a78d6"></i><b>72.0%</b></div><div class="vb"><i style="width:calc((100% - 64px)*0.9300);background:#d9602b"></i><b>93.0%</b></div></div></div><div class="vr" title="1.001 to 1.002: Within 1 hour 64.0%; Within 24 hours 89.0%"><span>1.001 to 1.002</span><div><div class="vb"><i style="width:calc((100% - 64px)*0.6400);background:#2a78d6"></i><b>64.0%</b></div><div class="vb"><i style="width:calc((100% - 64px)*0.8900);background:#d9602b"></i><b>89.0%</b></div></div></div><div class="vr" title="1.002 to 1.005: Within 1 hour 56.0%; Within 24 hours 86.0%"><span>1.002 to 1.005</span><div><div class="vb"><i style="width:calc((100% - 64px)*0.5600);background:#2a78d6"></i><b>56.0%</b></div><div class="vb"><i style="width:calc((100% - 64px)*0.8600);background:#d9602b"></i><b>86.0%</b></div></div></div><div class="vr" title="1.005 to 1.008: Within 1 hour 50.0%; Within 24 hours 82.0%"><span>1.005 to 1.008</span><div><div class="vb"><i style="width:calc((100% - 64px)*0.5000);background:#2a78d6"></i><b>50.0%</b></div><div class="vb"><i style="width:calc((100% - 64px)*0.8200);background:#d9602b"></i><b>82.0%</b></div></div></div><div class="vr" title="1.008 to 1.01: Within 1 hour 46.0%; Within 24 hours 79.0%"><span>1.008 to 1.01</span><div><div class="vb"><i style="width:calc((100% - 64px)*0.4600);background:#2a78d6"></i><b>46.0%</b></div><div class="vb"><i style="width:calc((100% - 64px)*0.7900);background:#d9602b"></i><b>79.0%</b></div></div></div><div class="vr" title="1.01 to 1.015: Within 1 hour 37.0%; Within 24 hours 74.0%"><span>1.01 to 1.015</span><div><div class="vb"><i style="width:calc((100% - 64px)*0.3700);background:#2a78d6"></i><b>37.0%</b></div><div class="vb"><i style="width:calc((100% - 64px)*0.7400);background:#d9602b"></i><b>74.0%</b></div></div></div><div class="vr" title="1.015 to 1.02: Within 1 hour 26.0%; Within 24 hours 64.0%"><span>1.015 to 1.02</span><div><div class="vb"><i style="width:calc((100% - 64px)*0.2600);background:#2a78d6"></i><b>26.0%</b></div><div class="vb"><i style="width:calc((100% - 64px)*0.6400);background:#d9602b"></i><b>64.0%</b></div></div></div><div class="vr" title="1.02 to 1.05: Within 1 hour 19.0%; Within 24 hours 54.0%"><span>1.02 to 1.05</span><div><div class="vb"><i style="width:calc((100% - 64px)*0.1900);background:#2a78d6"></i><b>19.0%</b></div><div class="vb"><i style="width:calc((100% - 64px)*0.5400);background:#d9602b"></i><b>54.0%</b></div></div></div><div class="vr" title="1.05 to 1.1: Within 1 hour 13.0%; Within 24 hours 42.0%"><span>1.05 to 1.1</span><div><div class="vb"><i style="width:calc((100% - 64px)*0.1300);background:#2a78d6"></i><b>13.0%</b></div><div class="vb"><i style="width:calc((100% - 64px)*0.4200);background:#d9602b"></i><b>42.0%</b></div></div></div><div class="vr" title="Above 1.1: Within 1 hour 0.2%; Within 24 hours 4.0%"><span>Above 1.1</span><div><div class="vb"><i style="width:calc((100% - 64px)*0.0040);background:#2a78d6"></i><b>0.2%</b></div><div class="vb"><i style="width:calc((100% - 64px)*0.0400);background:#d9602b"></i><b>4.0%</b></div></div></div></figure>
+<table>
+<colgroup>
+<col />
+<col />
+<col />
+<col />
+</colgroup>
+<thead>
+<tr class="header">
+<th>HF at P<sub>res</sub></th>
+<th>Positions</th>
+<th>Below the threshold again within 1 h (300 s VWAP)</th>
+<th>Within 24 h (300 s VWAP)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1.000 to 1.001</td>
+<td>3,993</td>
+<td>72%</td>
+<td>93%</td>
+</tr>
+<tr class="even">
+<td>1.001 to 1.002</td>
+<td>4,841</td>
+<td>64%</td>
+<td>89%</td>
+</tr>
+<tr class="odd">
+<td>1.002 to 1.005</td>
+<td>5,651</td>
+<td>56%</td>
+<td>86%</td>
+</tr>
+<tr class="even">
+<td>1.005 to 1.008</td>
+<td>3,475</td>
+<td>50%</td>
+<td>82%</td>
+</tr>
+<tr class="odd">
+<td>1.008 to 1.01</td>
+<td>2,333</td>
+<td>46%</td>
+<td>79%</td>
+</tr>
+<tr class="even">
+<td>1.01 to 1.015</td>
+<td>2,388</td>
+<td>37%</td>
+<td>74%</td>
+</tr>
+<tr class="odd">
+<td>1.015 to 1.02</td>
+<td>1,216</td>
+<td>26%</td>
+<td>64%</td>
+</tr>
+<tr class="even">
+<td>1.02 to 1.05</td>
+<td>2,006</td>
+<td>19%</td>
+<td>54%</td>
+</tr>
+<tr class="odd">
+<td>1.05 to 1.1</td>
+<td>465</td>
+<td>13%</td>
+<td>42%</td>
+</tr>
+<tr class="even">
+<td>above 1.1</td>
+<td>1,015</td>
+<td>0.2%</td>
+<td>4%</td>
+</tr>
+</tbody>
+</table>
+<p>A borrower within the band surrenders the position but pays no penalty. One who is restored retains it, yet without further collateral will probably cross the threshold again, and then pay in full. Re-establishing a position costs perhaps 0.1% to 0.3%. Within about 0.5% of the threshold, closure is thus the preferable outcome for most. Beyond that distance more than half of positions survive the hour, and closure would displace borrowers who are probably safe.</p>
+<p>At m = 0.5%, 14,485 positions in the sample are closed within the band, of which 89% would have crossed again within a day.</p>
+<h2 id="conclusion">Conclusion</h2>
+<p>A margin of about 0.5% is supported by the evidence. Since the band carries no payment, m operates as a measure of borrower protection and offers no target to an attacker. A smaller margin would be reasonable where borrowers can add collateral promptly after a fork.</p>
+<h2 id="application-to-collateral-backed-stablecoins">Application to collateral-backed stablecoins</h2>
+<p>The rule carries over, with the collateral ratio relative to its minimum in place of the health factor. Where a stability pool absorbs liquidations automatically, the question of reluctance does not arise. Where keepers bid in auctions, it arises as described here.</p>
+<h2 id="limitations">Limitations</h2>
+<ul>
+<li>The participation model rests on assumed costs and coarse information.</li>
+<li>The rate of renewed crossing supposes no repayment, no additional collateral and no interest, and so overstates the experience of attentive borrowers.</li>
+<li>Only positions driven by ETH, BTC, LINK, AAVE and CRV are traced after restoration.</li>
+</ul>

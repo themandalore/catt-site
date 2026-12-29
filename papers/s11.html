@@ -1,0 +1,203 @@
+<h1 id="griefing-the-fork-tree">Griefing the Fork Tree</h1>
+<p>December 2026</p>
+<h2 id="abstract">Abstract</h2>
+<p>An attack need not be profitable to be harmful. We consider two that are not: multiplying forks until the system is overwhelmed, and holding forks open in order to immobilise capital. The cost of either is governed almost entirely by the definition of the fast price. Where it is the latest print on any venue, an attacker might sustain over 1,000 live timelines for about $300 an hour. Where it is the median of several venues with a brief persistence requirement, the equivalent cost for ETH rises to tens of millions of dollars. Resolution at a fixed interval after the fork reduces the exposure further.</p>
+<h2 id="model">Model</h2>
+<ul>
+<li><strong>Setting.</strong> One hour is simulated in one-second blocks. The attacker may cross the divergence threshold on any of M markets, in either direction, once per second.</li>
+<li><strong>Cost of a trigger.</strong> Under a latest-print price, one wash trade on the thinnest venue, taken as $10. Under a median of three venues, the movement of two by δ = 1% at median order-book depth on Binance futures: $333k per venue for ETH and $14.8k for LINK. Persistence of three seconds is taken to quadruple this cost, on the assumption that books refill each second.</li>
+<li><strong>Rule sets.</strong> Five variants are simulated and a sixth is derived analytically.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Variant</th>
+<th>Definition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>V0</td>
+<td>A new fork opens in every live timeline; forks close on convergence or at A<sub>max</sub></td>
+</tr>
+<tr>
+<td>V1</td>
+<td>V0, with one open fork per market and direction</td>
+</tr>
+<tr>
+<td>V2</td>
+<td>V1, with resolution at t0 + T irrespective of the gap</td>
+</tr>
+<tr>
+<td>V3</td>
+<td>V2, with a global limit of 64 live timelines</td>
+</tr>
+<tr>
+<td>V4</td>
+<td>V3, with forks confined to a single market</td>
+</tr>
+<tr>
+<td>V5</td>
+<td>Market-level forks limited to two per market</td>
+</tr>
+</tbody>
+</table>
+<p>A threshold of 1,024 sustained timelines is taken to represent an overwhelmed system.</p>
+<h2 id="size-of-the-tree">Size of the tree</h2>
+<p>The largest number of live timelines reached, expressed as a power of two:</p>
+<table>
+<colgroup>
+<col />
+<col />
+<col />
+<col />
+<col />
+<col />
+<col />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Attacker budget and P<sub>fast</sub></th>
+<th>Markets</th>
+<th>V0</th>
+<th>V1</th>
+<th>V2</th>
+<th>V3</th>
+<th>V4</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>$10k, latest print</td>
+<td>1</td>
+<td>1,000</td>
+<td>2</td>
+<td>2</td>
+<td>2</td>
+<td>2</td>
+</tr>
+<tr class="even">
+<td>$10k, latest print</td>
+<td>20</td>
+<td>1,000</td>
+<td>40</td>
+<td>40</td>
+<td>6</td>
+<td>5.9</td>
+</tr>
+<tr class="odd">
+<td>$1M, median, LINK</td>
+<td>20</td>
+<td>33</td>
+<td>33</td>
+<td>33</td>
+<td>6</td>
+<td>5.6</td>
+</tr>
+<tr class="even">
+<td>$100M, median, ETH</td>
+<td>20</td>
+<td>150</td>
+<td>40</td>
+<td>40</td>
+<td>6</td>
+<td>5.9</td>
+</tr>
+</tbody>
+</table>
+<p>Deduplication limits each market to two open forks. Because a fork divides the whole system, M markets may still imply as many as 2^(2M) timelines.</p>
+<h2 id="cost-per-hour">Cost per hour</h2>
+
+<figure class="viz"><div class="vt">The definition of the fast price sets the cost of disruption</div><div class="vs">Cost per hour of sustaining 1,024 timelines without deduplication (V0), logarithmic scale</div><div class="vr" title="Latest print: $300"><span>Latest print</span><div class="vl"><u style="left:0.0%"></u><u style="left:28.6%"></u><u style="left:57.1%"></u><u style="left:85.7%"></u><i style="left:6.8%;background:#2a78d6"></i><b style="left:calc(6.8% + 11px)">$300</b></div></div><div class="vr" title="Median, LINK: $0.9M"><span>Median, LINK</span><div class="vl"><u style="left:0.0%"></u><u style="left:28.6%"></u><u style="left:57.1%"></u><u style="left:85.7%"></u><i style="left:56.5%;background:#2a78d6"></i><b style="left:calc(56.5% + 11px)">$0.9M</b></div></div><div class="vr" title="Median, LINK, 3 s hold: $3.5M"><span>Median, LINK, 3 s hold</span><div class="vl"><u style="left:0.0%"></u><u style="left:28.6%"></u><u style="left:57.1%"></u><u style="left:85.7%"></u><i style="left:64.9%;background:#2a78d6"></i><b style="left:calc(64.9% + 11px)">$3.5M</b></div></div><div class="vr" title="Median, ETH: $20M"><span>Median, ETH</span><div class="vl"><u style="left:0.0%"></u><u style="left:28.6%"></u><u style="left:57.1%"></u><u style="left:85.7%"></u><i style="left:75.7%;background:#2a78d6"></i><b style="left:calc(75.7% + 11px)">$20M</b></div></div><div class="vr" title="Median, ETH, 3 s hold: $80M"><span>Median, ETH, 3 s hold</span><div class="vl"><u style="left:0.0%"></u><u style="left:28.6%"></u><u style="left:57.1%"></u><u style="left:85.7%"></u><i style="left:84.3%;background:#2a78d6"></i><b style="right:calc(15.7% + 11px)">$80M</b></div></div><div class="vr"><span></span><div class="vx"><em style="left:0.0%">$100</em><em style="left:28.6%">$10k</em><em style="left:57.1%">$1M</em><em style="left:85.7%">$100M</em></div></div></figure>
+<table>
+<colgroup>
+<col />
+<col />
+<col />
+<col />
+<col />
+<col />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Variant and goal</th>
+<th>Latest print</th>
+<th>Median, ETH</th>
+<th>Median, ETH, 3 s persistence</th>
+<th>Median, LINK</th>
+<th>Median, LINK, 3 s persistence</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>V0: stall (1,024+ timelines)</td>
+<td>$300</td>
+<td>$20M</td>
+<td>$80M</td>
+<td>$0.9M</td>
+<td>$3.5M</td>
+</tr>
+<tr class="even">
+<td>V1: stall</td>
+<td>$300</td>
+<td>$20M</td>
+<td>$80M</td>
+<td>$0.9M</td>
+<td>$3.5M</td>
+</tr>
+<tr class="odd">
+<td>V2: stall</td>
+<td>$1,200</td>
+<td>$80M</td>
+<td>$320M</td>
+<td>$3.5M</td>
+<td>$14M</td>
+</tr>
+<tr class="even">
+<td>V3: deny protection on all markets</td>
+<td>$720</td>
+<td>$48M</td>
+<td>$192M</td>
+<td>$2.1M</td>
+<td>$8.5M</td>
+</tr>
+<tr class="odd">
+<td>V4: deny protection on all markets</td>
+<td>$2,520</td>
+<td>$168M</td>
+<td>$671M</td>
+<td>$7.4M</td>
+<td>$30M</td>
+</tr>
+<tr class="even">
+<td>V5: deny protection on one market</td>
+<td>$240</td>
+<td>$16M</td>
+<td>$64M</td>
+<td>$0.7M</td>
+<td>$2.8M</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>The definition of the fast price is decisive.</strong> A median of venues raises the cost for ETH by four to five orders of magnitude.</li>
+<li><strong>Resolution at t0 + T</strong> shortens the life of each fork, making a large tree four times as costly to maintain.</li>
+<li><strong>A global limit is counterproductive.</strong> Once it is reached, genuine triggers cannot fork, and the attacker has purchased the denial of protection at a moment of their choosing. This is cheaper than overwhelming the system, and arguably worse.</li>
+</ul>
+<p>CATT accordingly places no limit on the number of timelines, and relies on the cost of the fast price and the bounded life of a fork. The assumption that additional timelines are not a binding constraint is essential to this conclusion.</p>
+<h2 id="immobilised-capital">Immobilised capital</h2>
+<p>Withdrawals are delayed only for accounts whose state differs between timelines: positions under liquidation, their liquidators, those who traded with them, and those whose actions were priced during the window. A divergence fork with no position near its threshold delays almost no one. The delay becomes harmful only where the attacker also causes liquidations, which returns the matter to <a href="#doc-s02">the cost of manipulation</a>.</p>
+<h2 id="implications">Implications</h2>
+<ul>
+<li>P<sub>fast</sub> should be a median across venues that satisfy a depth requirement, and every trigger should require persistence. Without this, no other rule renders griefing expensive.</li>
+<li>Forks should resolve at t0 + T, or upon satisfaction of the volume requirement, within the bound of T<sub>max</sub>.</li>
+<li>Thin markets remain comparatively inexpensive to disturb, which argues for listing deep markets or adopting wider thresholds on others.</li>
+</ul>
+<h2 id="application-to-collateral-backed-stablecoins">Application to collateral-backed stablecoins</h2>
+<p>The harm is narrower. Holders of the stablecoin may always transfer and sell it, since their balances never fork, and an attacker can delay only the withdrawals of vault owners whose state differs between timelines.</p>
+<h2 id="limitations">Limitations</h2>
+<ul>
+<li>Costs derive from Binance futures depth and a simple assumption about refill. <a href="#doc-s18">Later measurement</a> finds that books refill over minutes rather than seconds, so persistence adds less than is supposed here.</li>
+<li>The threshold of 1,024 timelines is assumed.</li>
+<li>Forks triggered by liquidation are not modelled.</li>
+</ul>

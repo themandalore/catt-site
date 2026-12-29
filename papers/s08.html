@@ -1,0 +1,262 @@
+<h1 id="borrower-behaviour-under-reversible-liquidation">Borrower Behaviour under Reversible Liquidation</h1>
+<p>December 2026</p>
+<h2 id="abstract">Abstract</h2>
+<p>If liquidations may be reversed, borrowers might reasonably hold thinner buffers. We examine 45 snapshots of every Aave v2 and v3 borrower on Ethereum. Borrowers with ETH collateral against stable debt maintain wide buffers and show no tendency to adjust them to volatility; even a full rational response to CATT would bring less than $1M of their debt within 1% of the liquidation threshold. Borrowers in staked-ETH loops and stablecoin pairs are another matter. They hold nearly all of the debt near the threshold, they respond visibly to depeg risk, and where they remain on a market depeg trigger their debt within 1% of the threshold could more than double. Most of them, in staked ETH, USDe and sUSDe, are instead priced at the issuer's rate, which CATT does not change.</p>
+<h2 id="data-and-method">Data and method</h2>
+<ul>
+<li><strong>Positions.</strong> Collateral, debt, liquidation threshold and health factor for every borrower from January 2021 to October 2026: 1,179,261 observations, monthly to August 2023 and quarterly thereafter. The composition of assets is not observed.</li>
+<li><strong>Classification.</strong> For each borrower with at least three consecutive snapshots, the change in log health factor is regressed on the change in log ETH price. A slope between 0.6 and 1.4 identifies an ETH-long borrower; a slope near zero identifies one whose health does not depend on ETH, as in staked-ETH loops and stablecoin pairs.</li>
+<li><strong>Response to risk.</strong> We estimate the elasticity of buffers with respect to 30-day realised volatility, across snapshots and within borrowers.</li>
+<li><strong>Counterfactual.</strong> A borrower is assumed to hold constant the probability of a liquidation that stands, given that CATT reverts a share r of liquidations.</li>
+</ul>
+<h2 id="who-stands-near-the-threshold">Who stands near the threshold</h2>
+<table>
+<colgroup>
+<col />
+<col />
+<col />
+<col />
+<col />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Class</th>
+<th>Rows</th>
+<th>Average debt per snapshot</th>
+<th>Debt within 0.5% of threshold</th>
+<th>Debt within 1%</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>ETH-long</td>
+<td>98,088</td>
+<td>$0.53B</td>
+<td>about $0</td>
+<td>about $0</td>
+</tr>
+<tr class="even">
+<td>Not ETH-sensitive (loops, stablecoin pairs)</td>
+<td>70,960</td>
+<td>$2.41B</td>
+<td>$49M</td>
+<td>$161M</td>
+</tr>
+<tr class="odd">
+<td>Mixed</td>
+<td>187,171</td>
+<td>$2.32B</td>
+<td>$10M</td>
+<td>$25M</td>
+</tr>
+</tbody>
+</table>
+<p>The ETH-long book never had more than 0.9% of its debt within 5% of the threshold. In 2025 and 2026, by contrast, between 30% and 70% of the debt insensitive to ETH lay within that range. Those borrowers are secure against movements in ETH, because both sides of their positions move together; their exposure is to a depeg or a change in the conversion rate.</p>
+<h2 id="response-to-volatility">Response to volatility</h2>
+<table>
+<colgroup>
+<col />
+<col />
+<col />
+<col />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Test</th>
+<th>Estimate</th>
+<th>Standard error</th>
+<th>Reading</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>10th-percentile buffer on 30-day vol, across snapshots</td>
+<td>0.22</td>
+<td>0.14</td>
+<td>Not significant</td>
+</tr>
+<tr class="even">
+<td>25th percentile</td>
+<td>0.11</td>
+<td>0.14</td>
+<td>Not significant</td>
+</tr>
+<tr class="odd">
+<td>Median</td>
+<td>−0.14</td>
+<td>0.10</td>
+<td>Not significant</td>
+</tr>
+<tr class="even">
+<td>Within borrower: log buffer on log vol, ETH return controlled</td>
+<td>−0.115</td>
+<td>0.006</td>
+<td>Buffers do not widen when vol rises</td>
+</tr>
+</tbody>
+</table>
+<p>ETH-long borrowers do not visibly tune their buffers to volatility.</p>
+<h2 id="counterfactual-response-of-eth-long-borrowers">Counterfactual response of ETH-long borrowers</h2>
+<table>
+<colgroup>
+<col />
+<col />
+<col />
+<col />
+<col />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Reverted share r</th>
+<th>Median buffer cut (HF &lt; 1.5)</th>
+<th>Debt within 1% of threshold, average</th>
+<th>Largest snapshot</th>
+<th>Share of debt within 5%</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>0 (baseline)</td>
+<td>none</td>
+<td>$3k</td>
+<td>$31k</td>
+<td>0.06%</td>
+</tr>
+<tr class="even">
+<td>16%</td>
+<td>7.5%</td>
+<td>$0.22M</td>
+<td>$2.6M</td>
+<td>0.35%</td>
+</tr>
+<tr class="odd">
+<td>33%</td>
+<td>16%</td>
+<td>$0.24M</td>
+<td>$2.3M</td>
+<td>0.89%</td>
+</tr>
+<tr class="even">
+<td>50%</td>
+<td>22%</td>
+<td>$0.63M</td>
+<td>$7.0M</td>
+<td>1.44%</td>
+</tr>
+</tbody>
+</table>
+<p>Even a full use of CATT's protection would bring less than $1M of ETH-long debt within 1% of the threshold, against $161M already there in loops and stablecoin pairs. The table holds the reversed share constant. Read instead at each borrower's own buffer, the share rises with distance from the threshold, from 1% at a buffer of 0.25% to 26% at 40% at the 0.5% margin, and ETH-long debt within 1% remains at about $3k, as at present (<a href="#doc-s25">Buffers by Distance and by Threshold</a>).</p>
+<h2 id="loops-and-stablecoin-pairs">Loops and stablecoin pairs</h2>
+<p>The borrowers closest to the threshold do respond to the risk they in fact bear. When the staked-ETH discount widened in May 2022, the share of this group's debt within 5% of the threshold fell from 44% to 4% within a month, and the book contracted from $2.1B to $0.5B. It returned to between 50% and 70% only in 2024 to 2026, once fluctuations in the peg had become small.</p>
+<p>The following table records how often a depeg trigger would have fired, and how often the price recovered within five minutes. An event is a one-minute low more than the stated distance below the trailing 24-hour median.</p>
+
+<figure class="viz"><div class="vt">Most depegs are brief</div><div class="vs">Share of depeg events reversed within five minutes</div><div class="vr" title="Staked ETH, 0.5% drop: 55%"><span>Staked ETH, 0.5% drop</span><div><div class="vb"><i style="width:calc((100% - 64px)*0.5500);background:#2a78d6"></i><b>55%</b></div></div></div><div class="vr" title="Staked ETH, 1%: 57%"><span>Staked ETH, 1%</span><div><div class="vb"><i style="width:calc((100% - 64px)*0.5700);background:#2a78d6"></i><b>57%</b></div></div></div><div class="vr" title="Staked ETH, 2%: 67%"><span>Staked ETH, 2%</span><div><div class="vb"><i style="width:calc((100% - 64px)*0.6700);background:#2a78d6"></i><b>67%</b></div></div></div><div class="vr" title="USDC/USDT, 1%: 86%"><span>USDC/USDT, 1%</span><div><div class="vb"><i style="width:calc((100% - 64px)*0.8600);background:#2a78d6"></i><b>86%</b></div></div></div><div class="vr" title="USDC/USDT, 5%: 75%"><span>USDC/USDT, 5%</span><div><div class="vb"><i style="width:calc((100% - 64px)*0.7500);background:#2a78d6"></i><b>75%</b></div></div></div></figure>
+<table>
+<colgroup>
+<col />
+<col />
+<col />
+<col />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Pair</th>
+<th>Drop</th>
+<th>Events a year</th>
+<th>Reversed within 5 minutes</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Staked ETH</td>
+<td>0.5%</td>
+<td>59</td>
+<td>55%</td>
+</tr>
+<tr class="even">
+<td>Staked ETH</td>
+<td>1%</td>
+<td>17</td>
+<td>57%</td>
+</tr>
+<tr class="odd">
+<td>Staked ETH</td>
+<td>2%</td>
+<td>3.8</td>
+<td>67%</td>
+</tr>
+<tr class="even">
+<td>USDC/USDT</td>
+<td>1%</td>
+<td>1.2</td>
+<td>86%</td>
+</tr>
+<tr class="odd">
+<td>USDC/USDT</td>
+<td>5%</td>
+<td>0.7</td>
+<td>75% (the March 2023 depeg stands)</td>
+</tr>
+</tbody>
+</table>
+<p>Depeg movements arrive as jumps, for which a normal model is unsuited. We assume instead that the borrower holds constant the annual number of depeg events ending in a standing liquidation. For staked ETH this permits a reduction in the buffer of 20% to 32%. Applied to every borrower in the group:</p>
+
+<figure class="viz"><div class="vt">Debt near the threshold could double</div><div class="vs">Loops and stablecoin pairs: debt within 1% of the threshold, average per snapshot</div><div class="vk"><span><i style="background:#2a78d6"></i>Observed</span><span><i style="background:#d9602b"></i>Under CATT</span></div><div class="vr" title="All 45 snapshots: Observed $161M; Under CATT $405M"><span>All 45 snapshots</span><div><div class="vb"><i style="width:calc((100% - 64px)*0.3889);background:#2a78d6"></i><b>$161M</b></div><div class="vb"><i style="width:calc((100% - 64px)*0.9783);background:#d9602b"></i><b>$405M</b></div></div></div><div class="vr" title="2024 to 2026: Observed $211M; Under CATT $414M"><span>2024 to 2026</span><div><div class="vb"><i style="width:calc((100% - 64px)*0.5097);background:#2a78d6"></i><b>$211M</b></div><div class="vb"><i style="width:calc((100% - 64px)*1.0000);background:#d9602b"></i><b>$414M</b></div></div></div></figure>
+<table>
+<colgroup>
+<col />
+<col />
+<col />
+<col />
+</colgroup>
+<thead>
+<tr class="header">
+<th></th>
+<th>Debt within 0.5% of the threshold</th>
+<th>Within 1%</th>
+<th>Within 5%</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Observed, all 45 snapshots</td>
+<td>$49M</td>
+<td>$161M</td>
+<td>$1.07B</td>
+</tr>
+<tr class="even">
+<td>Under CATT, all 45 snapshots</td>
+<td>$98M</td>
+<td>$405M</td>
+<td>$1.17B</td>
+</tr>
+<tr class="odd">
+<td>Observed, 2024 to 2026</td>
+<td>$82M</td>
+<td>$211M</td>
+<td>$2.55B</td>
+</tr>
+<tr class="even">
+<td>Under CATT, 2024 to 2026</td>
+<td>$124M</td>
+<td>$414M</td>
+<td>$2.89B</td>
+</tr>
+</tbody>
+</table>
+<p>These figures suppose that every loop and stablecoin pair sits on a market depeg trigger, which is not the design adopted. Staked ETH, USDe and sUSDe are priced at the issuer's rate, without a market trigger, and watched by the depeg monitor, so those borrowers have no reason to reduce their buffers under CATT. The increase applies only to pairs that keep a trigger, chiefly USDC at a 1% threshold. The panel cannot separate loops from stablecoin pairs, so the USDC share of the $405M is not known.</p>
+<h2 id="implications">Implications</h2>
+<ul>
+<li>For borrowing against volatile collateral, moral hazard appears slight. The evidence does not call for a lower maximum loan-to-value ratio.</li>
+<li>For correlated pairs on a market trigger it is material. Stablecoin pairs on the USDC trigger are the positions CATT protects and those a push would target. To move USDC 1% across three venues costs $23k to $30k on a typical day and $1.6k to $2.1k on the thinnest, and to hold the deciding price 1% away costs $49k in the median window (<a href="#doc-s23">Moving Depeg-Trigger Prices</a>). Under the margin band without bonus and the vault step, such a push earns nothing, and the sliding penalty limits what a position just below the threshold pays.</li>
+<li>Staked ETH is priced at the issuer's rate. On 10 October 2025 WBETH fell to 0.20 ETH on Binance and remained depressed for over an hour, long enough that a five-minute window on that venue alone would have upheld the liquidation; a market price is unsuitable for a token that trades on a single venue.</li>
+</ul>
+<h2 id="application-to-collateral-backed-stablecoins">Application to collateral-backed stablecoins</h2>
+<p>Vaults in these systems were not measured. A vault is ETH-long by construction, which is the class that maintains wide buffers. Two institutional features merit attention: Liquity v1's recovery mode, which historically drew borrowers toward the threshold, and the user-set interest rates of Liquity v2, which introduce redemption risk as a separate consideration.</p>
+<h2 id="limitations">Limitations</h2>
+<ul>
+<li>Asset composition is inferred from co-movement, and borrowers who alter positions frequently may be misclassified.</li>
+<li>The counterfactual assumes a constant target probability of liquidation. Borrowers may respond instead to the size of the penalty, or not at all.</li>
+<li>The sample is confined to Aave, and 45 snapshots afford limited power across time. The comparison is repeated on Morpho Blue across liquidation thresholds in <a href="#doc-s25">Buffers by Distance and by Threshold</a>, with the same result: correlated pairs move toward the line as it becomes more lenient, while borrowers against volatile collateral keep wide buffers.</li>
+<li>Depeg events are measured on Binance alone, and staked-ETH loops cannot be distinguished from stablecoin pairs.</li>
+</ul>

@@ -1,0 +1,66 @@
+<h1 id="buffers-by-distance-and-by-threshold">Buffers by Distance and by Threshold</h1>
+<p>December 2026</p>
+<h2 id="abstract">Abstract</h2>
+<p>Borrowers closest to the liquidation threshold gain least from CATT. At the 0.5% margin, the share of liquidations that are reversed rises from 1% for a buffer of 0.25% to 26% for a buffer of 40%, so that ETH-long debt near the threshold does not grow. On Morpho Blue, borrowers in correlated pairs move closer to the threshold as the liquidation threshold (LLTV) rises, reaching 42% of debt within 1% of it at 96.5%, while borrowers against volatile collateral keep wide buffers at every LLTV. Both results agree with the study of <a href="#doc-s08">borrower behaviour</a>: any response to CATT would come from loops and stablecoin pairs, and most of these are priced at the issuer's rate, which CATT does not alter.</p>
+<h2 id="the-question">The question</h2>
+<p>Two questions remained from the study of borrower behaviour. First, borrowers near the threshold may face a share of reversed liquidations different from the average, so that their response to CATT could differ from what a single average share implies. Second, Morpho Blue lists the same pair of collateral and debt at several liquidation thresholds, which offers a cleaner natural experiment in how close borrowers choose to stand to the line.</p>
+<h2 id="reversed-share-by-distance-to-the-threshold">Reversed share by distance to the threshold</h2>
+<p><strong>Method.</strong> An ETH-long borrower with buffer b = ln HF is liquidated the first time ETH falls by b. From every hourly starting point between January 2020 and October 2026 (59,864 in all), and for each buffer, the first fall of that size within 30 days is found in Binance one-second prices. The verdict is the five-minute volume-weighted price after the crossing, on Binance alone in place of the three-venue median. A liquidation is reversed at margin m if the health factor at that price is at least 1 + m.</p>
+<table>
+<thead>
+<tr class="header"><th>Buffer (ln HF)</th><th>Crossed within 30 days</th><th>Reversed at m = 0</th><th>Reversed at m = 0.5%</th></tr>
+</thead>
+<tbody>
+<tr class="odd"><td>0.25%</td><td>98%</td><td>41%</td><td>1.0%</td></tr>
+<tr class="even"><td>1%</td><td>94%</td><td>41%</td><td>2.1%</td></tr>
+<tr class="odd"><td>5%</td><td>74%</td><td>45%</td><td>8.1%</td></tr>
+<tr class="even"><td>10%</td><td>56%</td><td>45%</td><td>11%</td></tr>
+<tr class="odd"><td>20%</td><td>31%</td><td>44%</td><td>17%</td></tr>
+<tr class="even"><td>40%</td><td>11%</td><td>48%</td><td>26%</td></tr>
+</tbody>
+</table>
+<p>At the 0.5% margin the share rises with the buffer, the reverse of the concern. A small buffer is crossed by ordinary drift, which seldom returns 0.5% within five minutes; a large buffer is crossed by a rapid fall, which more often recovers. Without the margin the share is flat, at 41% to 48%.</p>
+<p><strong>Borrower response.</strong> The counterfactual for the Aave panel was repeated with the share read at each borrower's new buffer, rather than held constant. At m = 0.5% the median reduction in buffer is 9% (for HF below 1.5). ETH-long debt within 1% of the threshold remains at about $3k on average ($31k at the largest snapshot), as at present, whereas the run with a constant share of 16% gave $0.22M. Since CATT's protection is worth least to those closest to the threshold, it gives them little reason to move closer.</p>
+<h2 id="morpho-blue-buffers-across-liquidation-thresholds">Morpho Blue: buffers across liquidation thresholds</h2>
+<p><strong>Data.</strong> Every deposit of six collateral tokens into Morpho Blue on Ethereum from January 2024 (210,186 transfers). Every deposit transaction was read for sUSDe, USDe and weETH, and a 15% random sample for WBTC, cbBTC and wstETH. From these 53,266 transactions each borrower's market was taken from Morpho's own events, giving 8,284 borrower-market pairs in 208 markets. Positions, market totals and each market's own oracle price were then read at 12 quarterly snapshots from April 2024 to December 2026. The sample holds $160M to $930M of debt per snapshot. HF = collateral × oracle price × LLTV / debt; positions with less than $1,000 of debt are excluded.</p>
+<p>Pairs are divided by what moves them. In correlated pairs both sides track the same asset (USDe or sUSDe against DAI, weETH or wstETH against WETH). Volatile pairs have ETH or BTC against stablecoins, or WBTC against WETH.</p>
+<table>
+<thead>
+<tr class="header"><th>Class</th><th>LLTV</th><th>Debt per snapshot</th><th>Median HF (by debt)</th><th>Debt within 1% of threshold</th><th>Within 5%</th><th>Median LTV gap</th></tr>
+</thead>
+<tbody>
+<tr class="odd"><td>Correlated</td><td>77%</td><td>$1.7M</td><td>1.14</td><td>2%</td><td>17%</td><td>9.8 points</td></tr>
+<tr class="even"><td>Correlated</td><td>86%</td><td>$45M</td><td>1.08</td><td>10%</td><td>37%</td><td>9.6 points</td></tr>
+<tr class="odd"><td>Correlated</td><td>91.5%</td><td>$77M</td><td>1.05</td><td>6%</td><td>45%</td><td>5.5 points</td></tr>
+<tr class="even"><td>Correlated</td><td>94.5%</td><td>$44M</td><td>1.04</td><td>17%</td><td>58%</td><td>4.8 points</td></tr>
+<tr class="odd"><td>Correlated</td><td>96.5%</td><td>$28M</td><td>1.01</td><td>42%</td><td>85%</td><td>2.4 points</td></tr>
+<tr class="even"><td>Volatile</td><td>77%</td><td>$1.2M</td><td>1.43</td><td>0%</td><td>0%</td><td>26 points</td></tr>
+<tr class="odd"><td>Volatile</td><td>86%</td><td>$342M</td><td>1.62</td><td>0%</td><td>0.2%</td><td>31 points</td></tr>
+<tr class="even"><td>Volatile</td><td>91.5%</td><td>$1.7M</td><td>1.43</td><td>0%</td><td>0%</td><td>33 points</td></tr>
+</tbody>
+</table>
+<p><strong>The same pair at different thresholds.</strong></p>
+<table>
+<thead>
+<tr class="header"><th>Pair</th><th>LLTV</th><th>Debt per snapshot</th><th>Median HF</th><th>Within 1%</th><th>Within 5%</th></tr>
+</thead>
+<tbody>
+<tr class="odd"><td>USDe/DAI</td><td>77%</td><td>$1.2M</td><td>1.47</td><td>0%</td><td>17%</td></tr>
+<tr class="even"><td>USDe/DAI</td><td>86%</td><td>$17M</td><td>1.09</td><td>3%</td><td>27%</td></tr>
+<tr class="odd"><td>USDe/DAI</td><td>91.5%</td><td>$12M</td><td>1.03</td><td>4%</td><td>70%</td></tr>
+<tr class="even"><td>USDe/DAI</td><td>94.5%</td><td>$0.8M</td><td>1.03</td><td>36%</td><td>97%</td></tr>
+<tr class="odd"><td>weETH/WETH</td><td>86%</td><td>$3.8M</td><td>1.13</td><td>4%</td><td>22%</td></tr>
+<tr class="even"><td>weETH/WETH</td><td>94.5%</td><td>$28M</td><td>1.03</td><td>23%</td><td>57%</td></tr>
+<tr class="odd"><td>wstETH/WETH</td><td>94.5%</td><td>$12M</td><td>1.04</td><td>6%</td><td>67%</td></tr>
+<tr class="even"><td>wstETH/WETH</td><td>96.5%</td><td>$28M</td><td>1.01</td><td>42%</td><td>85%</td></tr>
+</tbody>
+</table>
+<p><strong>Reading.</strong> Borrowers in correlated pairs use whatever room the market allows. As the threshold rises they do not keep the same loan-to-value but move closer to the line, the gap narrowing from about ten points of loan-to-value to two. Borrowers against volatile collateral keep wide buffers at every threshold, with a median HF of 1.4 to 1.6 and almost no debt within 5% of the line, as on Aave. A more lenient line therefore moves loops and stablecoin pairs, but not ETH-long or BTC-long borrowers.</p>
+<h2 id="implications">Implications</h2>
+<p>CATT's protection acts like a more lenient line, so the borrowers who would respond are those in correlated pairs. Staked ETH, USDe and sUSDe are priced at the issuer's rate, as the largest Morpho markets for these pairs already do: USDe at a fixed $1, and sUSDe, wstETH and weETH at the issuer's rate, which rises smoothly across the snapshots. That is why their borrowers can stand 1% from the line. CATT does not change their risk and so gives them no new reason to move. The pairs that keep a market depeg trigger, chiefly those in USDC, are the ones to watch, and Morpho shows how far such borrowers go when the line permits; the cost of pushing that trigger is set out in <a href="#doc-s23">Moving Depeg-Trigger Prices</a>.</p>
+<h2 id="limitations">Limitations</h2>
+<ul>
+<li>The first part uses Binance and ETH alone, and a normal model for the probability of a crossing within 30 days.</li>
+<li>A borrower's buffer is taken as fixed until the crossing; in practice borrowers repay or add collateral on the way down.</li>
+<li>The second part is a sample. Borrowers are found through their deposit transactions, with a 15% sample for WBTC, cbBTC and wstETH, so that it covers part of Morpho's debt. Interest accrued since each market's last update is not added.</li>
+</ul>

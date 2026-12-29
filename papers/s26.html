@@ -1,0 +1,36 @@
+<h1 id="measured-cost-to-move-usdc">Measured Cost to Move USDC</h1>
+<p>December 2026</p>
+<h2 id="abstract">Abstract</h2>
+<p>The estimate of the cost to move a depeg-trigger price, drawn from published book depth, is here tested against the actual falls of USDC on Binance spot. USDC fell 0.5% or more below its 24-hour median on only six occasions in 3.7 years. In the thinnest case, on 3 January 2024, net selling of $1.2M to $1.6M over 17 to 18 seconds pushed the price 1% down, at a slippage loss to the sellers of about $5k to $8k, and the price recovered within a minute. The book-walk estimate gives $960 for the thinnest day and $13.8k for a typical day on Binance alone, and so lies on the low, conservative side.</p>
+<h2 id="the-question">The question</h2>
+<p>The study of <a href="#doc-s23">Moving Depeg-Trigger Prices</a> estimated the cost of pushing USDC past its trigger from published futures book depth, interpolating linearly between depth points, with a refill factor taken from ETH and BTC and with venues scaled rather than observed. How much selling did it in fact take to move USDC in the past?</p>
+<h2 id="data-and-method">Data and method</h2>
+<ul>
+<li>Binance USDC/USDT spot one-minute prices from March 2023 to November 2026, and one-second prices for the five days with falls. These records carry taker buying volume, so that net taker selling can be read for each minute and each second.</li>
+<li>An episode is a run of minutes whose low lay at least 0.25% below the trailing 24-hour median. There were twelve.</li>
+<li>For each episode, second by second, the last second near the median is taken as the start. From there net taker selling is summed until the price first reaches 0.25%, 0.5% and 1% below the median. The sellers' slippage loss is computed as taker selling multiplied by the distance below the median.</li>
+</ul>
+<h2 id="results">Results</h2>
+<table>
+<thead>
+<tr class="header"><th>Episode</th><th>Deepest fall</th><th>Net selling to 0.5%</th><th>Time</th><th>Loss to 0.5%</th><th>Net selling to 1%</th><th>Loss to 1%</th><th>Time below 1%</th></tr>
+</thead>
+<tbody>
+<tr class="odd"><td>3 January 2024</td><td>24%</td><td>$1.2M</td><td>17 s</td><td>$4.8k</td><td>$1.6M</td><td>$5.4k</td><td>57 s</td></tr>
+<tr class="even"><td>8 March 2024</td><td>0.74%</td><td>$8.4M</td><td>7 min</td><td>$11.6k</td><td>Not reached</td><td></td><td></td></tr>
+<tr class="odd"><td>10 October 2025</td><td>1.45%</td><td>$32.5M</td><td>8 min</td><td>$138k</td><td>$32.5M</td><td>$138k</td><td>7 s</td></tr>
+<tr class="even"><td>12 March 2023, failure of Silicon Valley Bank (three falls)</td><td>0.5% to 2.3%</td><td>$1.8M to $3.0M</td><td>2 to 23 min</td><td>$7k to $29k</td><td></td><td>$38k</td><td></td></tr>
+</tbody>
+</table>
+<p>Four further falls reached 0.25% but not 0.5%. In ordinary minutes $1M of net selling moves USDC by only 0.01 to 0.15 basis points, too little to extrapolate to 1%, since the price sits on a spread of one tick.</p>
+<p><strong>The thin tail is real but brief.</strong> On 3 January 2024 a burst of selling into an empty book pushed the price 1% in 18 seconds and on to 0.76. A five-minute deciding price would have reverted any liquidation arising from it. The measured cost on Binance alone, about $5k to $8k, exceeds the book-walk figure of $960 for the thinnest day, so that the book walk understates the cost in the tail, which is the conservative direction.</p>
+<p><strong>On ordinary days USDC scarcely moves.</strong> On 8 March 2024, $8.4M of net selling reached 0.74%, and the price remained below 0.5% for five seconds. The sale of 10 October 2025 required $32.5M to pass 1%. Both lie far above the typical book-walk figure of $13.8k on Binance alone, although the slippage loss, which is the proper measure of cost, came to $12k and $138k.</p>
+<p><strong>Holding the price down is the harder task.</strong> Apart from the failure of Silicon Valley Bank, when USDC genuinely lost its peg, falls beyond 0.5% lasted from 5 to 74 seconds. The exception was the market-wide sale of 10 October 2025, which lasted six minutes and required $32.5M of selling. To hold the deciding price, an attacker would have to absorb arbitrage buying for five minutes, so the cost of moving the deciding price is the binding one.</p>
+<h2 id="implications">Implications</h2>
+<p>The book-walk figures stand as a conservative estimate, and the 1% threshold for USDC is unchanged. To open a fork at the thinnest moment observed costs a few thousand dollars on Binance; to keep the deciding price beyond the line costs far more, and the record shows that actual dislocations do not persist.</p>
+<h2 id="limitations">Limitations</h2>
+<ul>
+<li>Binance alone is measured, and there are only six episodes of 0.5% or more.</li>
+<li>Net taker flow is that of all traders, not of one. The slippage loss is computed on all taker selling, and is therefore an upper bound for a single seller.</li>
+<li>The records resolve seconds, not individual trades.</li>
+</ul>

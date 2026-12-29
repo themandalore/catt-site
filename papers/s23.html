@@ -1,0 +1,46 @@
+<h1 id="moving-depeg-trigger-prices">Moving Depeg-Trigger Prices</h1>
+<p>December 2026</p>
+<h2 id="abstract">Abstract</h2>
+<p>Of the assets that might carry a depeg trigger, only USDC has a market deep enough to serve. To push USDC 1% past its trigger across three venues costs $23k to $30k on a typical day and $1.6k to $2.1k on the thinnest day observed. To hold the five-minute deciding price 1% away costs $49k in the median window and $1.8k at the first percentile. Staked ETH, USDe and sUSDe are priced at the issuer's rate, so that trading cannot move them. FDUSD and USDe are too thinly traded on exchanges to be priced from those books alone.</p>
+<h2 id="the-question">The question</h2>
+<p>The depeg trigger watches the market price of a stablecoin or staked asset. What does it cost to push that price far enough to open a fork, and to hold the deciding price there for the length of the window?</p>
+<h2 id="data">Data</h2>
+<ul>
+<li>Binance USD-M USDCUSDT futures daily book depth on the 51 days used to measure the cost of moving the fast price, together with 11 and 12 March 2023 (49 files).</li>
+<li>Binance spot one-minute prices from January 2023 to November 2026 for USDCUSDT, USDEUSDT (from September 2025), FDUSDUSDT (from July 2023) and WBETHETH (from May 2023).</li>
+</ul>
+<h2 id="method">Method</h2>
+<ul>
+<li><strong>Opening a fork.</strong> The cost of walking the USDCUSDT bid book down by 0.5%, 1% and 2%, multiplied by the factor for a median of three venues held for three seconds.</li>
+<li><strong>Moving the deciding price.</strong> Cost is taken as the size of the move multiplied by five-minute volume, on Binance alone and multiplied by three for three venues. The largest collateral that the volume requirement (volume of at least twice the collateral) can cover within the maximum window of 15 minutes is also computed.</li>
+<li><strong>Actual movements.</strong> Days on which a one-minute low fell more than 0.5% below the trailing 24-hour median.</li>
+</ul>
+<h2 id="results">Results</h2>
+<table>
+<thead>
+<tr class="header"><th>Asset</th><th>Push</th><th>Typical</th><th>Thin tail</th></tr>
+</thead>
+<tbody>
+<tr class="odd"><td>USDC</td><td>Fast price 1%, three venues, 3 s</td><td>$23k to $30k</td><td>$1.6k to $2.1k (5 August 2024)</td></tr>
+<tr class="even"><td>USDC</td><td>Fast price 0.5%</td><td>$6k to $8k</td><td>$430 to $580</td></tr>
+<tr class="odd"><td>USDC</td><td>Deciding price 1%, five minutes</td><td>$49k, median window</td><td>$8.6k at the 10th percentile, $1.8k at the 1st</td></tr>
+<tr class="even"><td>FDUSD</td><td>Deciding price 1%, five minutes</td><td>$13k, median window</td><td>$37 at the 1st percentile</td></tr>
+<tr class="odd"><td>USDe</td><td>Binance spot</td><td>About $110 traded in a median five-minute window</td><td>One-minute low of 0.65 on 10 October 2025</td></tr>
+</tbody>
+</table>
+<p>In the median window the volume requirement covers a USDC fork of up to $9.4M of collateral within 15 minutes, $1.8M at the 10th percentile and $0.44M at the 1st. Larger positions depend on the collateral caps.</p>
+<p>The actual USDC movements were on 11 and 12 March 2023, at the failure of Silicon Valley Bank (−1.3% and −2.1%), and on 10 October 2025 (−1.5%). A one-minute fall to 0.76 on 3 January 2024, on $6.1M of trading, shows why the fast price must be a median of venues held for three seconds. FDUSD fell 7.7% on 5 March 2024 and 12.6% on 2 April 2025.</p>
+<p>Staked ETH offers no market lever, since it is priced at the issuer's rate. Binance WBETH/ETH trades about 0.2 ETH in a median five-minute window, and its one-minute low fell 81% on 10 October 2025, so that its book could not in any case serve as a price. The remaining risk is an incorrect issuer rate, as in the Aave CAPO error of 10 March 2026, which is a risk of configuration rather than of trading.</p>
+<h2 id="implications">Implications</h2>
+<ul>
+<li>Venues used for a depeg trigger require the same admission thresholds as other markets. On present data only USDC qualifies on exchange venues.</li>
+<li>USDC begins at a 1% threshold. At 0.5% the push would cost a few hundred dollars on the thinnest day, close to the cost of griefing.</li>
+<li>The volume requirement and the collateral caps carry over unchanged.</li>
+<li>Staked ETH, USDe and sUSDe are priced at the issuer's rate and watched by the depeg monitor.</li>
+</ul>
+<h2 id="limitations">Limitations</h2>
+<ul>
+<li>Only Binance is measured; the other venues are scaled rather than observed. The book walk is tested against actual falls of USDC in <a href="#doc-s26">Measured Cost to Move USDC</a>, which finds it on the low, conservative side.</li>
+<li>The futures book stands in for USDC spot.</li>
+<li>The principal liquidity for USDe and WBETH lies on decentralised exchanges, which were not measured.</li>
+</ul>

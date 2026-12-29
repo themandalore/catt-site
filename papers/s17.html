@@ -1,0 +1,86 @@
+<h1 id="precedents-in-traditional-markets-and-the-choice-of-estimator">Precedents in Traditional Markets and the Choice of Estimator</h1>
+<p>December 2026</p>
+<h2 id="abstract">Abstract</h2>
+<p>Traditional exchanges have confronted most of the problems CATT addresses. They cancel or adjust erroneous trades, settle against prices measured over a window, protect resting quotations from faster traders, suspend continuous trading when prices jump, and conduct auctions when a member defaults. We review these precedents and test one directly: whether the deciding price should be a volume-weighted average or a median. The median proves markedly more robust.</p>
+<h2 id="the-choice-of-estimator">The choice of estimator</h2>
+<p>The CME CF Bitcoin Reference Rate relies on volume-weighted medians rather than averages, so that a few off-market prints cannot move it. We compare three estimators over 1,728 five-minute windows of BTC and ETH perpetual futures on 10 October 2025, 3 December 2025 and 18 November 2026: the volume-weighted average, the volume-weighted median, and the form used in the reference rate, namely the mean of five one-minute medians.</p>
+
+<figure class="viz"><div class="vt">A median withstands even a large off-market print</div><div class="vs">Movement from one print of 5% of window volume, 20% off market, in basis points</div><div class="vr" title="Volume-weighted average: 95.2 bp"><span>Volume-weighted average</span><div><div class="vb"><i style="width:calc((100% - 64px)*1.0000);background:#2a78d6"></i><b>95.2 bp</b></div></div></div><div class="vr" title="Volume-weighted median: 0.34 bp"><span>Volume-weighted median</span><div><div class="vb"><i style="width:calc((100% - 64px)*0.0040);background:#2a78d6"></i><b>0.34 bp</b></div></div></div><div class="vr" title="Reference-rate form: 0.18 bp"><span>Reference-rate form</span><div><div class="vb"><i style="width:calc((100% - 64px)*0.0040);background:#2a78d6"></i><b>0.18 bp</b></div></div></div></figure>
+<table>
+<colgroup>
+<col />
+<col />
+<col />
+<col />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Median over windows</th>
+<th>VWAP</th>
+<th>VW median</th>
+<th>Reference-rate form</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Typical gap to VWAP (median, p95)</td>
+<td>0</td>
+<td>0.8 bp, 4.5 bp</td>
+<td>0.8 bp, 6.9 bp</td>
+</tr>
+<tr class="even">
+<td>Shift from one print of 1% of window volume at +20%</td>
+<td>19.8 bp</td>
+<td>0.05 bp</td>
+<td>0.02 bp</td>
+</tr>
+<tr class="odd">
+<td>Shift from one print of 5% of window volume at +20%</td>
+<td>95.2 bp</td>
+<td>0.34 bp</td>
+<td>0.18 bp</td>
+</tr>
+<tr class="even">
+<td>Shift from extra volume of 25% of the window, printed 25 bp above every trade</td>
+<td>5.0 bp</td>
+<td>1.8 bp</td>
+<td>0.9 bp</td>
+</tr>
+<tr class="odd">
+<td>Shift from extra volume of 100% of the window, printed 50 bp above every trade</td>
+<td>25.0 bp</td>
+<td>10.1 bp</td>
+<td>4.4 bp</td>
+</tr>
+<tr class="even">
+<td>Distance behind the window’s last price in 26 windows that moved over 1%</td>
+<td>63 bp</td>
+<td>55 bp</td>
+<td>74 bp</td>
+</tr>
+</tbody>
+</table>
+<figure class="viz"><div class="vt">The plain median also lags least</div><div class="vs">Distance behind the window’s last price in 26 trending windows, in basis points</div><div class="vr" title="Volume-weighted average: 63 bp"><span>Volume-weighted average</span><div><div class="vb"><i style="width:calc((100% - 64px)*0.8514);background:#2a78d6"></i><b>63 bp</b></div></div></div><div class="vr" title="Volume-weighted median: 55 bp"><span>Volume-weighted median</span><div><div class="vb"><i style="width:calc((100% - 64px)*0.7432);background:#2a78d6"></i><b>55 bp</b></div></div></div><div class="vr" title="Reference-rate form: 74 bp"><span>Reference-rate form</span><div><div class="vb"><i style="width:calc((100% - 64px)*1.0000);background:#2a78d6"></i><b>74 bp</b></div></div></div></figure>
+
+<ul>
+<li>An average moves in proportion to the size and distance of any print. A single wash trade of 1% of the window's volume at 20% off market moves it by about 20 basis points, at the cost of the fees alone. A median disregards it.</li>
+<li>Against additional volume printed close to the market, the median moves 2.5 to 3 times less than the average.</li>
+<li>In ordinary windows the two agree to within about one basis point.</li>
+<li>In trending windows the plain median follows the market slightly more closely than the average. The reference-rate form lags further, because it accords the earliest minutes equal weight, and a lagging price inclines verdicts toward restoring positions in a genuine crash.</li>
+</ul>
+<p>We conclude in favour of a volume-weighted median over all included venues, after excluding any whose own median departs materially from the cross-venue median. The volume requirement is retained: against a participant who genuinely moves the market every estimator responds alike, and it is that requirement which renders the exercise unprofitable.</p>
+<h2 id="institutional-precedents">Institutional precedents</h2>
+<h3 id="the-adjustment-of-erroneous-trades">The adjustment of erroneous trades</h3>
+<p>CME's Rule 588 leaves undisturbed any trade within a non-reviewable range, and adjusts those beyond it to fair value plus or minus the range. CATT's margin band has the same form. The London Metal Exchange's cancellation of some $12B of nickel trades on 8 March 2022 was upheld by the High Court in 2023 and the Court of Appeal in 2024, on the ground that its rules conferred that discretion. CATT's verdicts follow fixed rules and require none.</p>
+<h3 id="volatility-auctions">Volatility auctions</h3>
+<p>Eurex moves a product from continuous trading to a brief auction when an incoming order would execute outside a price range, and trades preceding the interruption stand. CME's velocity logic similarly suspends matching. The analogue for CATT would be to clear the affected market in a single uniform-price batch in the block at which a fork opens.</p>
+<h3 id="default-auctions">Default auctions</h3>
+<p>When a clearing member defaults, the clearing house hedges the position and auctions it to other members. Penalising the default-fund contributions of those who bid poorly has been shown to improve bids, and clearing houses commonly place a portion of their own capital in the first-loss position. The arrangement is instructive for liquidations that exceed the capacity of a protocol's vault.</p>
+<h3 id="anti-procyclical-margins">Anti-procyclical margins</h3>
+<p>European regulation requires clearing houses to prevent margins from rising abruptly in a crisis, whether by a releasable buffer, by weighting stressed periods, or by a floor drawn from a ten-year history. CATT's parameters should likewise be derived from long histories, altered only on a schedule, and never tightened within an open fork.</p>
+<h3 id="protection-of-resting-quotations">Protection of resting quotations</h3>
+<p>Eurex delays aggressive orders in certain options by one to three milliseconds, so that market makers may update their quotations first. A difference-in-differences study found narrower spreads and greater depth as a result.</p>
+<h3 id="manipulation-of-settlement-windows">Manipulation of settlement windows</h3>
+<p>Including electronic trades in the Chicago Board of Trade's one-minute settlement window reduced the floor's share of that minute from 31% to 12% and diminished price reversals (Onur and Reiffen). The Optiver case demonstrates how readily a short window may be moved when one trader dominates it (Pirrong). Both support the use of many venues and of a volume requirement.</p>
+<h2 id="limitations">Limitations</h2>
+<p>The test of estimators uses one venue, and so does not examine the exclusion of outlying venues. It adds prints without altering other trades, and therefore measures resistance to off-market prints rather than to genuine pressure. The institutional precedents are offered as analogies and have not been tested in this setting.</p>
