@@ -179,14 +179,14 @@ still.addEventListener('change',()=>setPause(still.matches));
 /* home */
 const V=[['flight','Wormhole','A price moves. Rather than wait to learn whether it was true, the system enters both possibilities at once.'],
 ['fork','Fork','One market becomes two. In Timeline F the liquidation happened; in Timeline S it did not. A later price keeps one and closes the other.'],
-['many','Multiverse','One price can fork many times over. The branches fail one after another, until a single timeline is left and carries on as the price.'],
+['many','Multiverse','One price can fork many times over. The branches fail one after another, until a single timeline is left and carries on as the price.',.75],
 ['throat','Throat','The passage from a fork to its verdict. Positions that enter are carried through, and settle in whichever timeline is kept.']];
 /* detail eases off by itself on a device that cannot keep up */
 let lite=0,slow=0,seen=0;
 let view=0,since=0,chosen=false;
 function home(){
  main.innerHTML=`<section class="hero"><canvas id="hc" role="img" aria-label="Moving line drawing of a wormhole that divides into timelines"></canvas><div class="vs" role="group" aria-label="Drawing">${V.map((v,i)=>`<button type="button" data-v="${i}" aria-label="${v[1]}" title="${v[1]}"></button>`).join('')}<button type="button" class="pz"></button></div><p class="cap" id="cap"></p></section>`;
- const hc=$('#hc'),h=add(hc,t=>{const r=hc.getBoundingClientRect(),w=r.width,ht=r.height;if(!w)return;const q=devicePixelRatio||1,d=lite||w*ht>2.4e6?Math.min(2,q):w<900?Math.max(2,Math.min(3,q)):2,n=performance.now(),gap=n-seen;seen=n;if(!paused&&gap<250){slow+=((gap>40?1:0)-slow)*.03;if(slow>.6&&lite<2){lite++;slow=0}}if(hc.width!==Math.round(w*d)||hc.height!==Math.round(ht*d)){hc.width=Math.round(w*d);hc.height=Math.round(ht*d)}const g=hc.getContext('2d');g.setTransform(d,0,0,d,0,0);g.clearRect(0,0,w,ht);g.save();if(w<900)g.translate(0,-ht*.075);FX[V[view][0]](g,w,ht,t,{...mouse,fine:lite<2,labels:w>=700});g.restore();
+ const hc=$('#hc'),h=add(hc,t=>{const r=hc.getBoundingClientRect(),w=r.width,ht=r.height;if(!w)return;const q=devicePixelRatio||1,d=lite||w*ht>2.4e6?Math.min(2,q):w<900?Math.max(2,Math.min(3,q)):2,n=performance.now(),gap=n-seen;seen=n;if(!paused&&gap<250){slow+=((gap>40?1:0)-slow)*.03;if(slow>.6&&lite<2){lite++;slow=0}}if(hc.width!==Math.round(w*d)||hc.height!==Math.round(ht*d)){hc.width=Math.round(w*d);hc.height=Math.round(ht*d)}const g=hc.getContext('2d');g.setTransform(d,0,0,d,0,0);g.clearRect(0,0,w,ht);g.save();if(w<900)g.translate(0,-ht*.075);FX[V[view][0]](g,w,ht,t*(V[view][3]||1),{...mouse,fine:lite<2,labels:w>=700});g.restore();
   hc.style.opacity=paused||t-since>.5?1:Math.max(0,(t-since)*2);if(!chosen&&!paused&&t-since>8)pick((view+1)%4)},{t:view?since:0,hero:1});
  since=h.t-1;const pick=(v,byHand)=>{if(byHand)chosen=true;view=v;since=h.t;label();h.draw(h.t)};
  const label=()=>{$$('.vs [data-v]').forEach((b,i)=>{b.setAttribute('aria-pressed',i===view)});$('#cap').textContent=V[view][2]};
